@@ -16,6 +16,9 @@ out/
 build/
 dist/
 
+# Personal reference material
+/specs/archive/
+
 # Local environment and secrets
 .env
 .env.*
