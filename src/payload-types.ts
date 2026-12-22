@@ -155,6 +155,7 @@ export interface Media {
    * Deskripsi singkat gambar untuk aksesibilitas.
    */
   alt: string;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -199,9 +200,13 @@ export interface Program {
   summary: string;
   description: string;
   /**
-   * Gambar utama yang digunakan pada kartu dan halaman detail Program.
+   * Tambahkan dan urutkan beberapa gambar untuk halaman Program.
    */
-  image?: (number | null) | Media;
+  gallery?: (number | Media)[] | null;
+  /**
+   * Pilih satu gambar dari galeri di atas. Jika belum dipilih, gambar pertama menjadi thumbnail.
+   */
+  thumbnail?: (number | null) | Media;
   /**
    * Isi harga numerik atau gunakan label harga di bawah.
    */
@@ -323,6 +328,7 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -368,7 +374,8 @@ export interface ProgramsSelect<T extends boolean = true> {
   slug?: T;
   summary?: T;
   description?: T;
-  image?: T;
+  gallery?: T;
+  thumbnail?: T;
   price_amount?: T;
   price_label?: T;
   managing_unit?: T;

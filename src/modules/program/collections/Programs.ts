@@ -1,4 +1,4 @@
-import type { Access, CollectionConfig } from "payload";
+import { ValidationError, type Access, type CollectionConfig } from "payload";
 
 const authenticatedAdmin: Access = ({ req: { user } }) => Boolean(user);
 
@@ -22,6 +22,23 @@ function slugFromName(name: string) {
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+}
+
+function relationID(value: unknown): number | string | null {
+  if (typeof value === "number" || typeof value === "string") {
+    return value;
+  }
+
+  if (value && typeof value === "object" && "id" in value) {
+    const id = value.id;
+    return typeof id === "number" || typeof id === "string" ? id : null;
+  }
+
+  return null;
+}
+
+function sameID(left: number | string, right: number | string) {
+  return String(left) === String(right);
 }
 
 export const Programs: CollectionConfig = {
@@ -56,18 +73,54 @@ export const Programs: CollectionConfig = {
       },
     ],
     beforeChange: [
-      ({ data, originalDoc }) => {
+      ({ data, originalDoc, req }) => {
         const hasPriceAmount = Object.prototype.hasOwnProperty.call(data, "price_amount");
         const hasPriceLabel = Object.prototype.hasOwnProperty.call(data, "price_label");
+        const hasGallery = Object.prototype.hasOwnProperty.call(data, "gallery");
+        const hasThumbnail = Object.prototype.hasOwnProperty.call(data, "thumbnail");
 
         const priceAmount = hasPriceAmount ? data.price_amount : originalDoc?.price_amount;
         const priceLabel = hasPriceLabel ? data.price_label : originalDoc?.price_label;
+        const galleryValue = hasGallery ? data.gallery : originalDoc?.gallery;
+        const gallery = Array.isArray(galleryValue) ? galleryValue : [];
+        const galleryIDs = gallery.map(relationID).filter((id): id is number | string => id !== null);
+        const thumbnailValue = hasThumbnail ? data.thumbnail : originalDoc?.thumbnail;
+        const thumbnailID = relationID(thumbnailValue);
+
+        if (galleryIDs.length === 0 && thumbnailID !== null) {
+          throw new ValidationError({
+            errors: [
+              {
+                path: "thumbnail",
+                label: "Thumbnail",
+                message: "Thumbnail harus dipilih dari galeri gambar Program.",
+              },
+            ],
+            req,
+          });
+        }
+
+        if (thumbnailID !== null && !galleryIDs.some((id) => sameID(id, thumbnailID))) {
+          throw new ValidationError({
+            errors: [
+              {
+                path: "thumbnail",
+                label: "Thumbnail",
+                message: "Thumbnail harus merupakan salah satu gambar di galeri Program.",
+              },
+            ],
+            req,
+          });
+        }
+
+        const selectedThumbnail = galleryIDs.length === 0 ? null : (thumbnailID ?? galleryIDs[0]);
 
         if (hasPriceLabel && typeof priceLabel === "string" && priceLabel.trim() && !hasPriceAmount) {
           return {
             ...data,
             price_amount: null,
             price_label: priceLabel.trim(),
+            thumbnail: selectedThumbnail,
           };
         }
 
@@ -76,6 +129,7 @@ export const Programs: CollectionConfig = {
             ...data,
             price_amount: priceAmount,
             price_label: null,
+            thumbnail: selectedThumbnail,
           };
         }
 
@@ -84,6 +138,7 @@ export const Programs: CollectionConfig = {
           price_amount: null,
           price_label:
             typeof priceLabel === "string" && priceLabel.trim() ? priceLabel.trim() : "Hubungi kami",
+          thumbnail: selectedThumbnail,
         };
       },
     ],
@@ -120,12 +175,23 @@ export const Programs: CollectionConfig = {
       label: "Deskripsi",
     },
     {
-      name: "image",
+      name: "gallery",
       type: "upload",
       relationTo: "media",
-      label: "Gambar Program",
+      hasMany: true,
+      label: "Galeri Gambar Program",
       admin: {
-        description: "Gambar utama yang digunakan pada kartu dan halaman detail Program.",
+        isSortable: true,
+        description: "Tambahkan dan urutkan beberapa gambar untuk halaman Program.",
+      },
+    },
+    {
+      name: "thumbnail",
+      type: "upload",
+      relationTo: "media",
+      label: "Thumbnail Program",
+      admin: {
+        description: "Pilih satu gambar dari galeri di atas. Jika belum dipilih, gambar pertama menjadi thumbnail.",
       },
     },
     {

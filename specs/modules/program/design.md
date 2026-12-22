@@ -52,7 +52,8 @@ Atribut yang dibutuhkan:
 | `description`   | Deskripsi Program berupa teks polos.                                   |
 | `price_amount`  | Nilai harga numerik jika telah ditetapkan.                             |
 | `price_label`   | Keterangan harga jika harga belum ditetapkan, misalnya "Hubungi kami". |
-| `image`         | Referensi media Program.                                               |
+| `gallery`       | Daftar referensi media Program dengan urutan yang dapat diatur.         |
+| `thumbnail`     | Referensi ke satu media dalam galeri yang dipakai sebagai thumbnail.    |
 | `sort_order`    | Urutan penampilan Program.                                             |
 | `status`        | Status aktif atau nonaktif.                                            |
 | `managing_unit` | Unit pengelola, yaitu `yakba` atau `qfa`.                              |
@@ -96,6 +97,13 @@ Atribut teknis seperti timestamp dan metadata mengikuti konfigurasi koleksi Payl
 - Nilai bawaan adalah `yakba`.
 - Unit pengelola ditentukan administrator melalui CMS.
 - Program dengan unit `qfa` menggunakan identitas visual QFA pada halaman publik.
+
+### Galeri gambar
+
+- Administrator dapat mengelola beberapa media untuk setiap Program dan mengatur urutannya.
+- Tepat satu media pada galeri dipilih sebagai thumbnail jika galeri berisi gambar.
+- Server memvalidasi bahwa thumbnail termasuk dalam galeri sebelum menyimpan Program.
+- Jika galeri berisi gambar dan thumbnail belum ditentukan, media pertama pada galeri menjadi thumbnail.
 
 ### Urutan penampilan
 
@@ -143,7 +151,7 @@ Atribut teknis seperti timestamp dan metadata mengikuti konfigurasi koleksi Payl
 1. Pengunjung membuka `/program/[slug]`.
 2. Sistem mencari Program berdasarkan slug.
 3. Sistem memastikan Program berstatus aktif.
-4. Sistem menampilkan deskripsi, harga, gambar, dan CTA daftar.
+4. Sistem menampilkan deskripsi, harga, galeri gambar, thumbnail, dan CTA daftar.
 5. Jika Program dikelola QFA, halaman menggunakan identitas visual QFA.
 
 ### 3. Menggunakan Program sebagai konteks Lead

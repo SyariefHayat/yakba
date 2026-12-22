@@ -31,9 +31,9 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 
 | ID              | Pernyataan kebutuhan                                                                                                                                                         | Prioritas |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| `REQ-F-PRG-001` | Sistem **HARUS** menyediakan halaman Program yang menampilkan seluruh Program aktif dalam bentuk kartu berisi nama, ringkasan, harga, dan tautan ke halaman detail.          | Wajib     |
+| `REQ-F-PRG-001` | Sistem **HARUS** menyediakan halaman Program yang menampilkan seluruh Program aktif dalam bentuk kartu berisi thumbnail, nama, ringkasan, harga, dan tautan ke halaman detail. | Wajib     |
 | `REQ-F-PRG-002` | Sistem **HARUS** mengakomodasi Program awal: Belajar Mengaji, Kelas Bahasa (Inggris dan Arab), Kreativitas Seni dan Karya, serta Program Ekstra (Eksplorasi Alam dan Sains). | Wajib     |
-| `REQ-F-PRG-003` | Sistem **HARUS** menyediakan halaman detail untuk setiap Program yang memuat deskripsi, harga, dan CTA daftar.                                                               | Wajib     |
+| `REQ-F-PRG-003` | Sistem **HARUS** menyediakan halaman detail untuk setiap Program yang memuat galeri gambar, deskripsi, harga, dan CTA daftar.                                               | Wajib     |
 | `REQ-F-PRG-004` | Sistem **HARUS** menampilkan harga Program pada kartu dan halaman detail; jika harga belum ditetapkan, sistem menampilkan keterangan yang ditentukan administrator.          | Wajib     |
 | `REQ-F-PRG-005` | Setiap kartu dan halaman detail Program **HARUS** memiliki CTA daftar yang membuka form Lead dengan konteks Program terpilih.                                                | Wajib     |
 | `REQ-F-PRG-006` | Program yang dinonaktifkan **HARUS** tidak tampil pada situs publik, sementara data Lead yang pernah terkait tetap tersimpan.                                                | Wajib     |
@@ -41,6 +41,7 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 | `REQ-F-PRG-008` | Sistem **HARUS** menyimpan atribut unit pengelola (YAKBA atau Qur'an Fun Academy) pada setiap Program; nilai bawaannya YAKBA.                                                | Wajib     |
 | `REQ-F-PRG-009` | Kartu dan halaman detail Program yang dikelola QFA **HARUS** menampilkan lencana "oleh Qur'an Fun Academy" dan memakai identitas visual QFA pada halaman detailnya.          | Wajib     |
 | `REQ-F-PRG-010` | Halaman Program **SEBAIKNYA** menyediakan penyaringan berdasarkan unit pengelola.                                                                                            | Sebaiknya |
+| `REQ-F-PRG-011` | Administrator **HARUS** dapat mengelola beberapa gambar pada Program dan memilih tepat satu gambar dari galeri tersebut sebagai thumbnail.                                      | Wajib     |
 
 ## Kebutuhan validasi dan integritas
 
@@ -51,6 +52,8 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 - Unit pengelola bawaan adalah `yakba`.
 - Nilai harga numerik tidak boleh negatif.
 - Jika harga belum ditetapkan, sistem HARUS dapat menggunakan label harga seperti "Hubungi kami".
+- Gambar thumbnail Program HARUS merupakan salah satu gambar pada galeri Program tersebut.
+- Jika Program memiliki galeri gambar, tepat satu gambar HARUS dipilih sebagai thumbnail.
 - Referensi Program yang digunakan oleh Lead HARUS tetap dapat dikenali meskipun Program dinonaktifkan.
 - Pengunjung tidak boleh mengubah unit pengelola melalui data yang dikirim dari sisi klien.
 
@@ -89,9 +92,9 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 
 | ID           | Kriteria penerimaan                                                                                                                                              |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AC-PRG-001` | Halaman `/program` menampilkan seluruh Program aktif dengan nama, ringkasan, harga, dan tautan detail.                                                           |
+| `AC-PRG-001` | Halaman `/program` menampilkan seluruh Program aktif dengan thumbnail, nama, ringkasan, harga, dan tautan detail.                                                  |
 | `AC-PRG-002` | Empat kelompok Program awal tersedia sebagai data awal sistem sesuai kebutuhan SRS.                                                                              |
-| `AC-PRG-003` | Halaman detail menampilkan deskripsi, harga, dan CTA daftar untuk Program aktif.                                                                                 |
+| `AC-PRG-003` | Halaman detail menampilkan galeri gambar, deskripsi, harga, dan CTA daftar untuk Program aktif.                                                                   |
 | `AC-PRG-004` | Program dengan harga numerik menampilkan harga dalam format Rupiah, sedangkan Program tanpa harga numerik menampilkan label harga yang ditetapkan administrator. |
 | `AC-PRG-005` | CTA daftar membuka form Lead dengan identitas Program yang benar.                                                                                                |
 | `AC-PRG-006` | Program nonaktif tidak muncul pada daftar publik dan tidak dapat diakses melalui halaman detail publik; Lead historisnya tetap tersedia.                         |
@@ -99,6 +102,7 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 | `AC-PRG-008` | Program baru secara bawaan memiliki unit pengelola YAKBA dan administrator dapat memilih QFA.                                                                    |
 | `AC-PRG-009` | Program QFA menampilkan lencana identitas QFA dan halaman detailnya menggunakan identitas visual QFA.                                                            |
 | `AC-PRG-010` | Pengunjung dapat menyaring daftar Program berdasarkan unit pengelola apabila fitur penyaringan diterapkan.                                                       |
+| `AC-PRG-011` | Administrator dapat menambah dan mengurutkan beberapa gambar pada Program serta memilih satu gambar galeri sebagai thumbnail; thumbnail di luar galeri ditolak.   |
 
 ## Batasan modul
 
