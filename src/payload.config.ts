@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
 import { Users } from "@/modules/auth/collections/Users";
+import { Programs } from "@/modules/program/collections/Programs";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -22,7 +23,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
   },
-  collections: [Users],
+  collections: [Users, Programs],
   db: postgresAdapter({
     pool: {
       connectionString: requiredEnvironmentVariable("DATABASE_URL"),
