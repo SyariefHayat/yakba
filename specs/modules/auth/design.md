@@ -54,6 +54,14 @@ AUTH tidak bertanggung jawab untuk:
 - Pengelolaan akun administrator mengikuti mekanisme Payload Auth.
 - Registrasi administrator secara publik tidak dibuka secara default; pembuatan akun mengikuti proses provisioning yang ditetapkan YAKBA.
 
+### Provisioning awal
+
+- Halaman `create-first-user` Payload hanya digunakan sebagai bootstrap pada database kosong.
+- Bootstrap development dilakukan pada lingkungan lokal dengan database development.
+- Bootstrap database operasional hanya boleh dilakukan sebelum aplikasi menerima trafik publik dan dalam lingkungan yang dibatasi aksesnya.
+- Setelah administrator pertama tersedia, administrator kedua dibuat melalui Admin Panel dengan sesi administrator yang valid.
+- Aplikasi tidak menyediakan formulir registrasi administrator umum.
+
 ## Otorisasi
 
 - Pemeriksaan hak akses Admin Panel dilakukan melalui Payload Access Control.

@@ -1,4 +1,4 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is the YAKBA Learning Center application built with Next.js and Payload CMS.
 
 ## Getting Started
 
@@ -16,7 +16,17 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The public site starts in `src/app/(public)/`. Payload Admin Panel routes are in `src/app/(payload)/`.
+
+## Payload local setup
+
+1. Copy `.env.example` to `.env.local`.
+2. Set `DATABASE_URL` to a development PostgreSQL connection string and `PAYLOAD_SECRET` to a generated secret. Keep both values out of Git.
+3. Create a Payload migration with `npm run payload -- migrate:create` and apply it to the development database with `npm run payload -- migrate`.
+4. Start the application with `npm run dev` and open `/admin/create-first-user` to provision the first local administrator.
+5. Sign in at `/admin` and create the second administrator from the authenticated Admin Panel.
+
+The first-user page is only for bootstrapping an empty database. Provision an operational administrator in an access-restricted environment before exposing a new operational database to public traffic.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 

@@ -27,6 +27,7 @@ dist/
 # Logs, coverage, and caches
 *.log
 coverage/
+*.tsbuildinfo
 .turbo/
 .vercel/
 .cache/
