@@ -5,7 +5,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
 import { Users } from "@/modules/auth/collections/Users";
+import { Media } from "@/modules/cms/collections/Media";
 import { Programs } from "@/modules/program/collections/Programs";
+import { s3Storage } from "@payloadcms/storage-s3";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -19,11 +21,31 @@ function requiredEnvironmentVariable(name: "DATABASE_URL" | "PAYLOAD_SECRET") {
   return value;
 }
 
+const storageBucket = process.env.SUPABASE_STORAGE_BUCKET;
+const storageAccessKeyId = process.env.SUPABASE_STORAGE_ACCESS_KEY_ID;
+const storageSecretAccessKey = process.env.SUPABASE_STORAGE_SECRET_ACCESS_KEY;
+const storageEndpoint = process.env.SUPABASE_STORAGE_ENDPOINT;
+const storageRegion = process.env.SUPABASE_STORAGE_REGION;
+const storageValues = [
+  storageBucket,
+  storageAccessKeyId,
+  storageSecretAccessKey,
+  storageEndpoint,
+  storageRegion,
+];
+const storageConfigured = storageValues.every(Boolean);
+
+if (storageValues.some(Boolean) && !storageConfigured) {
+  throw new Error(
+    "Supabase Storage requires SUPABASE_STORAGE_BUCKET, SUPABASE_STORAGE_ACCESS_KEY_ID, SUPABASE_STORAGE_SECRET_ACCESS_KEY, SUPABASE_STORAGE_ENDPOINT, and SUPABASE_STORAGE_REGION.",
+  );
+}
+
 export default buildConfig({
   admin: {
     user: Users.slug,
   },
-  collections: [Users, Programs],
+  collections: [Users, Media, Programs],
   db: postgresAdapter({
     pool: {
       connectionString: requiredEnvironmentVariable("DATABASE_URL"),
@@ -36,6 +58,29 @@ export default buildConfig({
     disable: true,
   },
   secret: requiredEnvironmentVariable("PAYLOAD_SECRET"),
+  plugins: [
+    s3Storage({
+      enabled: storageConfigured,
+      collections: {
+        media: true,
+      },
+      bucket: storageBucket ?? "payload-media",
+      config: {
+        credentials: {
+          accessKeyId: storageAccessKeyId ?? "",
+          secretAccessKey: storageSecretAccessKey ?? "",
+        },
+        endpoint: storageEndpoint,
+        forcePathStyle: true,
+        region: storageRegion ?? "",
+      },
+    }),
+  ],
+  upload: {
+    limits: {
+      fileSize: 4 * 1024 * 1024,
+    },
+  },
   sharp,
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),

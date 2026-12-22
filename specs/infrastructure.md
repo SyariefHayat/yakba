@@ -28,12 +28,18 @@ Nama berikut adalah nama rancangan yang tercantum dalam architecture overview; i
 | `DATABASE_URL`                 | Koneksi PostgreSQL untuk server       | Ya                                                  |
 | `PAYLOAD_SECRET`               | Secret aplikasi Payload               | Ya                                                  |
 | `SUPABASE_URL`                 | Alamat project Supabase               | Umumnya bukan secret; tetap pisahkan per lingkungan |
-| `SUPABASE_STORAGE_CREDENTIALS` | Kredensial integrasi storage          | Ya                                                  |
+| `SUPABASE_STORAGE_BUCKET`      | Nama bucket untuk media Payload       | Tidak                                               |
+| `SUPABASE_STORAGE_ACCESS_KEY_ID` | Access key S3 Supabase Storage       | Ya                                                  |
+| `SUPABASE_STORAGE_SECRET_ACCESS_KEY` | Secret key S3 Supabase Storage  | Ya                                                  |
+| `SUPABASE_STORAGE_ENDPOINT`    | Endpoint S3 Storage dari dashboard    | Umumnya bukan secret; tetap pisahkan per lingkungan |
+| `SUPABASE_STORAGE_REGION`      | Region S3 Storage dari dashboard      | Tidak                                               |
 | `CRON_SECRET`                  | Autentikasi job internal/scheduler    | Ya                                                  |
 | `REVALIDATE_SECRET`            | Autentikasi pemicu revalidasi         | Ya                                                  |
 | `NEXT_PUBLIC_SITE_URL`         | URL situs yang boleh diketahui client | Tidak, tetapi nilainya harus khusus lingkungan      |
 
 Simpan secret di environment lokal yang diabaikan Git atau secret manager platform. Batasi akses dan rotasi setelah kebocoran. Variabel berawalan `NEXT_PUBLIC_` dianggap dapat dilihat publik.
+
+Integrasi upload Payload menggunakan adapter S3 kompatibel Supabase Storage. Buat bucket untuk media Payload dan aktifkan S3 protocol di pengaturan Storage Supabase. Access key S3 memiliki akses server-side lintas bucket, jadi simpan hanya pada environment server dan jangan gunakan key publishable/anon. Adapter baru diaktifkan setelah kelima variabel `SUPABASE_STORAGE_*` tersedia; sebelum itu upload memakai penyimpanan lokal Payload.
 
 ## Deployment dan release
 

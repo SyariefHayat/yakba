@@ -120,6 +120,15 @@ export const Programs: CollectionConfig = {
       label: "Deskripsi",
     },
     {
+      name: "image",
+      type: "upload",
+      relationTo: "media",
+      label: "Gambar Program",
+      admin: {
+        description: "Gambar utama yang digunakan pada kartu dan halaman detail Program.",
+      },
+    },
+    {
       name: "price_amount",
       type: "number",
       min: 0,
