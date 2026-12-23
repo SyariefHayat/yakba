@@ -7,6 +7,7 @@ import { buildConfig } from "payload";
 import { Users } from "@/modules/auth/collections/Users";
 import { Media } from "@/modules/cms/collections/Media";
 import { Programs } from "@/modules/program/collections/Programs";
+import { SiteSettings } from "@/modules/settings/globals/SiteSettings";
 import { s3Storage } from "@payloadcms/storage-s3";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -57,6 +58,7 @@ export default buildConfig({
   graphQL: {
     disable: true,
   },
+  globals: [SiteSettings],
   secret: requiredEnvironmentVariable("PAYLOAD_SECRET"),
   plugins: [
     s3Storage({
