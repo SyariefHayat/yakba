@@ -1,4 +1,5 @@
 import { getPayload, type Where } from "payload";
+import { cacheLife, cacheTag } from "next/cache";
 import config from "@/payload.config";
 import type { Program } from "@/payload-types";
 
@@ -9,6 +10,10 @@ async function getProgramPayload() {
 }
 
 export async function getPublicPrograms(managingUnit?: ManagingUnit): Promise<Program[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("programs");
+
   const payload = await getProgramPayload();
   const where: Where = {
     and: [
@@ -30,6 +35,10 @@ export async function getPublicPrograms(managingUnit?: ManagingUnit): Promise<Pr
 }
 
 export async function getPublicProgramBySlug(slug: string): Promise<Program | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("programs");
+
   const payload = await getProgramPayload();
   const result = await payload.find({
     collection: "programs",

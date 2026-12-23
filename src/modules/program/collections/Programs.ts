@@ -1,4 +1,5 @@
 import { ValidationError, type Access, type CollectionConfig } from "payload";
+import { revalidateTag } from "next/cache";
 
 const authenticatedAdmin: Access = ({ req: { user } }) => Boolean(user);
 
@@ -140,6 +141,16 @@ export const Programs: CollectionConfig = {
             typeof priceLabel === "string" && priceLabel.trim() ? priceLabel.trim() : "Hubungi kami",
           thumbnail: selectedThumbnail,
         };
+      },
+    ],
+    afterChange: [
+      () => {
+        revalidateTag("programs", { expire: 0 });
+      },
+    ],
+    afterDelete: [
+      () => {
+        revalidateTag("programs", { expire: 0 });
       },
     ],
   },
