@@ -1,7 +1,6 @@
 import { ValidationError, type Access, type CollectionConfig } from "payload";
 
 const authenticatedAdmin: Access = ({ req: { user } }) => Boolean(user);
-const canAccessAdmin = ({ req: { user } }: { req: { user: unknown } }) => Boolean(user);
 
 export const ConsentVersions: CollectionConfig = {
   slug: "consent-versions",
@@ -11,7 +10,8 @@ export const ConsentVersions: CollectionConfig = {
     defaultColumns: ["version", "status", "createdAt"],
   },
   access: {
-    admin: canAccessAdmin,
+    // Keep the collection route visible in Payload; data operations remain guarded below.
+    admin: () => true,
     create: authenticatedAdmin,
     read: ({ req: { user } }) =>
       user
@@ -56,9 +56,11 @@ export const ConsentVersions: CollectionConfig = {
   ],
   hooks: {
     beforeChange: [
-      ({ data, originalDoc, req }) => {
+      ({ data, operation, originalDoc, req }) => {
         if (
+          operation === "update" &&
           originalDoc &&
+          originalDoc.status !== "draft" &&
           ((data.version !== undefined && data.version !== originalDoc.version) ||
             (data.content !== undefined && data.content !== originalDoc.content))
         ) {
