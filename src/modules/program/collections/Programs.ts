@@ -156,100 +156,173 @@ export const Programs: CollectionConfig = {
   },
   fields: [
     {
-      name: "name",
-      type: "text",
-      required: true,
-      label: "Nama Program",
-    },
-    {
-      name: "slug",
-      type: "text",
-      required: true,
-      unique: true,
-      index: true,
-      label: "Slug",
-      admin: {
-        position: "sidebar",
-        description: "Identitas URL yang unik. Otomatis dibuat dari nama jika dikosongkan.",
-      },
-    },
-    {
-      name: "summary",
-      type: "textarea",
-      required: true,
-      label: "Ringkasan",
-    },
-    {
-      name: "description",
-      type: "textarea",
-      required: true,
-      label: "Deskripsi",
-    },
-    {
-      name: "gallery",
-      type: "upload",
-      relationTo: "media",
-      hasMany: true,
-      label: "Galeri Gambar Program",
-      admin: {
-        isSortable: true,
-        description: "Tambahkan dan urutkan beberapa gambar untuk halaman Program.",
-      },
-    },
-    {
-      name: "thumbnail",
-      type: "upload",
-      relationTo: "media",
-      label: "Thumbnail Program",
-      admin: {
-        description: "Pilih satu gambar dari galeri di atas. Jika belum dipilih, gambar pertama menjadi thumbnail.",
-      },
-    },
-    {
-      name: "price_amount",
-      type: "number",
-      min: 0,
-      label: "Harga (Rupiah)",
-      admin: {
-        description: "Isi harga numerik atau gunakan label harga di bawah.",
-      },
-    },
-    {
-      name: "price_label",
-      type: "text",
-      label: "Label Harga",
-      defaultValue: "Hubungi kami",
-      admin: {
-        condition: (_, siblingData) => siblingData.price_amount === null || siblingData.price_amount === undefined,
-        description: "Ditampilkan jika harga numerik belum ditetapkan.",
-      },
-    },
-    {
-      name: "managing_unit",
-      type: "select",
-      required: true,
-      defaultValue: "yakba",
-      label: "Unit Pengelola",
-      options: [
-        { label: "YAKBA", value: "yakba" },
-        { label: "Qur'an Fun Academy", value: "qfa" },
-      ],
-    },
-    {
-      name: "sort_order",
-      type: "number",
-      defaultValue: 0,
-      label: "Urutan Tampil",
-    },
-    {
-      name: "status",
-      type: "select",
-      required: true,
-      defaultValue: "active",
-      label: "Status",
-      options: [
-        { label: "Aktif", value: "active" },
-        { label: "Nonaktif", value: "inactive" },
+      type: "tabs",
+      tabs: [
+        {
+          label: "Detail Program",
+          fields: [
+            {
+              name: "name",
+              type: "text",
+              required: true,
+              label: "Nama Program",
+              admin: { placeholder: "Contoh: Reguler" },
+            },
+            {
+              name: "slug",
+              type: "text",
+              required: true,
+              unique: true,
+              index: true,
+              label: "Slug URL",
+              admin: {
+                description: "Identitas URL unik. Otomatis dibuat dari nama jika dikosongkan.",
+              },
+            },
+            {
+              name: "managing_unit",
+              type: "select",
+              required: true,
+              defaultValue: "yakba",
+              label: "Pengelola",
+              options: [
+                { label: "Yakba Learning Center", value: "yakba" },
+                { label: "Qur'an Fun Academy", value: "qfa" },
+              ],
+            },
+            {
+              name: "summary",
+              type: "textarea",
+              required: true,
+              label: "Ringkasan Program",
+              admin: { description: "Ditampilkan pada kartu program." },
+            },
+            {
+              name: "description",
+              type: "textarea",
+              required: true,
+              label: "Deskripsi",
+            },
+            {
+              name: "learning_outcomes",
+              type: "array",
+              label: "Apa yang dipelajari",
+              labels: { singular: "Butir materi", plural: "Butir materi" },
+              admin: { initCollapsed: true },
+              fields: [
+                { name: "item", type: "text", required: true, label: "Materi" },
+              ],
+            },
+            {
+              name: "teaching_methods",
+              type: "array",
+              label: "Metode Pembelajaran",
+              labels: { singular: "Metode", plural: "Metode" },
+              admin: { initCollapsed: true },
+              fields: [
+                { name: "item", type: "textarea", required: true, label: "Metode" },
+              ],
+            },
+            {
+              name: "class_schedule",
+              type: "array",
+              label: "Jadwal Kelas",
+              labels: { singular: "Jadwal", plural: "Jadwal" },
+              admin: { initCollapsed: true },
+              fields: [
+                { name: "day", type: "text", required: true, label: "Hari" },
+                { name: "time", type: "text", required: true, label: "Waktu" },
+                { name: "subject", type: "text", required: true, label: "Mata Pelajaran" },
+              ],
+            },
+            {
+              type: "collapsible",
+              label: "Biaya Belajar",
+              admin: { initCollapsed: false },
+              fields: [
+                {
+                  name: "price_amount",
+                  type: "number",
+                  min: 0,
+                  label: "Biaya (Rupiah)",
+                },
+                {
+                  name: "price_period",
+                  type: "text",
+                  label: "Periode Biaya",
+                  defaultValue: "/ bulan",
+                  admin: {
+                    condition: (_, siblingData) => siblingData.price_amount !== null && siblingData.price_amount !== undefined,
+                    placeholder: "Contoh: / bulan",
+                  },
+                },
+                {
+                  name: "price_detail",
+                  type: "textarea",
+                  label: "Keterangan Biaya",
+                  admin: { placeholder: "Contoh: Belajar 3 kali seminggu, maksimal 8 siswa per kelas." },
+                },
+                {
+                  name: "price_label",
+                  type: "text",
+                  label: "Label Biaya",
+                  defaultValue: "Hubungi kami",
+                  admin: {
+                    condition: (_, siblingData) => siblingData.price_amount === null || siblingData.price_amount === undefined,
+                    description: "Ditampilkan jika biaya numerik belum ditetapkan.",
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: "Media",
+          fields: [
+            {
+              name: "gallery",
+              type: "upload",
+              relationTo: "media",
+              hasMany: true,
+              label: "Gambar Program",
+              admin: {
+                isSortable: true,
+                description: "Unggah dan urutkan satu atau beberapa gambar Program.",
+              },
+            },
+            {
+              name: "thumbnail",
+              type: "upload",
+              relationTo: "media",
+              label: "Thumbnail",
+              admin: {
+                description: "Pilih satu gambar dari galeri. Jika kosong, gambar pertama digunakan sebagai thumbnail.",
+              },
+            },
+          ],
+        },
+        {
+          label: "Publikasi",
+          fields: [
+            {
+              name: "sort_order",
+              type: "number",
+              defaultValue: 0,
+              label: "Urutan Tampil",
+            },
+            {
+              name: "status",
+              type: "select",
+              required: true,
+              defaultValue: "active",
+              label: "Status",
+              options: [
+                { label: "Aktif", value: "active" },
+                { label: "Nonaktif", value: "inactive" },
+              ],
+            },
+          ],
+        },
       ],
     },
   ],

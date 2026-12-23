@@ -217,28 +217,50 @@ export interface Program {
   id: number;
   name: string;
   /**
-   * Identitas URL yang unik. Otomatis dibuat dari nama jika dikosongkan.
+   * Identitas URL unik. Otomatis dibuat dari nama jika dikosongkan.
    */
   slug: string;
+  managing_unit: 'yakba' | 'qfa';
+  /**
+   * Ditampilkan pada kartu program.
+   */
   summary: string;
   description: string;
+  learning_outcomes?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  teaching_methods?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  class_schedule?:
+    | {
+        day: string;
+        time: string;
+        subject: string;
+        id?: string | null;
+      }[]
+    | null;
+  price_amount?: number | null;
+  price_period?: string | null;
+  price_detail?: string | null;
   /**
-   * Tambahkan dan urutkan beberapa gambar untuk halaman Program.
+   * Ditampilkan jika biaya numerik belum ditetapkan.
+   */
+  price_label?: string | null;
+  /**
+   * Unggah dan urutkan satu atau beberapa gambar Program.
    */
   gallery?: (number | Media)[] | null;
   /**
-   * Pilih satu gambar dari galeri di atas. Jika belum dipilih, gambar pertama menjadi thumbnail.
+   * Pilih satu gambar dari galeri. Jika kosong, gambar pertama digunakan sebagai thumbnail.
    */
   thumbnail?: (number | null) | Media;
-  /**
-   * Isi harga numerik atau gunakan label harga di bawah.
-   */
-  price_amount?: number | null;
-  /**
-   * Ditampilkan jika harga numerik belum ditetapkan.
-   */
-  price_label?: string | null;
-  managing_unit: 'yakba' | 'qfa';
   sort_order?: number | null;
   status: 'active' | 'inactive';
   updatedAt: string;
@@ -410,13 +432,35 @@ export interface ConsentVersionsSelect<T extends boolean = true> {
 export interface ProgramsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
+  managing_unit?: T;
   summary?: T;
   description?: T;
+  learning_outcomes?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  teaching_methods?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  class_schedule?:
+    | T
+    | {
+        day?: T;
+        time?: T;
+        subject?: T;
+        id?: T;
+      };
+  price_amount?: T;
+  price_period?: T;
+  price_detail?: T;
+  price_label?: T;
   gallery?: T;
   thumbnail?: T;
-  price_amount?: T;
-  price_label?: T;
-  managing_unit?: T;
   sort_order?: T;
   status?: T;
   updatedAt?: T;

@@ -50,8 +50,13 @@ Atribut yang dibutuhkan:
 | `name`          | Nama Program.                                                          |
 | `summary`       | Ringkasan Program.                                                     |
 | `description`   | Deskripsi Program berupa teks polos.                                   |
-| `price_amount`  | Nilai harga numerik jika telah ditetapkan.                             |
-| `price_label`   | Keterangan harga jika harga belum ditetapkan, misalnya "Hubungi kami". |
+| `learning_outcomes` | Daftar materi atau hal yang dipelajari.                             |
+| `teaching_methods` | Daftar metode pembelajaran.                                           |
+| `class_schedule` | Daftar hari, waktu, dan mata pelajaran.                               |
+| `price_amount`  | Nilai biaya numerik jika telah ditetapkan.                             |
+| `price_period`  | Periode biaya, misalnya per bulan.                                     |
+| `price_detail`  | Catatan tambahan tentang biaya, frekuensi, atau batas peserta.         |
+| `price_label`   | Keterangan biaya jika nilai numerik belum ditetapkan.                 |
 | `gallery`       | Daftar referensi media Program dengan urutan yang dapat diatur.         |
 | `thumbnail`     | Referensi ke satu media dalam galeri yang dipakai sebagai thumbnail.    |
 | `sort_order`    | Urutan penampilan Program.                                             |
@@ -89,6 +94,9 @@ Atribut teknis seperti timestamp dan metadata mengikuti konfigurasi koleksi Payl
 - Jika harga belum ditetapkan, Program dapat menggunakan `price_label`.
 - Website menampilkan harga dalam format Rupiah atau label harga sesuai data yang tersedia.
 - Aturan validasi harus memastikan representasi harga tidak ambigu.
+- Materi dan metode pembelajaran disimpan sebagai daftar butir yang bisa diurutkan.
+- Jadwal menyimpan hari, rentang waktu, dan mata pelajaran per entri.
+- Periode dan catatan biaya ditampilkan bersama nominal biaya jika diisi.
 
 ### Unit pengelola
 

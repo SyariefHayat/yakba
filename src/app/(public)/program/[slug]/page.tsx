@@ -16,7 +16,7 @@ function formatPrice(program: Program) {
       currency: "IDR",
       maximumFractionDigits: 0,
       style: "currency",
-    }).format(program.price_amount);
+    }).format(program.price_amount) + (program.price_period ? ` ${program.price_period.trim()}` : "");
   }
 
   return program.price_label || "Hubungi kami";
@@ -49,7 +49,6 @@ async function ProgramDetail({ params }: PageProps) {
           )}
           <h1 className="text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">{program.name}</h1>
           <p className="text-lg leading-8 text-zinc-600">{program.summary}</p>
-          <p className="text-xl font-semibold text-zinc-950">{formatPrice(program)}</p>
         </header>
 
         <ProgramGallery program={program} />
@@ -59,9 +58,68 @@ async function ProgramDetail({ params }: PageProps) {
           <p className="whitespace-pre-wrap text-base leading-8 text-zinc-700">{program.description}</p>
         </section>
 
-        <p className="rounded-xl bg-zinc-50 p-5 text-sm leading-6 text-zinc-600">
-          Informasi pendaftaran akan tersedia setelah formulir pendaftaran diaktifkan.
-        </p>
+        {program.learning_outcomes && program.learning_outcomes.length > 0 && (
+          <section className="max-w-3xl space-y-4">
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Apa yang dipelajari</h2>
+            <ul className="list-disc space-y-2 pl-6 text-base leading-7 text-zinc-700">
+              {program.learning_outcomes.map((outcome, index) => (
+                <li key={outcome.id ?? `${index}-${outcome.item}`}>{outcome.item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {program.teaching_methods && program.teaching_methods.length > 0 && (
+          <section className="max-w-3xl space-y-4">
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Metode Pembelajaran</h2>
+            <ul className="list-disc space-y-2 pl-6 text-base leading-7 text-zinc-700">
+              {program.teaching_methods.map((method, index) => (
+                <li className="whitespace-pre-wrap" key={method.id ?? `${index}-${method.item}`}>{method.item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {program.class_schedule && program.class_schedule.length > 0 && (
+          <section className="max-w-3xl space-y-4">
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Jadwal Kelas</h2>
+            <div className="overflow-x-auto rounded-xl border border-zinc-200">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-zinc-50 text-zinc-700">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold">Hari</th>
+                    <th className="px-4 py-3 font-semibold">Waktu</th>
+                    <th className="px-4 py-3 font-semibold">Mata Pelajaran</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {program.class_schedule.map((schedule, index) => (
+                    <tr className="border-t border-zinc-200" key={schedule.id ?? `${index}-${schedule.day}`}>
+                      <td className="px-4 py-3">{schedule.day}</td>
+                      <td className="px-4 py-3">{schedule.time}</td>
+                      <td className="px-4 py-3">{schedule.subject}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {(program.price_amount !== null && program.price_amount !== undefined || program.price_label) && (
+          <section className="max-w-3xl space-y-2 rounded-xl bg-zinc-50 p-5">
+            <h2 className="text-xl font-semibold tracking-tight text-zinc-950">Biaya Belajar</h2>
+            <p className="font-semibold text-zinc-950">{formatPrice(program)}</p>
+            {program.price_detail && <p className="whitespace-pre-wrap text-sm leading-6 text-zinc-700">{program.price_detail}</p>}
+          </section>
+        )}
+
+        <Link
+          className="inline-flex rounded-lg bg-zinc-950 px-5 py-3 font-semibold text-white"
+          href={`/daftar?program=${encodeURIComponent(program.slug)}`}
+        >
+          Daftar program
+        </Link>
       </article>
     </main>
   );

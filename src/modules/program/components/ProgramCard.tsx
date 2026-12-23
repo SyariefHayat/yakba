@@ -12,7 +12,7 @@ function formatPrice(program: Program) {
       currency: "IDR",
       maximumFractionDigits: 0,
       style: "currency",
-    }).format(program.price_amount);
+    }).format(program.price_amount) + (program.price_period ? ` ${program.price_period.trim()}` : "");
   }
 
   return program.price_label || "Hubungi kami";
@@ -53,6 +53,14 @@ export function ProgramCard({ program }: { program: Program }) {
           </span>
         </div>
       </Link>
+      <div className="px-5 pb-5">
+        <Link
+          className="inline-flex rounded-lg bg-zinc-950 px-4 py-2 text-sm font-semibold text-white"
+          href={`/daftar?program=${encodeURIComponent(program.slug)}`}
+        >
+          Daftar
+        </Link>
+      </div>
     </article>
   );
 }

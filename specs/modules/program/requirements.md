@@ -42,6 +42,7 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 | `REQ-F-PRG-009` | Kartu dan halaman detail Program yang dikelola QFA **HARUS** menampilkan lencana "oleh Qur'an Fun Academy" dan memakai identitas visual QFA pada halaman detailnya.          | Wajib     |
 | `REQ-F-PRG-010` | Halaman Program **SEBAIKNYA** menyediakan penyaringan berdasarkan unit pengelola.                                                                                            | Sebaiknya |
 | `REQ-F-PRG-011` | Administrator **HARUS** dapat mengelola beberapa gambar pada Program dan memilih tepat satu gambar dari galeri tersebut sebagai thumbnail.                                      | Wajib     |
+| `REQ-F-PRG-012` | Administrator **HARUS** dapat mengelola deskripsi Program yang terstruktur, meliputi materi, metode pembelajaran, jadwal kelas, biaya, dan catatan biaya.                   | Wajib     |
 
 ## Kebutuhan validasi dan integritas
 
@@ -56,6 +57,9 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 - Jika Program memiliki galeri gambar, tepat satu gambar HARUS dipilih sebagai thumbnail.
 - Referensi Program yang digunakan oleh Lead HARUS tetap dapat dikenali meskipun Program dinonaktifkan.
 - Pengunjung tidak boleh mengubah unit pengelola melalui data yang dikirim dari sisi klien.
+- Jadwal Program menyimpan hari, rentang waktu, dan mata pelajaran sebagai entri terstruktur.
+- Materi dan metode pembelajaran disimpan sebagai daftar butir yang dapat diurutkan.
+- Biaya dapat memiliki periode dan keterangan tambahan, misalnya frekuensi kelas dan batas peserta.
 
 ## Kebutuhan integrasi
 
@@ -103,6 +107,7 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 | `AC-PRG-009` | Program QFA menampilkan lencana identitas QFA dan halaman detailnya menggunakan identitas visual QFA.                                                            |
 | `AC-PRG-010` | Pengunjung dapat menyaring daftar Program berdasarkan unit pengelola apabila fitur penyaringan diterapkan.                                                       |
 | `AC-PRG-011` | Administrator dapat menambah dan mengurutkan beberapa gambar pada Program serta memilih satu gambar galeri sebagai thumbnail; thumbnail di luar galeri ditolak.   |
+| `AC-PRG-012` | Administrator dapat mengisi dan mengurutkan materi, metode pembelajaran, jadwal kelas, biaya beserta periode, dan catatan biaya; halaman detail menampilkan bagian yang terisi. |
 
 ## Batasan modul
 
