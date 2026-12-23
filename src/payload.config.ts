@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
 import { Users } from "@/modules/auth/collections/Users";
 import { Media } from "@/modules/cms/collections/Media";
+import { ConsentVersions } from "@/modules/privacy/collections/ConsentVersions";
+import { PrivacySettings } from "@/modules/privacy/globals/PrivacySettings";
 import { Programs } from "@/modules/program/collections/Programs";
 import { SiteSettings } from "@/modules/settings/globals/SiteSettings";
 import { s3Storage } from "@payloadcms/storage-s3";
@@ -46,7 +48,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
   },
-  collections: [Users, Media, Programs],
+  collections: [Users, Media, ConsentVersions, Programs],
   db: postgresAdapter({
     pool: {
       connectionString: requiredEnvironmentVariable("DATABASE_URL"),
@@ -58,7 +60,7 @@ export default buildConfig({
   graphQL: {
     disable: true,
   },
-  globals: [SiteSettings],
+  globals: [PrivacySettings, SiteSettings],
   secret: requiredEnvironmentVariable("PAYLOAD_SECRET"),
   plugins: [
     s3Storage({
