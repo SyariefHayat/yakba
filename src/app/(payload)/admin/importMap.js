@@ -1,8 +1,14 @@
+import { LeadAdminDashboardCard as LeadAdminDashboardCard_7eea1cec168d1c6f74c056b605711e1a } from '../../../../src/modules/lead/admin/LeadAdminDashboardCard'
+import { LeadAdminNavLink as LeadAdminNavLink_69b2676ffd168c10c1eb3d1a9cf65335 } from '../../../../src/modules/lead/admin/LeadAdminNavLink'
+import { LeadAdminView as LeadAdminView_e59448f03a3b4049bbe875efb03ad602 } from '../../../../src/modules/lead/admin/LeadAdminView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/src/modules/lead/admin/LeadAdminDashboardCard#LeadAdminDashboardCard": LeadAdminDashboardCard_7eea1cec168d1c6f74c056b605711e1a,
+  "/src/modules/lead/admin/LeadAdminNavLink#LeadAdminNavLink": LeadAdminNavLink_69b2676ffd168c10c1eb3d1a9cf65335,
+  "/src/modules/lead/admin/LeadAdminView#LeadAdminView": LeadAdminView_e59448f03a3b4049bbe875efb03ad602,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

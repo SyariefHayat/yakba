@@ -221,7 +221,11 @@ Antarmuka teknis awal yang direncanakan:
 | Antarmuka                   | Fungsi                                                                             |
 | --------------------------- | ---------------------------------------------------------------------------------- |
 | `POST /api/v1/leads`        | Menerima dan memproses pengiriman lead.                                            |
-| Endpoint administratif lead | Menyediakan daftar, detail, penyaringan, ekspor, dan penghapusan lead untuk admin. |
+| `GET /api/v1/admin/leads` | Menyediakan daftar lead berhalaman dengan pencarian nama dan filter target/tanggal. |
+| `GET /api/v1/admin/leads/export` | Mengekspor hasil yang sama dengan filter aktif ke CSV. |
+| `DELETE /api/v1/admin/leads/{id}` | Menghapus lead secara permanen setelah memeriksa sesi admin. |
+
+Endpoint administratif menggunakan Payload Auth dari cookie sesi dan memeriksa autentikasi di server. Respons daftar dan ekspor tidak disimpan dalam cache. UI admin menggunakan custom view Payload, sedangkan query tabel `leads` dan migration tetap dimiliki Drizzle.
 
 Rincian endpoint administratif, kontrak request/response, dan implementasi akses ditentukan pada tahap desain API.
 

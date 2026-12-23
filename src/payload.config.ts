@@ -47,6 +47,17 @@ if (storageValues.some(Boolean) && !storageConfigured) {
 export default buildConfig({
   admin: {
     user: Users.slug,
+    components: {
+      afterDashboard: ["/src/modules/lead/admin/LeadAdminDashboardCard#LeadAdminDashboardCard"],
+      afterNavLinks: ["/src/modules/lead/admin/LeadAdminNavLink#LeadAdminNavLink"],
+      views: {
+        leadManagement: {
+          Component: "/src/modules/lead/admin/LeadAdminView#LeadAdminView",
+          exact: true,
+          path: "/leads",
+        },
+      },
+    },
   },
   collections: [Users, Media, ConsentVersions, Programs],
   db: postgresAdapter({
