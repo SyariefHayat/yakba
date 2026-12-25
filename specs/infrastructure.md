@@ -37,6 +37,8 @@ Nama berikut adalah nama rancangan yang tercantum dalam architecture overview; i
 | `REVALIDATE_SECRET`            | Autentikasi pemicu revalidasi         | Ya                                                  |
 | `NEXT_PUBLIC_SITE_URL`         | URL situs yang boleh diketahui client | Tidak, tetapi nilainya harus khusus lingkungan      |
 
+Untuk `DATABASE_URL` Supabase, gunakan connection string **Session pooler** dari menu **Connect** (port `5432`). Host direct database dapat menggunakan IPv6 dan tidak terjangkau dari sebagian jaringan IPv4-only. Salin host, username, dan parameter persis dari dashboard; jangan menebak nilai pooler. Simpan connection string hanya di environment lokal atau secret manager.
+
 Simpan secret di environment lokal yang diabaikan Git atau secret manager platform. Batasi akses dan rotasi setelah kebocoran. Variabel berawalan `NEXT_PUBLIC_` dianggap dapat dilihat publik.
 
 Integrasi upload Payload menggunakan adapter S3 kompatibel Supabase Storage. Buat bucket untuk media Payload dan aktifkan S3 protocol di pengaturan Storage Supabase. Access key S3 memiliki akses server-side lintas bucket, jadi simpan hanya pada environment server dan jangan gunakan key publishable/anon. Adapter baru diaktifkan setelah kelima variabel `SUPABASE_STORAGE_*` tersedia; sebelum itu upload memakai penyimpanan lokal Payload.

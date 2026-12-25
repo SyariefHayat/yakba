@@ -21,7 +21,7 @@ The public site starts in `src/app/(public)/`. Payload Admin Panel routes are in
 ## Payload local setup
 
 1. Copy `.env.example` to `.env.local`.
-2. Set `DATABASE_URL` to a development PostgreSQL connection string and `PAYLOAD_SECRET` to a generated secret. Keep both values out of Git.
+2. Set `DATABASE_URL` to the development PostgreSQL connection string copied from **Supabase Dashboard → Connect → Session pooler** (port `5432`), and set `PAYLOAD_SECRET` to a generated secret. Keep both values out of Git. The direct database host (`db.<project-ref>.supabase.co`) can resolve to IPv6 and time out on IPv4-only networks; use the Session pooler string supplied by the dashboard instead of constructing its host or username manually.
 3. Create a Payload migration with `npm run payload -- migrate:create` and apply it to the development database with `npm run payload -- migrate`.
 4. Start the application with `npm run dev` and open `/admin/create-first-user` to provision the first local administrator.
 5. Sign in at `/admin` and create the second administrator from the authenticated Admin Panel.
