@@ -96,7 +96,7 @@ const FeatureSection = () => {
   }, []);
 
   return (
-    <section className="w-full min-h-screen flex flex-col items-center justify-center gap-8 sm:gap-15 bg-[#FFD502] overflow-hidden relative">
+    <section className="w-full min-h-screen flex flex-col items-center justify-center gap-10 sm:gap-16 bg-[#FFD502] overflow-hidden relative">
       <div className="w-[90%] max-w-5xl bg-white p-6 sm:px-10 sm:py-14 md:px-20 md:py-20 rounded-3xl space-y-14 md:space-y-20">
         {FEATURES_ITEMS.map(
           (
@@ -162,7 +162,7 @@ const FeatureSection = () => {
       </div>
 
       {/* ── CTA + Tree ── */}
-      <div ref={ctaRef} className="w-full flex justify-center mb-20 px-4">
+      <div ref={ctaRef} className="w-full flex justify-center mb-15 px-4">
         {/* Teks CTA */}
         <div className="w-full sm:w-[90%] lg:w-[80%] text-center space-y-6 sm:space-y-7 z-10">
           <h2
@@ -183,7 +183,7 @@ const FeatureSection = () => {
             terus bereksplorasi dan mengembangkan kemampuannya.
           </p>
           <div ref={ctaButtonRef} style={{ opacity: 0 }}>
-            <Link href="/program">
+            <Link href="https://wa.me/6285850811655">
               <span className="inline-flex items-center gap-2 bg-[#1A3F26] text-white px-6 py-3 rounded-full">
                 Konsultasi Sekarang
               </span>

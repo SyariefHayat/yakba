@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { PRODUCT_ITEMS } from "@/lib/constants";
-import { ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
@@ -82,7 +80,7 @@ const ProductSection = () => {
   }, []);
 
   return (
-    <section className="px-5 sm:px-10 lg:px-16 pt-16 sm:pt-24 overflow-hidden">
+    <section className="px-5 sm:px-10 lg:px-16 overflow-hidden">
       {/* Header */}
       <header className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
         <h2

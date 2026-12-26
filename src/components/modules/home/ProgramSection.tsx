@@ -82,7 +82,7 @@ const ProgramSection = () => {
   }, []);
 
   return (
-    <section className="px-5 sm:px-10 lg:px-16 pt-16 sm:pt-24 pb-8 sm:pb-12 overflow-hidden">
+    <section className="px-5 sm:px-10 lg:px-16 my-10 sm:my-16 overflow-hidden">
       {/* Header */}
       <header className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
         <h2

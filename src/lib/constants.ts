@@ -195,32 +195,32 @@ export const FOOTER_ITEMS = [
       {
         label: "WhatsApp",
         href: "https://api.whatsapp.com/send/?phone=6285850811655&text&type=phone_number&app_absent=0",
-        icon: "/wa-icon.png",
+        icon: "/icon/wa-icon.png",
       },
       {
         label: "TikTok",
         href: "https://www.tiktok.com/@yakbalearningcenter",
-        icon: "/tiktok-icon.png",
+        icon: "/icon/tiktok-icon.png",
       },
       {
         label: "Instagram",
         href: "https://www.instagram.com/yakbalearningcenter/",
-        icon: "/ig-icon.png",
+        icon: "/icon/ig-icon.png",
       },
       {
         label: "YouTube",
         href: "https://www.youtube.com/channel/UCBmhgrFbJOuRV2lzThO275A",
-        icon: "/yt-icon.png",
+        icon: "/icon/yt-icon.png",
       },
       {
         label: "Facebook",
         href: "https://www.facebook.com/yakbalearningcenter",
-        icon: "/fb-icon.png",
+        icon: "/icon/fb-icon.png",
       },
       {
         label: "Lemon8",
         href: "https://www.lemon8-app.com/@yakbalearningcenter",
-        icon: "/lemon8-icon.png",
+        icon: "/icon/lemon8-icon.png",
       },
     ],
   },
