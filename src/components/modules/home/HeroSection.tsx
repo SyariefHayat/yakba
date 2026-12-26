@@ -70,7 +70,7 @@ const HeroSection = () => {
 
       <Ellipse
         className="absolute w-[80vw] lg:w-[60vw]
-    bottom-[4%] md:bottom-[-3%] lg:bottom-[-13%] left-auto"
+    bottom-[-4%] md:bottom-[-3%] lg:bottom-[-13%] left-auto"
       />
     </section>
   );
