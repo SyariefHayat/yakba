@@ -8,34 +8,38 @@ export const MENU_ITEMS = [
 
 export const FEATURES_ITEMS = [
   {
-    id: "video-belajar-anak",
-    title: "Video Belajar Anak",
+    id: "belajar-ceria-tumbuh-bermakna",
+    title: "Belajar Ceria, Tumbuh Bermakna",
     description:
-      "Konten video yang membantu anak menghafal doa dan memahami nilai Islam dengan mudah.",
-    image: "/video-belajar-anak.png",
-    imageAlt: "Ilustrasi video belajar anak",
+      "Tempat anak belajar, berkreasi, dan tumbuh dengan nilai Islami.",
+    image: "/home/belajar-ceria-tumbuh-bermakna.jpg",
+    imageAlt: "Ilustrasi anak belajar ceria dan tumbuh bermakna",
     isReverse: false,
-    href: "/program",
+    textButton: "Kenali Kami",
+    href: "/about",
   },
   {
-    id: "materi-terstruktur",
-    title: "Materi Terstruktur",
+    id: "asyik-belajar-al-quran",
+    title: "Seasyik Itu Belajar Al Qur'an!",
     description:
-      "Materi disusun bertahap dan mudah diikuti oleh anak usia dini.",
-    image: "/materi-terstruktur.png",
-    imageAlt: "Ilustrasi materi terstruktur",
+      "Belajar Al-Qur'an, tahsin, dan nilai Islami dengan cara menyenangkan.",
+    image: "/home/asyik-belajar-al-quran.jpg",
+    imageAlt: "Ilustrasi anak belajar Al Qur'an dengan cara menyenangkan",
     isReverse: true,
-    href: "/program",
+    textButton: "Kenali Quran Fun Academy",
+    href: "/quran-fun-academy",
   },
   {
-    id: "untuk-orang-tua-&-guru",
-    title: "Untuk Orang Tua & Guru",
+    id: "dipercaya-130k-audiens",
+    title: "Dipercaya 130.000+ Audiens",
     description:
-      "Cocok digunakan untuk belajar di rumah maupun di sekolah / TPA.",
-    image: "/untuk-orang-tua-&-guru.png",
-    imageAlt: "Ilustrasi untuk orang tua & guru",
+      "Menjadi bagian dari komunitas orang tua dan anak yang tumbuh bersama konten edukasi YAKBA.",
+    image: "/home/dipercaya-130k-audiens.jpg",
+    imageAlt:
+      "Ilustrasi komunitas orang tua dan anak yang tumbuh bersama konten edukasi YAKBA",
     isReverse: false,
-    href: "/program",
+    textButton: "Ikuti Perjalanan Kami",
+    href: "/https://www.tiktok.com/@yakbalearningcenter",
   },
 ];
 
