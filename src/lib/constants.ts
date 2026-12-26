@@ -108,28 +108,28 @@ export const METHOD_ITEMS = [
 
 export const PROGRAM_ITEMS = [
   {
-    id: "doa-harian-anak",
-    title: "Doa Harian Anak",
-    image: "/doa-harian-anak.png",
-    imageAlt: "Ilustrasi doa harian anak",
-    description:
-      "Membantu anak menghafal doa sehari-hari dengan cara yang mudah dan menyenangkan.",
-  },
-  {
     id: "belajar-mengaji",
     title: "Belajar Mengaji",
-    image: "/belajar-mengaji.png",
-    imageAlt: "Ilustrasi belajar mengaji",
+    image: "/program/belajar-mengaji.jpg",
+    imageAlt: "Ilustrasi kelompok anak belajar mengaji",
     description:
-      "Mengenal huruf hijaiyah dan membaca Al-Qur'an dengan dasar tajwid.",
+      "Mengenal dan mempelajari Al-Qur'an melalui kegiatan belajar yang menyenangkan.",
   },
   {
-    id: "aktivitas-kreatif-anak",
-    title: "Aktivitas Kreatif Anak",
-    image: "/aktivitas-kreatif-anak.png",
+    id: "bahasa-inggris-dan-arab",
+    title: "Bahasa Inggris & Arab",
+    image: "/program/bahasa-inggris-dan-arab.jpg",
+    imageAlt: "Ilustrasi belajar bahasa Inggris dan Arab",
+    description:
+      "Mengenalkan bahasa asing melalui aktivitas yang interaktif dan menyenangkan.",
+  },
+  {
+    id: "kreativitas-seni-dan-karya",
+    title: "Kreativitas Seni & Karya",
+    image: "/program/kreativitas-seni-dan-karya.jpg",
     imageAlt: "Ilustrasi aktivitas kreatif anak",
     description:
-      "Menggambar, bercerita, dan bermain untuk mengembangkan imajinasi dan kepercayaan diri.",
+      "Mengajak anak berekspresi, berkreasi, dan menghasilkan karya kreatif.",
   },
 ];
 
