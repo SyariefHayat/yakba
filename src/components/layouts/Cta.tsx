@@ -232,7 +232,7 @@ const Cta = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative px-4 sm:px-10 lg:px-16 mt-10 sm:mt-16 overflow-hidden"
+      className="relative px-4 sm:px-10 lg:px-16 mt-10 sm:mt-16 overflow-hidden hidden lg:block"
     >
       <header className="w-full sm:w-[90%] lg:w-[80%] mx-auto text-center space-y-5 sm:space-y-6">
         <h2
@@ -363,26 +363,6 @@ const Cta = () => {
             />
           </svg>
         </div>
-      </div>
-
-      {/* Left & Right Line flush to screen edges (tablet) */}
-      <div className="hidden md:block lg:hidden absolute left-0 bottom-14 z-20 pointer-events-none">
-        <LeftLine
-          color="#FFD502"
-          flipX={true}
-          scale={0.75}
-          delay={0.5}
-          scrollTrigger
-        />
-      </div>
-      <div className="hidden md:block lg:hidden absolute right-0 bottom-14 z-20 pointer-events-none">
-        <LeftLine
-          color="#FFD502"
-          flipX={false}
-          scale={0.75}
-          delay={0.5}
-          scrollTrigger
-        />
       </div>
 
       {/* Left & Right Line flush to screen edges (desktop) */}

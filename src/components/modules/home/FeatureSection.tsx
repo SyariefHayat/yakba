@@ -97,7 +97,7 @@ const FeatureSection = () => {
 
   return (
     <section className="w-full min-h-screen flex flex-col items-center justify-center gap-10 sm:gap-16 bg-[#FFD502] overflow-hidden relative">
-      <div className="w-[90%] max-w-5xl bg-white p-6 sm:px-10 sm:py-14 md:px-20 md:py-20 rounded-3xl space-y-14 md:space-y-20">
+      <div className="w-[90%] max-w-5xl bg-white p-6 sm:px-10 md:px-20 sm:py-14 md:py-20 rounded-3xl space-y-10 md:space-y-20">
         {FEATURES_ITEMS.map(
           (
             {
@@ -118,15 +118,15 @@ const FeatureSection = () => {
                 articleRefs.current[index] = el;
               }}
               aria-labelledby={`feature-${id}`}
-              className={`w-full flex flex-col gap-8 items-center
-              lg:flex-row lg:items-center lg:justify-between lg:gap-10
-              ${isReverse ? "lg:flex-row-reverse" : "lg:flex-row"}`}
+              className={`w-full flex flex-col-reverse gap-8 items-center
+              md:flex-row md:items-center md:justify-between md:gap-10
+              ${isReverse ? "md:flex-row-reverse" : "md:flex-row"}`}
             >
               {/* Teks */}
               <div
                 data-animate="text"
                 style={{ opacity: 0 }}
-                className="w-full lg:w-[40%] flex flex-col items-start gap-4"
+                className="w-full md:w-[40%] flex flex-col items-start gap-4"
               >
                 <h3
                   id={`feature-${id}`}
@@ -146,7 +146,7 @@ const FeatureSection = () => {
               <figure
                 data-animate="image"
                 style={{ opacity: 0 }}
-                className="w-full lg:w-[55%] h-56 sm:h-72 md:h-80 rounded-2xl m-0 shrink-0 overflow-hidden"
+                className="w-full md:w-[55%] h-56 sm:h-72 md:h-80 rounded-2xl m-0 shrink-0 overflow-hidden"
                 role="img"
                 aria-label={imageAlt}
               >
@@ -164,7 +164,7 @@ const FeatureSection = () => {
       {/* ── CTA + Tree ── */}
       <div ref={ctaRef} className="w-full flex justify-center mb-15 px-4">
         {/* Teks CTA */}
-        <div className="w-full sm:w-[90%] lg:w-[80%] text-center space-y-6 sm:space-y-7 z-10">
+        <div className="w-full sm:w-[90%] lg:w-[80%] text-center space-y-6 sm:space-y-7 z-10 hidden lg:block">
           <h2
             ref={ctaHeadingRef}
             style={{ opacity: 0 }}

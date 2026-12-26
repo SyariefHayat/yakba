@@ -8,9 +8,14 @@ import gsap from "gsap";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const Navbar = () => {
+  const pathname = usePathname();
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
   const [isOpen, setIsOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -123,21 +128,28 @@ const Navbar = () => {
             alt="Logo"
             width={100}
             height={100}
+            loading="eager"
             className="w-16 h-16 md:w-20 md:h-20"
           />
         </Link>
 
         <ul className="hidden lg:flex gap-5 bg-white px-6 py-3 rounded-full text-[#1A3F26]">
-          {MENU_ITEMS.map((item) => (
-            <li key={item.label}>
-              <Link
-                href={item.href}
-                className="relative text-base text-[#121212] hover:text-[#FF6900] transition-colors"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
+          {MENU_ITEMS.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <li key={item.label}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative text-base hover:text-[#FF6900] transition-colors ${
+                    active ? "text-[#FF6900]" : "text-[#121212]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         {/* CTA Button Desktop */}
@@ -234,23 +246,29 @@ const Navbar = () => {
           <div className="flex-1 relative z-10 flex flex-col justify-between px-6 py-8 md:px-10 overflow-y-auto">
             {/* Menu List: Menu -> garis horizontal -> Menu */}
             <ul className="relative z-10 flex flex-col w-full">
-              {MENU_ITEMS.map((item, index) => (
-                <li
-                  key={item.label}
-                  ref={(el) => {
-                    menuItemsRef.current[index] = el;
-                  }}
-                  className="border-b border-white/25"
-                >
-                  <Link
-                    href={item.href}
-                    onClick={handleClose}
-                    className="block py-4 md:py-5 text-2xl md:text-3xl font-heading font-bold text-white hover:text-[#FFD502] transition-colors"
+              {MENU_ITEMS.map((item, index) => {
+                const active = isActive(item.href);
+                return (
+                  <li
+                    key={item.label}
+                    ref={(el) => {
+                      menuItemsRef.current[index] = el;
+                    }}
+                    className="border-b border-white/25"
                   >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+                    <Link
+                      href={item.href}
+                      onClick={handleClose}
+                      aria-current={active ? "page" : undefined}
+                      className={`block py-4 md:py-5 text-2xl md:text-3xl font-heading font-bold hover:text-[#FFD502] transition-colors ${
+                        active ? "text-[#FFD502]" : "text-white"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
 
             {/* CTA Mobile */}
