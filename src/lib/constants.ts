@@ -137,15 +137,15 @@ export const PRODUCT_ITEMS = [
   {
     id: "doa-harian-anak",
     title: "Video Doa Harian Anak",
-    image: "/video-doa-harian-anak.png",
+    image: "/product/video-doa-harian-anak.png",
     imageAlt: "Ilustrasi video doa harian anak",
     description:
       "Video animasi yang membantu anak menghafal doa sehari-hari dengan mudah.",
   },
   {
-    id: "belajar-mengaji",
+    id: "buku-aktivitas-islami",
     title: "Buku Aktivitas Islami",
-    image: "/buku-aktivitas-islami.png",
+    image: "/product/buku-aktivitas-islami.png",
     imageAlt: "Ilustrasi buku aktivitas islami",
     description:
       "Buku mewarnai yang mengenalkan huruf hijaiyah, doa, dan kisah nabi melalui aktivitas kreatif.",
@@ -153,7 +153,7 @@ export const PRODUCT_ITEMS = [
   {
     id: "aktivitas-kreatif-anak",
     title: "Merchandise Yakba",
-    image: "/merchandise-yakba.png",
+    image: "/product/merchandise-yakba.png",
     imageAlt: "Ilustrasi merchandise yakba",
     description:
       "Produk eksklusif Yakba seperti kaos dan tas dengan desain islami untuk anak.",

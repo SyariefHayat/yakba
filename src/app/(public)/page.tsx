@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import HeroSection from "@/components/modules/home/HeroSection";
 import FeatureSection from "@/components/modules/home/FeatureSection";
 import ProgramSection from "@/components/modules/home/ProgramSection";
+import ProductSection from "@/components/modules/home/ProductSection";
 
 export const metadata: Metadata = { title: "Beranda | YAKBA Learning Center" };
 
@@ -11,6 +12,7 @@ export default function HomePage() {
       <HeroSection />
       <FeatureSection />
       <ProgramSection />
+      <ProductSection />
     </main>
   );
 }
