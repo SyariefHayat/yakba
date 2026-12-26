@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 import LeftLine from "../modules/elements/LeftLine";
 import Tree from "../modules/elements/Tree";
-import YakbaText from "../modules/elements/YakbaText";
+import YakbaText from "../modules/home/YakbaText";
 
 gsap.registerPlugin(ScrollTrigger);
 

@@ -1,3 +1,4 @@
+import { type ReactNode } from "react";
 import CloudCenter from "../elements/CloudCenter";
 import CloudLeft from "../elements/CloudLeft";
 import CloudRight from "../elements/CloudRight";
@@ -9,9 +10,12 @@ import RightLine from "../elements/RightLine";
 import Star from "../elements/Star";
 import Sun from "../elements/Sun";
 import Tree from "../elements/Tree";
-import YakbaText from "../elements/YakbaText";
 
-const HeroSection = () => {
+interface HeroSectionProps {
+  children: ReactNode;
+}
+
+const HeroSection = ({ children }: HeroSectionProps) => {
   return (
     <section className="w-full min-h-screen flex flex-col items-center justify-center bg-[#FFD502] overflow-hidden relative">
       <CloudLeft className="absolute w-[42vw] md:w-60 top-8 left-0 md:left-[5%] md:top-10 lg:left-[12%]" />
@@ -46,7 +50,7 @@ const HeroSection = () => {
 
       <div className="w-full flex items-center justify-center lg:justify-between mt-32 md:mt-14 lg:mt-20">
         <RightLine />
-        <YakbaText />
+        {children}
         <LeftLine color="#FFF" className="hidden lg:block" />
       </div>
 
