@@ -31,7 +31,7 @@ export const FEATURES_ITEMS = [
   },
   {
     id: "dipercaya-130k-audiens",
-    title: "Dipercaya 130.000+ Audiens",
+    title: "Dipercaya 130k+ Audiens",
     description:
       "Menjadi bagian dari komunitas orang tua dan anak yang tumbuh bersama konten edukasi YAKBA.",
     image: "/home/dipercaya-130k-audiens.jpg",
@@ -44,40 +44,41 @@ export const FEATURES_ITEMS = [
 ];
 
 export const STORY_PARAGRAPHS = [
-  "Kami percaya bahwa setiap anak dapat belajar dengan lebih mudah ketika prosesnya dibuat menyenangkan, dekat dengan dunia mereka, dan penuh makna.",
-  "Banyak orang tua ingin mengajarkan doa dan nilai Islam kepada anak sejak dini, namun sering menghadapi tantangan — anak cepat bosan, sulit fokus, atau kurang tertarik dengan metode belajar yang monoton.",
-  "Yakba Learning Center hadir sebagai solusi dengan menghadirkan pembelajaran yang lebih dekat dengan dunia anak. Melalui video, cerita, dan aktivitas kreatif, kami membantu anak belajar dengan cara yang lebih menyenangkan dan mudah dipahami.",
+  "YAKBA Learning Center merupakan lembaga pendidikan dan kreator konten edukasi Islami untuk anak usia TK hingga SD, dengan menghadirkan pengalaman belajar yang menyenangkan melalui nilai-nilai agama, pengetahuan, kreativitas, dan eksplorasi.",
 ];
 
-export const MISSION_ITEMS = [
+export const VISION_MISSION_ITEMS = [
   {
-    title: "Membantu Anak Belajar Doa & Adab",
-    description:
-      "Membantu anak memahami dan menghafal doa serta membiasakan adab dalam kehidupan sehari-hari dengan cara yang mudah dan menyenangkan.",
-    icon: "BookOpen",
+    id: "vision",
+    title: "Visi Kami",
+    desc: "Menjadi ruang pendidikan yang mendukung tumbuh kembang anak melalui pengalaman belajar yang edukatif, kreatif, menyenangkan, dan berlandaskan nilai-nilai Islami.",
+    image: "/about/vision.jpg",
+    imageAlt: "Ilustrasi visi Yakba Learning Center",
+    isReverse: false,
   },
   {
-    title: "Konten Edukasi Islami yang Menarik",
-    description:
-      "Menyediakan materi pembelajaran islami melalui video dan media interaktif yang dirancang agar mudah dipahami oleh anak.",
-    icon: "PlayCircle",
+    id: "mission",
+    title: "Misi Kami",
+    desc: [
+      "Menanamkan nilai-nilai Islami dan membangun karakter anak.",
+      "Mengembangkan pengetahuan, bahasa, dan kreativitas anak.",
+      "Menumbuhkan rasa ingin tahu melalui eksplorasi dan pengalaman belajar yang menyenangkan.",
+    ],
+    image: "/about/mission.jpg",
+    imageAlt: "Ilustrasi misi Yakba Learning Center",
+    isReverse: true,
   },
   {
-    title: "Mendukung Peran Orang Tua",
-    description:
-      "Membantu orang tua dalam mendampingi proses belajar anak melalui konten yang praktis dan mudah digunakan di rumah.",
-    icon: "Users",
-  },
-  {
-    title: "Media Belajar Sesuai Perkembangan Anak",
-    description:
-      "Mengembangkan materi pembelajaran yang disesuaikan dengan tahap tumbuh kembang anak agar proses belajar lebih efektif.",
-    icon: "TrendingUp",
+    id: "Quran-fun-academy",
+    title: "Qur'an Fun Academy",
+    desc: "YAKBA menghadirkan Qur’an Fun Academy sebagai unit pendidikan yang berfokus pada pembelajaran Al-Qur'an dan edukasi Islam untuk anak.",
+    image: "/about/quran-fun-academy.png",
+    imageAlt: "Ilustrasi Qur'an Fun Academy",
+    isReverse: false,
+    buttonText: "Kenali Quran Fun Academy",
+    href: "/quran-fun-academy",
   },
 ];
-
-export const VISION =
-  "Menjadi platform pembelajaran islami untuk anak yang menyenangkan, mudah diakses, dan berdampak dalam membentuk kebiasaan baik sejak dini.";
 
 export const METHOD_ITEMS = [
   {

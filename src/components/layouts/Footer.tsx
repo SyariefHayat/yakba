@@ -16,7 +16,7 @@ interface FooterColumn {
 
 const Footer = () => {
   return (
-    <footer className="px-5 sm:px-10 lg:px-16 pt-10">
+    <footer className="px-5 sm:px-10 lg:px-16 pt-10 lg:pt-0">
       {/* Columns */}
       <div className="w-full grid grid-cols-2 sm:grid-cols-3 md:flex md:flex-nowrap md:justify-between gap-8 md:gap-6">
         {FOOTER_ITEMS.map((column, index) => (
@@ -25,7 +25,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="w-full mt-10 lg:mt-0 py-6 border-t border-[#1A3F26]/10 mx-auto flex flex-col md:flex-row items-center justify-center md:justify-between gap-2 md:gap-0 font-poppins text-xs md:text-sm text-[#4A5568] text-center">
+      <div className="w-full mt-10 py-6 border-t border-[#1A3F26]/10 mx-auto flex flex-col md:flex-row items-center justify-center md:justify-between gap-2 md:gap-0 font-poppins text-xs md:text-sm text-[#4A5568] text-center">
         <p>© 2026 Yakba Learning Center. All rights reserved.</p>
         <div className="flex gap-4">
           {BOTTOM_LINKS.map((link, index) => (

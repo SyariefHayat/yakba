@@ -303,7 +303,6 @@ const Tree = ({
       className={`flex items-end -space-x-5 ${className}`}
     >
       {size === "sm" ? (
-        // sm: urutan selalu TallSm (kiri) + ShortSm (kanan), pair tidak flip
         <>
           {TreeShortSm}
           {TreeTallSm}
