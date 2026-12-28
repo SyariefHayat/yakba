@@ -43,70 +43,6 @@ export const FEATURES_ITEMS = [
   },
 ];
 
-export const STORY_PARAGRAPHS = [
-  "YAKBA Learning Center merupakan lembaga pendidikan dan kreator konten edukasi Islami untuk anak usia TK hingga SD, dengan menghadirkan pengalaman belajar yang menyenangkan melalui nilai-nilai agama, pengetahuan, kreativitas, dan eksplorasi.",
-];
-
-export const VISION_MISSION_ITEMS = [
-  {
-    id: "vision",
-    title: "Visi Kami",
-    desc: "Menjadi ruang pendidikan yang mendukung tumbuh kembang anak melalui pengalaman belajar yang edukatif, kreatif, menyenangkan, dan berlandaskan nilai-nilai Islami.",
-    image: "/about/vision.jpg",
-    imageAlt: "Ilustrasi visi Yakba Learning Center",
-    isReverse: false,
-  },
-  {
-    id: "mission",
-    title: "Misi Kami",
-    desc: [
-      "Menanamkan nilai-nilai Islami dan membangun karakter anak.",
-      "Mengembangkan pengetahuan, bahasa, dan kreativitas anak.",
-      "Menumbuhkan rasa ingin tahu melalui eksplorasi dan pengalaman belajar yang menyenangkan.",
-    ],
-    image: "/about/mission.jpg",
-    imageAlt: "Ilustrasi misi Yakba Learning Center",
-    isReverse: true,
-  },
-  {
-    id: "Quran-fun-academy",
-    title: "Qur'an Fun Academy",
-    desc: "YAKBA menghadirkan Qur’an Fun Academy sebagai unit pendidikan yang berfokus pada pembelajaran Al-Qur'an dan edukasi Islam untuk anak.",
-    image: "/about/quran-fun-academy.png",
-    imageAlt: "Ilustrasi Qur'an Fun Academy",
-    isReverse: false,
-    buttonText: "Kenali Quran Fun Academy",
-    href: "/quran-fun-academy",
-  },
-];
-
-export const METHOD_ITEMS = [
-  {
-    title: "Bercerita",
-    subtitle: "Storytelling",
-    description:
-      "Melalui cerita, anak-anak belajar memahami dunia, mengembangkan imajinasi, dan membangun empati. Setiap sesi belajar dimulai dengan kisah yang menarik dan relevan.",
-    bgColor: "#E85206",
-    icon: "BookMarked",
-  },
-  {
-    title: "Bermain",
-    subtitle: "Play-based Learning",
-    description:
-      "Bermain adalah cara alami anak belajar. Kami merancang permainan edukatif yang merangsang kreativitas, kemampuan problem-solving, dan kerja sama tim.",
-    bgColor: "#0474BE",
-    icon: "Gamepad2",
-  },
-  {
-    title: "Bernyanyi",
-    subtitle: "Music & Rhythm",
-    description:
-      "Musik dan nyanyian memperkuat daya ingat dan membuat pembelajaran lebih berkesan. Lagu-lagu edukatif kami dirancang untuk membantu anak menghafal dan memahami konsep.",
-    bgColor: "#1A3F26",
-    icon: "Music2",
-  },
-];
-
 export const PROGRAM_ITEMS = [
   {
     id: "belajar-mengaji",
@@ -158,6 +94,101 @@ export const PRODUCT_ITEMS = [
     imageAlt: "Ilustrasi merchandise yakba",
     description:
       "Produk eksklusif Yakba seperti kaos dan tas dengan desain islami untuk anak.",
+  },
+];
+
+export const STORY_PARAGRAPHS = [
+  "YAKBA Learning Center merupakan lembaga pendidikan dan kreator konten edukasi Islami untuk anak usia TK hingga SD, dengan menghadirkan pengalaman belajar yang menyenangkan melalui nilai-nilai agama, pengetahuan, kreativitas, dan eksplorasi.",
+];
+
+export const VISION_MISSION_ITEMS = [
+  {
+    id: "vision",
+    title: "Visi Kami",
+    desc: "Menjadi ruang pendidikan yang mendukung tumbuh kembang anak melalui pengalaman belajar yang edukatif, kreatif, menyenangkan, dan berlandaskan nilai-nilai Islami.",
+    image: "/about/vision.jpg",
+    imageAlt: "Ilustrasi visi Yakba Learning Center",
+    isReverse: false,
+  },
+  {
+    id: "mission",
+    title: "Misi Kami",
+    desc: [
+      "Menanamkan nilai-nilai Islami dan membangun karakter anak.",
+      "Mengembangkan pengetahuan, bahasa, dan kreativitas anak.",
+      "Menumbuhkan rasa ingin tahu melalui eksplorasi dan pengalaman belajar yang menyenangkan.",
+    ],
+    image: "/about/mission.jpg",
+    imageAlt: "Ilustrasi misi Yakba Learning Center",
+    isReverse: true,
+  },
+  {
+    id: "Quran-fun-academy",
+    title: "Qur'an Fun Academy",
+    desc: "YAKBA menghadirkan Qur’an Fun Academy sebagai unit pendidikan yang berfokus pada pembelajaran Al-Qur'an dan edukasi Islam untuk anak.",
+    image: "/about/quran-fun-academy.png",
+    imageAlt: "Ilustrasi Qur'an Fun Academy",
+    isReverse: false,
+    buttonText: "Kenali Quran Fun Academy",
+    href: "/quran-fun-academy",
+  },
+];
+
+export const QURAN_FUN_ACADEMY_STORY = [
+  "Quran Fun Academy merupakan bagian dari YAKBA Learning Center yang menghadirkan pembelajaran Al-Qur'an dan edukasi Islam dengan pendekatan yang menyenangkan. Kami ingin membantu anak mengenal Al-Qur'an, memperbaiki bacaan, dan memahami nilai-nilai Islam melalui pengalaman belajar yang dekat dengan dunia mereka.",
+];
+
+export const QURAN_FUN_ACADEMY_ITEMS = [
+  {
+    id: "Ramah Anak",
+    title: "Ramah Anak",
+    desc: "Menghadirkan pengalaman belajar yang dekat dengan dunia anak melalui pendekatan yang menyenangkan, interaktif, dan sesuai dengan tahap perkembangannya.",
+    image: "/quran-fun-academy/ramah-anak.jpg",
+    imageAlt: "Ilustrasi pengalaman belajar yang ramah anak",
+    isReverse: false,
+  },
+  {
+    id: "Fokus Tahsin",
+    title: "Fokus Tahsin",
+    desc: "Membimbing anak mengenal dan memperbaiki bacaan Al-Qur'an secara bertahap agar tumbuh kebiasaan membaca dengan baik dan benar.",
+    image: "/quran-fun-academy/fokus-tahsin.jpg",
+    imageAlt: "Ilustrasi bimbingan tahsin Al-Qur'an",
+    isReverse: true,
+  },
+  {
+    id: "Storytelling Islami",
+    title: "Storytelling Islami",
+    desc: "Mengenalkan kisah dan nilai-nilai Islam melalui dongeng yang menarik untuk menumbuhkan imajinasi, pemahaman, dan kecintaan anak terhadap ajaran Islam.",
+    image: "/quran-fun-academy/storytelling-islami.jpg",
+    imageAlt: "Ilustrasi storytelling islami",
+    isReverse: false,
+  },
+];
+
+export const QURAN_PROGRAM_ITEMS = [
+  {
+    id: "kelas-quran-anak",
+    title: "Kelas Quran Anak",
+    image: "/program/belajar-mengaji.jpg",
+    imageAlt: "Ilustrasi kelompok anak belajar mengaji",
+    description:
+      "Belajar membaca Al-Qur'an dengan pendekatan yang ramah dan menyenangkan untuk anak.",
+  },
+  {
+    id: "belajar-tahsin",
+    title: "Belajar Tahsin",
+    image: "/quran-program/belajar-tahsin.jpg",
+    imageAlt: "Ilustrasi belajar tahsin Al-Qur'an",
+    description:
+      "Mengenal cara membaca Al-Qur'an dengan lebih baik melalui latihan dan perbaikan bacaan.",
+  },
+  {
+    id: "dongeng-islami",
+    title: "Dongeng Islami",
+    image: "/quran-program/dongeng-islami.jpg",
+    imageAlt: "Ilustrasi dongeng islami",
+    description:
+      "Mengenal kisah dan nilai-nilai Islam melalui cerita yang menarik dan mudah dipahami.",
   },
 ];
 
