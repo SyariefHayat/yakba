@@ -1,14 +1,22 @@
+import { Suspense } from "react";
 import HeroSection from "@/components/modules/home/HeroSection";
-import ProgramList from "@/components/modules/program/ProgramList";
+import ProgramCatalog from "@/components/modules/program/ProgramCatalog";
+import ProgramSkeleton from "@/components/modules/program/ProgramSkeleton";
 import ProgramText from "@/components/modules/program/ProgramText";
 
-const Page = () => {
+type PageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+const Page = ({ searchParams }: PageProps) => {
   return (
     <main>
       <HeroSection>
         <ProgramText />
       </HeroSection>
-      <ProgramList />
+      <Suspense fallback={<ProgramSkeleton />}>
+        <ProgramCatalog searchParams={searchParams} />
+      </Suspense>
     </main>
   );
 };
