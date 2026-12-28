@@ -1,3 +1,4 @@
+import { RupiahPriceField as RupiahPriceField_f0bbc01b22068c42154010d1250c6416 } from '../../../../src/modules/cms/components/RupiahPriceField'
 import { LeadAdminDashboardCard as LeadAdminDashboardCard_7eea1cec168d1c6f74c056b605711e1a } from '../../../../src/modules/lead/admin/LeadAdminDashboardCard'
 import { LeadAdminNavLink as LeadAdminNavLink_69b2676ffd168c10c1eb3d1a9cf65335 } from '../../../../src/modules/lead/admin/LeadAdminNavLink'
 import { LeadAdminView as LeadAdminView_e59448f03a3b4049bbe875efb03ad602 } from '../../../../src/modules/lead/admin/LeadAdminView'
@@ -6,6 +7,7 @@ import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc056
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/src/modules/cms/components/RupiahPriceField#RupiahPriceField": RupiahPriceField_f0bbc01b22068c42154010d1250c6416,
   "/src/modules/lead/admin/LeadAdminDashboardCard#LeadAdminDashboardCard": LeadAdminDashboardCard_7eea1cec168d1c6f74c056b605711e1a,
   "/src/modules/lead/admin/LeadAdminNavLink#LeadAdminNavLink": LeadAdminNavLink_69b2676ffd168c10c1eb3d1a9cf65335,
   "/src/modules/lead/admin/LeadAdminView#LeadAdminView": LeadAdminView_e59448f03a3b4049bbe875efb03ad602,

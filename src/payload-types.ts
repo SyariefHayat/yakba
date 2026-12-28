@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     'consent-versions': ConsentVersion;
     programs: Program;
+    products: Product;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +83,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     'consent-versions': ConsentVersionsSelect<false> | ConsentVersionsSelect<true>;
     programs: ProgramsSelect<false> | ProgramsSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -163,6 +165,7 @@ export interface Media {
    * Deskripsi singkat gambar untuk aksesibilitas.
    */
   alt: string;
+  content_hash?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -222,6 +225,10 @@ export interface Program {
   slug: string;
   managing_unit: 'yakba' | 'qfa';
   /**
+   * Pilih kategori yang ada atau ketik kategori baru, lalu tekan Enter. Bisa menambahkan beberapa kategori.
+   */
+  categories?: string[] | null;
+  /**
    * Ditampilkan pada kartu program.
    */
   summary: string;
@@ -246,6 +253,9 @@ export interface Program {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Masukkan nominal Rupiah, misalnya 216.000. Nilai disimpan sebagai angka penuh.
+   */
   price_amount?: number | null;
   price_period?: string | null;
   price_detail?: string | null;
@@ -261,6 +271,24 @@ export interface Program {
    * Pilih satu gambar dari galeri. Jika kosong, gambar pertama digunakan sebagai thumbnail.
    */
   thumbnail?: (number | null) | Media;
+  sort_order?: number | null;
+  status: 'active' | 'inactive';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  name: string;
+  description?: string | null;
+  /**
+   * Masukkan nominal Rupiah, misalnya 216.000. Nilai disimpan sebagai angka penuh.
+   */
+  price_amount: number;
+  image?: (number | null) | Media;
   sort_order?: number | null;
   status: 'active' | 'inactive';
   updatedAt: string;
@@ -305,6 +333,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'programs';
         value: number | Program;
+      } | null)
+    | ({
+        relationTo: 'products';
+        value: number | Product;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -377,6 +409,7 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  content_hash?: T;
   _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -433,6 +466,7 @@ export interface ProgramsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   managing_unit?: T;
+  categories?: T;
   summary?: T;
   description?: T;
   learning_outcomes?:
@@ -461,6 +495,20 @@ export interface ProgramsSelect<T extends boolean = true> {
   price_label?: T;
   gallery?: T;
   thumbnail?: T;
+  sort_order?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  price_amount?: T;
+  image?: T;
   sort_order?: T;
   status?: T;
   updatedAt?: T;

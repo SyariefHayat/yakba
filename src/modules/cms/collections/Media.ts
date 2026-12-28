@@ -1,4 +1,5 @@
-import type { CollectionConfig } from "payload";
+import { createHash } from "node:crypto";
+import { ValidationError, type CollectionConfig } from "payload";
 
 export const Media: CollectionConfig = {
   slug: "media",
@@ -14,6 +15,47 @@ export const Media: CollectionConfig = {
     useAsTitle: "alt",
     defaultColumns: ["alt", "filename", "updatedAt"],
   },
+  hooks: {
+    beforeChange: [
+      async ({ data, originalDoc, operation, req }) => {
+        const file = req.file;
+
+        if (!file?.data) {
+          return data;
+        }
+
+        const contentHash = createHash("sha256").update(file.data).digest("hex");
+        const duplicate = await req.payload.find({
+          collection: "media",
+          depth: 0,
+          limit: 1,
+          overrideAccess: true,
+          where: {
+            content_hash: { equals: contentHash },
+          },
+        });
+        const duplicateID = duplicate.docs[0]?.id;
+
+        if (duplicateID !== undefined && (operation === "create" || String(duplicateID) !== String(originalDoc?.id))) {
+          throw new ValidationError({
+            errors: [
+              {
+                path: "file",
+                label: "File",
+                message: "File identik sudah ada di Media. Gunakan Media yang sudah tersedia agar file tidak diunggah ulang.",
+              },
+            ],
+            req,
+          });
+        }
+
+        return {
+          ...data,
+          content_hash: contentHash,
+        };
+      },
+    ],
+  },
   fields: [
     {
       name: "alt",
@@ -22,6 +64,15 @@ export const Media: CollectionConfig = {
       label: "Teks alternatif",
       admin: {
         description: "Deskripsi singkat gambar untuk aksesibilitas.",
+      },
+    },
+    {
+      name: "content_hash",
+      type: "text",
+      unique: true,
+      index: true,
+      admin: {
+        hidden: true,
       },
     },
   ],

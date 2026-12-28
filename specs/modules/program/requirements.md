@@ -43,6 +43,8 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 | `REQ-F-PRG-010` | Halaman Program **SEBAIKNYA** menyediakan penyaringan berdasarkan unit pengelola.                                                                                            | Sebaiknya |
 | `REQ-F-PRG-011` | Administrator **HARUS** dapat mengelola beberapa gambar pada Program dan memilih tepat satu gambar dari galeri tersebut sebagai thumbnail.                                      | Wajib     |
 | `REQ-F-PRG-012` | Administrator **HARUS** dapat mengelola deskripsi Program yang terstruktur, meliputi materi, metode pembelajaran, jadwal kelas, biaya, dan catatan biaya.                   | Wajib     |
+| `REQ-F-PRG-013` | Penghapusan permanen Program **HARUS** menghapus Media yang tidak lagi dipakai konten lain dan mempertahankan Media yang masih direferensikan.                            | Wajib     |
+| `REQ-F-PRG-014` | Administrator **HARUS** dapat memilih kategori Program yang ada atau menambahkan kategori baru, dan katalog publik **HARUS** menggunakan kategori tersimpan untuk badge serta filter. | Wajib     |
 
 ## Kebutuhan validasi dan integritas
 
@@ -108,6 +110,8 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 | `AC-PRG-010` | Pengunjung dapat menyaring daftar Program berdasarkan unit pengelola apabila fitur penyaringan diterapkan.                                                       |
 | `AC-PRG-011` | Administrator dapat menambah dan mengurutkan beberapa gambar pada Program serta memilih satu gambar galeri sebagai thumbnail; thumbnail di luar galeri ditolak.   |
 | `AC-PRG-012` | Administrator dapat mengisi dan mengurutkan materi, metode pembelajaran, jadwal kelas, biaya beserta periode, dan catatan biaya; halaman detail menampilkan bagian yang terisi. |
+| `AC-PRG-013` | Setelah Program dihapus, Media khusus Program terhapus dari koleksi Media; Media yang masih digunakan Product atau Program lain tetap tersedia. |
+| `AC-PRG-014` | Administrator dapat memilih kategori Program yang ada atau mengetik kategori baru di Payload; badge dan filter katalog menampilkan kategori tersimpan. |
 
 ## Batasan modul
 

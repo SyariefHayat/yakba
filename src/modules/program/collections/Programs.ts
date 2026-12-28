@@ -1,5 +1,6 @@
 import { ValidationError, type Access, type CollectionConfig } from "payload";
 import { revalidateTag } from "next/cache";
+import { deleteOrphanedMedia } from "@/modules/cms/services/deleteOrphanedMedia";
 
 const authenticatedAdmin: Access = ({ req: { user } }) => Boolean(user);
 
@@ -149,7 +150,8 @@ export const Programs: CollectionConfig = {
       },
     ],
     afterDelete: [
-      () => {
+      async ({ doc, req }) => {
+        await deleteOrphanedMedia(req, [doc.gallery, doc.thumbnail]);
         revalidateTag("programs", { expire: 0 });
       },
     ],
@@ -189,6 +191,16 @@ export const Programs: CollectionConfig = {
                 { label: "Yakba Learning Center", value: "yakba" },
                 { label: "Qur'an Fun Academy", value: "qfa" },
               ],
+            },
+            {
+              name: "categories",
+              type: "text",
+              hasMany: true,
+              label: "Kategori Program",
+              admin: {
+                placeholder: "Ketik kategori, lalu tekan Enter",
+                description: "Pilih kategori yang ada atau ketik kategori baru, lalu tekan Enter. Bisa menambahkan beberapa kategori.",
+              },
             },
             {
               name: "summary",
@@ -245,6 +257,12 @@ export const Programs: CollectionConfig = {
                   type: "number",
                   min: 0,
                   label: "Biaya (Rupiah)",
+                  admin: {
+                    components: {
+                      Field: "/src/modules/cms/components/RupiahPriceField#RupiahPriceField",
+                    },
+                    description: "Masukkan nominal Rupiah, misalnya 216.000. Nilai disimpan sebagai angka penuh.",
+                  },
                 },
                 {
                   name: "price_period",

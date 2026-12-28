@@ -10,6 +10,7 @@ PRG bertanggung jawab untuk:
 - Menentukan aturan bisnis dan validasi data Program.
 - Menentukan status aktif dan nonaktif Program.
 - Menentukan unit pengelola setiap Program.
+- Menentukan satu atau beberapa kategori Program yang digunakan katalog publik.
 - Menyediakan data Program untuk kebutuhan website publik.
 - Menyediakan konteks Program bagi modul Lead.
 - Menjaga agar Program yang telah digunakan dalam transaksi bisnis sebelumnya tidak kehilangan konteks historisnya.
@@ -112,12 +113,19 @@ Atribut teknis seperti timestamp dan metadata mengikuti konfigurasi koleksi Payl
 - Tepat satu media pada galeri dipilih sebagai thumbnail jika galeri berisi gambar.
 - Server memvalidasi bahwa thumbnail termasuk dalam galeri sebelum menyimpan Program.
 - Jika galeri berisi gambar dan thumbnail belum ditentukan, media pertama pada galeri menjadi thumbnail.
+- Saat Program dihapus permanen, PRG meminta CMS mengevaluasi Media yang dirujuk galeri dan thumbnail. Media hanya dihapus jika tidak direferensikan Program atau Product lain.
 
 ### Urutan penampilan
 
 - Program dapat memiliki `sort_order`.
 - Halaman daftar Program menggunakan urutan tersebut untuk menampilkan kartu Program.
 - Jika pengurutan khusus tidak ditetapkan, sistem menggunakan urutan bawaan yang konsisten.
+
+### Kategori Program
+
+- Program dapat diberi satu atau beberapa kategori, baik kategori yang sudah dipakai maupun kategori baru yang dibuat administrator.
+- Nilai kategori disimpan pada koleksi Program Payload, bukan disimpulkan dari teks nama atau ringkasan.
+- Katalog menggunakan nilai kategori tersimpan untuk filter dan badge Program.
 
 ## Integrasi dengan modul lain
 

@@ -9,6 +9,7 @@ import { Media } from "@/modules/cms/collections/Media";
 import { ConsentVersions } from "@/modules/privacy/collections/ConsentVersions";
 import { PrivacySettings } from "@/modules/privacy/globals/PrivacySettings";
 import { Programs } from "@/modules/program/collections/Programs";
+import { Products } from "@/modules/category/collections/Products";
 import { SiteSettings } from "@/modules/settings/globals/SiteSettings";
 import { s3Storage } from "@payloadcms/storage-s3";
 
@@ -59,7 +60,7 @@ export default buildConfig({
       },
     },
   },
-  collections: [Users, Media, ConsentVersions, Programs],
+  collections: [Users, Media, ConsentVersions, Programs, Products],
   db: postgresAdapter({
     pool: {
       connectionString: requiredEnvironmentVariable("DATABASE_URL"),

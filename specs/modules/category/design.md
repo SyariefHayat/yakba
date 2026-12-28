@@ -117,6 +117,7 @@ Kategori bersifat opsional pada produk. Produk tetap dapat ditampilkan meskipun 
 - Berkas gambar disimpan pada Supabase Storage sesuai ADR-0008.
 - Data produk menyimpan referensi media, bukan isi berkas gambar.
 - Validasi jenis dan ukuran berkas mengikuti ketentuan pengelolaan media CMS.
+- Saat Product dihapus permanen, CAT meminta CMS mengevaluasi Media gambarnya. Media hanya dihapus jika tidak direferensikan Program atau Product lain.
 
 ## Integrasi dengan modul lain
 

@@ -2,8 +2,8 @@ export const MENU_ITEMS = [
   { label: "Beranda", href: "/" },
   { label: "Tentang Kami", href: "/about" },
   { label: "Qur'an Fun Academy", href: "/quran-fun-academy" },
-  { label: "Product", href: "/product" },
   { label: "Program", href: "/program" },
+  { label: "Product", href: "/product" },
 ] as const;
 
 export const FEATURES_ITEMS = [

@@ -35,6 +35,7 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 | `REQ-F-CAT-003` | Sistem **HARUS** menyembunyikan produk yang dinonaktifkan dari situs publik tanpa menghapus datanya.                                                             | Wajib     |
 | `REQ-F-CAT-004` | Sistem **TIDAK BOLEH** menyediakan keranjang belanja, checkout, atau pembayaran daring; pemesanan diselesaikan manual melalui WhatsApp.                          | Wajib     |
 | `REQ-F-CAT-005` | Sistem **SEBAIKNYA** mengelompokkan produk berdasarkan kategori sederhana yang dikelola administrator.                                                           | Sebaiknya |
+| `REQ-F-CAT-006` | Penghapusan permanen Product **HARUS** menghapus Media yang tidak lagi dipakai konten lain dan mempertahankan Media yang masih direferensikan.                    | Wajib     |
 
 ## Kebutuhan validasi dan integritas
 
@@ -97,6 +98,7 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 | `AC-CAT-003` | Produk nonaktif tidak muncul pada katalog publik, tetapi datanya tetap tersimpan dan konteks Lead historisnya tetap tersedia.                    |
 | `AC-CAT-004` | Website tidak menyediakan keranjang belanja, checkout, maupun pembayaran daring. Pemesanan dilakukan melalui form Lead dan WhatsApp.             |
 | `AC-CAT-005` | Administrator dapat mengelola kategori produk melalui CMS dan produk dapat dikelompokkan berdasarkan kategori apabila fitur kategori diterapkan. |
+| `AC-CAT-006` | Setelah Product dihapus, Media khusus Product terhapus dari koleksi Media; Media yang masih digunakan konten lain tetap tersedia. |
 
 ## Batasan modul
 

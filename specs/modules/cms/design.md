@@ -109,6 +109,15 @@ Operasi langsung terhadap koleksi Payload tidak boleh melewati validasi dan atur
 - Akses terhadap media publik dan privat mengikuti kebijakan bucket dan kebutuhan akses.
 - Mekanisme upload, penghapusan, serta pengelolaan URL media harus disesuaikan dengan integrasi storage yang dipilih.
 
+### Deduplikasi dan penghapusan Media yatim
+
+- Koleksi Media menyimpan SHA-256 dari byte file asli pada field unik `content_hash`.
+- Hook `beforeChange` menghitung hash dari file yang diterima dan mencari Media dengan hash yang sama sebelum Payload menjalankan upload. Jika ditemukan dokumen lain, operasi ditolak dan administrator diminta memilih Media yang sudah ada.
+- Constraint unik database menjadi pengaman untuk unggahan bersamaan: hanya satu Media dengan hash yang sama dapat tersimpan; kegagalan constraint terjadi sebelum hook upload `afterChange` mengirim file ke Storage.
+- Program dan Product menyimpan referensi Media. Sesudah salah satunya dihapus, CMS memeriksa referensi yang tersisa pada seluruh Program dan Product lalu menghapus dokumen Media yang sudah tidak direferensikan melalui Local API Payload.
+- Penghapusan dokumen Media menjalankan adapter cloud storage Payload yang menghapus file asli beserta varian `imageSizes`. Jangan menghapus objek Storage langsung melalui SQL.
+- Media tetap tersimpan jika masih dipakai konten lain. Kegagalan pemeriksaan referensi menghentikan cleanup agar file tidak terhapus keliru.
+
 ## Alur utama
 
 ### 1. Akses Admin Panel
@@ -135,6 +144,13 @@ Operasi langsung terhadap koleksi Payload tidak boleh melewati validasi dan atur
 3. File dikirim ke Supabase Storage melalui integrasi yang digunakan.
 4. Metadata file dicatat melalui koleksi media Payload.
 5. Referensi media digunakan oleh konten yang terkait.
+
+### 3a. Menghapus konten dan membersihkan media
+
+1. Hook `afterDelete` Program atau Product mengumpulkan ID Media yang sebelumnya direferensikan.
+2. CMS mencari referensi yang tersisa pada Program dan Product.
+3. Untuk setiap ID tanpa pemakai, CMS menghapus dokumen Media melalui Payload Local API.
+4. Adapter Supabase Storage Payload menghapus file sumber dan semua varian ukuran; Media yang masih dipakai dipertahankan.
 
 ### 4. Pengelolaan pengaturan situs
 
