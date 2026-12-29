@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 
 type Props = {
+  targetType?: "program" | "product";
   targetSlug: string;
   targetName: string;
   consentVersion: string;
@@ -12,7 +13,7 @@ type Props = {
   whatsappTemplate: string;
 };
 
-export function LeadForm({ targetSlug, targetName, consentVersion, consentContent, whatsappNumber, whatsappTemplate }: Props) {
+export function LeadForm({ targetType = "program", targetSlug, targetName, consentVersion, consentContent, whatsappNumber, whatsappTemplate }: Props) {
   const [clientUUID, setClientUUID] = useState("");
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -30,8 +31,11 @@ export function LeadForm({ targetSlug, targetName, consentVersion, consentConten
     setBusy(true);
     const form = new FormData(event.currentTarget);
     const payload = {
+      targetType,
       clientUUID,
       name: String(form.get("name") ?? ""),
+      childName: String(form.get("childName") ?? ""),
+      childOrigin: String(form.get("childOrigin") ?? ""),
       whatsapp: String(form.get("whatsapp") ?? ""),
       email: String(form.get("email") ?? ""),
       targetSlug,
@@ -72,10 +76,24 @@ export function LeadForm({ targetSlug, targetName, consentVersion, consentConten
   return (
     <form className="space-y-5" onSubmit={submit}>
       <div className="space-y-1">
-        <label className="block text-sm font-medium" htmlFor="name">Nama</label>
+        <label className="block text-sm font-medium" htmlFor="name">Nama orang tua/wali</label>
         <input autoComplete="name" className="w-full rounded-lg border border-zinc-300 px-3 py-2" id="name" maxLength={120} name="name" required />
         {fieldErrors.name && <p className="text-sm text-red-700">{fieldErrors.name}</p>}
       </div>
+      {targetType === "program" && (
+        <>
+          <div className="space-y-1">
+            <label className="block text-sm font-medium" htmlFor="childName">Nama anak</label>
+            <input autoComplete="off" className="w-full rounded-lg border border-zinc-300 px-3 py-2" id="childName" maxLength={120} name="childName" required />
+            {fieldErrors.childName && <p className="text-sm text-red-700">{fieldErrors.childName}</p>}
+          </div>
+          <div className="space-y-1">
+            <label className="block text-sm font-medium" htmlFor="childOrigin">Asal sekolah/daerah anak</label>
+            <input autoComplete="off" className="w-full rounded-lg border border-zinc-300 px-3 py-2" id="childOrigin" maxLength={160} name="childOrigin" placeholder="Contoh: SD Harapan atau Depok" required />
+            {fieldErrors.childOrigin && <p className="text-sm text-red-700">{fieldErrors.childOrigin}</p>}
+          </div>
+        </>
+      )}
       <div className="space-y-1">
         <label className="block text-sm font-medium" htmlFor="whatsapp">Nomor WhatsApp</label>
         <input autoComplete="tel" className="w-full rounded-lg border border-zinc-300 px-3 py-2" id="whatsapp" name="whatsapp" placeholder="08xxxxxxxxxx atau +628xxxxxxxxxx" type="tel" />
@@ -90,7 +108,7 @@ export function LeadForm({ targetSlug, targetName, consentVersion, consentConten
       <input autoComplete="off" className="hidden" id="website" name="website" tabIndex={-1} />
       <label className="flex items-start gap-3 text-sm leading-6 text-zinc-700">
         <input className="mt-1" name="consent" required type="checkbox" />
-        <span>{consentContent} <Link className="underline" href="/kebijakan-privasi">Kebijakan Privasi</Link>.</span>
+        <span>Saya adalah orang tua/wali anak yang didaftarkan dan menyetujui pemrosesan data saya dan anak saya. {consentContent} <Link className="underline" href="/kebijakan-privasi">Kebijakan Privasi</Link>.</span>
       </label>
       {fieldErrors.consent && <p className="text-sm text-red-700">{fieldErrors.consent}</p>}
       {error && <p aria-live="polite" className="text-sm text-red-700">{error}</p>}

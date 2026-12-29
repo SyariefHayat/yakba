@@ -43,9 +43,11 @@ export function leadsToCSV(rows: LeadRecord[]) {
     const safeText = /^[=+@\-\t\r]/.test(text) ? `'${text}` : text;
     return `"${safeText.replaceAll('"', '""')}"`;
   };
-  const header = ["Nama", "WhatsApp", "Email", "Target", "Jenis Target", "Waktu", "Persetujuan"];
+  const header = ["Nama Orang Tua/Wali", "Nama Anak", "Asal Sekolah/Daerah", "WhatsApp", "Email", "Target", "Jenis Target", "Waktu", "Persetujuan"];
   const lines = rows.map((lead) => [
     lead.name,
+    lead.childName,
+    lead.childOrigin,
     lead.whatsapp,
     lead.email,
     lead.targetName,

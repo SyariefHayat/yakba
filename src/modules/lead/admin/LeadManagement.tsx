@@ -7,6 +7,8 @@ import styles from "./LeadManagement.module.css";
 type Lead = {
   id: number;
   name: string;
+  childName: string | null;
+  childOrigin: string | null;
   whatsapp: string | null;
   email: string | null;
   targetName: string;
@@ -149,6 +151,7 @@ export function LeadManagement() {
             <tr>
               <th>Diterima</th>
               <th>Nama dan kontak</th>
+              <th>Nama anak dan asal</th>
               <th>Program / produk</th>
               <th>Pengelola</th>
               <th>Persetujuan</th>
@@ -160,13 +163,14 @@ export function LeadManagement() {
               <tr key={lead.id}>
                 <td className={styles.dateCell}>{formatDate(lead.createdAt)}</td>
                 <td><strong>{lead.name}</strong><br />{lead.whatsapp || lead.email}<br />{lead.whatsapp && lead.email && <span>{lead.email}</span>}</td>
+                <td><strong>{lead.childName || "Belum dicatat"}</strong><span className={styles.subtext}>{lead.childOrigin || "Asal belum dicatat"}</span></td>
                 <td>{lead.targetName}<span className={styles.subtext}>{lead.targetType === "program" ? "Program" : "Produk"}</span></td>
                 <td>{lead.managingUnit === "qfa" ? "Qur’an Fun Academy" : "YAKBA"}</td>
                 <td>Disetujui<span className={styles.subtext}>Versi {lead.consentVersion}</span></td>
                 <td><button className={styles.deleteButton} onClick={() => void deleteLead(lead)} type="button">Hapus</button></td>
               </tr>
             ))}
-            {!loading && result.rows.length === 0 && <tr><td className={styles.emptyState} colSpan={6}>Belum ada lead yang cocok dengan filter.</td></tr>}
+            {!loading && result.rows.length === 0 && <tr><td className={styles.emptyState} colSpan={7}>Belum ada lead yang cocok dengan filter.</td></tr>}
           </tbody>
         </table>
       </div>

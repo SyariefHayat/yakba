@@ -49,9 +49,18 @@ Atribut yang dibutuhkan:
 | -------------- | --------------------------------------------- |
 | `id`           | Identitas unik produk.                        |
 | `name`         | Nama produk atau worksheet.                   |
-| `description`  | Deskripsi singkat produk.                     |
+| `slug`         | Identitas unik untuk URL detail produk.       |
+| `product_type` | Jenis produk: fisik atau digital.              |
+| `categories`   | Daftar kategori yang dipilih untuk katalog.    |
+| `summary`      | Ringkasan singkat pada kartu katalog.          |
+| `product_detail` | Keterangan jenis/barang, misalnya buku atau worksheet. |
+| `description`  | Deskripsi produk.                             |
 | `price_amount` | Nilai harga numerik dalam Rupiah.             |
-| `image`        | Referensi media gambar produk.                |
+| `gallery`      | Referensi media produk dengan urutan.         |
+| `thumbnail`    | Gambar utama yang dipilih dari galeri.         |
+| `sold_count`   | Jumlah unit terjual yang dicatat admin.       |
+| `stock_available` | Jumlah stok tersedia untuk pemesanan.      |
+| `reviews`      | Daftar ulasan nyata yang dikelola admin.     |
 | `category`     | Referensi kategori produk, bersifat opsional. |
 | `sort_order`   | Urutan penampilan produk.                     |
 | `status`       | Status aktif atau nonaktif.                   |
@@ -85,8 +94,18 @@ Kategori bersifat opsional pada produk. Produk tetap dapat ditampilkan meskipun 
 ### Identitas dan informasi produk
 
 - Setiap produk HARUS memiliki nama.
+- Setiap produk HARUS memiliki slug unik.
+- `product_type` hanya bernilai `physical` atau `digital`.
 - Produk HARUS memiliki informasi harga.
-- Produk dapat memiliki deskripsi singkat dan gambar.
+- Produk dapat memiliki deskripsi dan galeri gambar yang dapat diurutkan.
+- Produk dapat memiliki beberapa kategori dan wajib memiliki ringkasan untuk katalog.
+- Jika galeri berisi gambar, thumbnail harus salah satu gambar di galeri; gambar pertama dipakai bila thumbnail belum dipilih.
+- `sold_count` diubah administrator setelah penjualan dilakukan di luar sistem; sistem tidak melakukan checkout atau menghitung penjualan otomatis.
+- `stock_available` bernilai bilangan bulat tidak negatif untuk produk fisik dan dapat kosong untuk produk digital.
+- Ulasan produk dikelola administrator bersama Product dan memuat nama tampilan, bintang, judul, komentar, serta status publikasi.
+- Ulasan dengan status draft atau nonaktif hanya boleh dibaca administrator; halaman publik hanya menerima ulasan aktif.
+- Rating rata-rata, total ulasan, dan distribusi bintang dihitung dari ulasan aktif.
+- Tombol kirim ulasan menggunakan nomor WhatsApp yang dikelola SET; CAT tidak menyediakan endpoint kirim ulasan publik.
 - Produk dapat dihubungkan dengan satu kategori atau tidak memiliki kategori.
 - Produk yang ditampilkan pada katalog publik harus berstatus aktif.
 
@@ -113,11 +132,18 @@ Kategori bersifat opsional pada produk. Produk tetap dapat ditampilkan meskipun 
 
 ### Gambar produk
 
-- Gambar produk dikelola melalui fasilitas media CMS.
+- Galeri gambar produk dikelola melalui fasilitas media CMS dan administrator dapat mengatur urutannya.
+- Administrator memilih thumbnail dari gambar galeri produk.
 - Berkas gambar disimpan pada Supabase Storage sesuai ADR-0008.
 - Data produk menyimpan referensi media, bukan isi berkas gambar.
 - Validasi jenis dan ukuran berkas mengikuti ketentuan pengelolaan media CMS.
 - Saat Product dihapus permanen, CAT meminta CMS mengevaluasi Media gambarnya. Media hanya dihapus jika tidak direferensikan Program atau Product lain.
+
+### Detail dan inventaris publik
+
+- Halaman detail menampilkan detail produk, deskripsi, harga Rupiah, jumlah terjual, stok tersedia, ringkasan rating, dan daftar ulasan aktif.
+- Nilai stok serta jumlah terjual merupakan angka yang dikelola administrator karena pemesanan berlangsung di luar sistem.
+- Produk digital boleh tidak memiliki batas stok; produk fisik harus memiliki stok tersedia.
 
 ## Integrasi dengan modul lain
 
@@ -192,9 +218,10 @@ Kategori bersifat opsional pada produk. Produk tetap dapat ditampilkan meskipun 
 
 CAT menyediakan sumber data untuk halaman:
 
-- `/produk`: katalog produk dan worksheet Yakba Store.
+- `/product`: katalog produk dan worksheet Yakba Store.
+- `/product/[slug]`: detail produk aktif.
 
-Halaman katalog menampilkan produk aktif beserta nama, gambar, deskripsi singkat, harga, dan CTA pesan.
+Halaman katalog menampilkan produk aktif beserta nama, gambar, ringkasan, harga, dan CTA detail. Tab kategori memfilter produk berdasarkan kategori tersimpan, sedangkan tab “Semua” menampilkan seluruh produk aktif. Katalog menampilkan empat produk per halaman dan mempertahankan kategori aktif pada tautan pagination. Halaman detail menampilkan galeri, ringkasan harga dan inventaris, jenis produk, deskripsi, serta ulasan aktif yang disediakan oleh pemilik data ulasan.
 
 Penyajian kategori, komponen UI, metadata SEO, cache, dan strategi rendering merupakan tanggung jawab lapisan presentasi aplikasi.
 

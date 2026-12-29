@@ -42,6 +42,7 @@ Modul PRV mencakup:
 | `REQ-F-PRV-008` | Sistem HARUS memastikan hanya satu versi teks persetujuan yang aktif untuk form lead pada satu waktu.                                        | Wajib     |
 | `REQ-F-PRV-009` | Sistem HARUS menyediakan teks dan identitas versi persetujuan aktif kepada modul LED.                                                        | Wajib     |
 | `REQ-F-PRV-010` | Sistem HARUS mengharuskan pengunjung memberikan persetujuan secara eksplisit dan tidak boleh mengaktifkan kotak persetujuan secara otomatis. | Wajib     |
+| `REQ-F-PRV-011` | Untuk pendaftaran program yang mengumpulkan nama anak dan asal sekolah/daerah, teks persetujuan aktif HARUS menjelaskan data tersebut, tujuan pemrosesan, masa retensi, dan persetujuan orang tua/wali. | Wajib |
 
 ## Kebutuhan integrasi antarmodul
 
@@ -78,6 +79,7 @@ Modul PRV mencakup:
 | `AC-PRV-011` | Pengunjung dapat membaca Kebijakan Privasi tanpa login.                                                                                                  |
 | `AC-PRV-012` | Administrator tanpa hak akses yang sesuai tidak dapat mengubah Kebijakan Privasi maupun teks persetujuan.                                                |
 | `AC-PRV-013` | Permintaan penghapusan data yang diterima melalui kontak resmi dapat ditindaklanjuti melalui mekanisme penghapusan lead pada LED.                        |
+| `AC-PRV-014` | Versi persetujuan form pendaftaran anak menyebut nama anak, asal sekolah/daerah, tujuan pemrosesan, masa retensi, dan persetujuan orang tua/wali. |
 
 ## Batasan modul
 

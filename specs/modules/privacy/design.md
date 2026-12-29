@@ -58,6 +58,7 @@ Teks persetujuan digunakan pada form lead dan sekurang-kurangnya menjelaskan:
 - Penggunaan data untuk komunikasi oleh YAKBA.
 - Penggunaan data untuk pemasaran oleh YAKBA.
 - Penggunaan data oleh unit terkait, termasuk Qur'an Fun Academy.
+- Jika form mendaftarkan anak, pengumpulan nama anak dan asal sekolah/daerah, tujuan penggunaannya, retensi, dan persetujuan orang tua/wali.
 - Tautan menuju halaman Kebijakan Privasi.
 - Pihak pengelola data pribadi yang relevan.
 

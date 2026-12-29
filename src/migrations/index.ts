@@ -9,6 +9,9 @@ import * as migration_20261228_104141 from './20261228_104141';
 import * as migration_20261228_121141 from './20261228_121141';
 import * as migration_20261228_124046 from './20261228_124046';
 import * as migration_20261229_121326_add_program_capacity_and_enrollment from './20261229_121326_add_program_capacity_and_enrollment';
+import * as migration_20261229_133231 from './20261229_133231';
+import * as migration_20261229_133652 from './20261229_133652';
+import * as migration_20261229_135034 from './20261229_135034';
 
 export const migrations = [
   {
@@ -64,6 +67,21 @@ export const migrations = [
   {
     up: migration_20261229_121326_add_program_capacity_and_enrollment.up,
     down: migration_20261229_121326_add_program_capacity_and_enrollment.down,
-    name: '20261229_121326_add_program_capacity_and_enrollment'
+    name: '20261229_121326_add_program_capacity_and_enrollment',
+  },
+  {
+    up: migration_20261229_133231.up,
+    down: migration_20261229_133231.down,
+    name: '20261229_133231',
+  },
+  {
+    up: migration_20261229_133652.up,
+    down: migration_20261229_133652.down,
+    name: '20261229_133652',
+  },
+  {
+    up: migration_20261229_135034.up,
+    down: migration_20261229_135034.down,
+    name: '20261229_135034'
   },
 ];

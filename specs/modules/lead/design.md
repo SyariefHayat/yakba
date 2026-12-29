@@ -54,6 +54,8 @@ Atribut yang dibutuhkan:
 | `id`              | Identitas unik lead.                                           |
 | `client_uuid`     | Identitas pengiriman dari sisi klien untuk mencegah duplikasi. |
 | `name`            | Nama pengunjung.                                               |
+| `child_name`      | Nama anak yang didaftarkan melalui form program.               |
+| `child_origin`    | Asal sekolah atau daerah anak.                                 |
 | `whatsapp`        | Nomor WhatsApp pengunjung, opsional.                           |
 | `email`           | Alamat email pengunjung, opsional.                             |
 | `target_type`     | Jenis target: program atau produk.                             |
@@ -89,6 +91,9 @@ LED juga menggunakan log kegagalan penyimpanan lead untuk menelusuri kegagalan t
 - Nomor WhatsApp dan email bersifat opsional, tetapi minimal salah satunya harus diisi.
 - Format nomor WhatsApp Indonesia dan email harus divalidasi apabila diisi.
 - Persetujuan data wajib diberikan sebelum lead disimpan.
+- Pendaftaran program meminta nama anak dan asal sekolah/daerah serta pernyataan bahwa pengisi adalah orang tua/wali.
+- Data anak disimpan bersama lead, digunakan untuk tindak lanjut pendaftaran, dan hanya dikembalikan ke endpoint admin terotorisasi.
+- Lead tetap merupakan minat pendaftaran; jumlah peserta terkonfirmasi tidak dihitung dari jumlah lead.
 - Kotak persetujuan tidak boleh tercentang secara bawaan.
 - Validasi harus dilakukan di sisi server.
 
@@ -221,11 +226,11 @@ Antarmuka teknis awal yang direncanakan:
 | Antarmuka                   | Fungsi                                                                             |
 | --------------------------- | ---------------------------------------------------------------------------------- |
 | `POST /api/v1/leads`        | Menerima dan memproses pengiriman lead.                                            |
-| `GET /api/v1/admin/leads` | Menyediakan daftar lead berhalaman dengan pencarian nama dan filter target/tanggal. |
+| `GET /api/v1/admin/leads` | Menyediakan daftar lead berhalaman, termasuk identitas anak dan asal, dengan pencarian nama dan filter target/tanggal. |
 | `GET /api/v1/admin/leads/export` | Mengekspor hasil yang sama dengan filter aktif ke CSV. |
 | `DELETE /api/v1/admin/leads/{id}` | Menghapus lead secara permanen setelah memeriksa sesi admin. |
 
-Endpoint administratif menggunakan Payload Auth dari cookie sesi dan memeriksa autentikasi di server. Respons daftar dan ekspor tidak disimpan dalam cache. UI admin menggunakan custom view Payload, sedangkan query tabel `leads` dan migration tetap dimiliki Drizzle.
+Endpoint administratif menggunakan Payload Auth dari cookie sesi dan memeriksa autentikasi di server. Respons daftar dan ekspor tidak disimpan dalam cache. Nama anak dan asal sekolah/daerah hanya tersedia melalui endpoint tersebut. UI admin menggunakan custom view Payload, sedangkan query tabel `leads` dan migration tetap dimiliki Drizzle.
 
 Rincian endpoint administratif, kontrak request/response, dan implementasi akses ditentukan pada tahap desain API.
 

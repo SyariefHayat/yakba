@@ -48,6 +48,7 @@ Modul LED mencakup:
 | `REQ-F-LED-009` | Sistem HARUS menerapkan honeypot dan pembatasan laju pada form, serta TIDAK BOLEH mewajibkan CAPTCHA.                                                                                    | Wajib                    |
 | `REQ-F-LED-010` | Kotak persetujuan TIDAK BOLEH tercentang secara bawaan.                                                                                                                                  | Wajib                    |
 | `REQ-F-LED-011` | Sistem HARUS mencatat unit pengelola pada setiap lead mengikuti program yang dipilih; produk dicatat sebagai YAKBA. Nilai ini ditentukan sistem, bukan diisi pengunjung.                 | Wajib                    |
+| `REQ-F-LED-012` | Form pendaftaran program HARUS meminta nama anak dan asal sekolah/daerah serta meminta pengisi menyatakan dirinya orang tua/wali dan menyetujui pemrosesan data anak. | Wajib |
 
 ### Pengelolaan lead oleh admin
 
@@ -60,6 +61,7 @@ Modul LED mencakup:
 | `REQ-F-LDA-005` | Sistem HARUS mengizinkan admin menghapus lead secara permanen untuk menindaklanjuti permintaan penghapusan data.                         | Wajib     |
 | `REQ-F-LDA-006` | Sistem HARUS menghapus lead yang berumur lebih dari 12 bulan, secara otomatis atau melalui prosedur yang dijalankan pemilik.             | Wajib     |
 | `REQ-F-LDA-007` | Data lead HARUS hanya dapat dilihat oleh admin yang telah masuk.                                                                         | Wajib     |
+| `REQ-F-LDA-008` | Daftar lead admin HARUS menampilkan nama anak dan asal sekolah/daerah bersama lead, dan hanya tersedia melalui endpoint admin terotorisasi. | Wajib |
 
 ## Kebutuhan validasi dan integritas
 
@@ -70,6 +72,8 @@ Modul LED mencakup:
 - Sistem harus memverifikasi bahwa konteks program atau produk masih valid dan aktif.
 - Unit pengelola ditentukan berdasarkan data target, bukan masukan pengunjung.
 - Snapshot nama program atau produk harus dipertahankan pada data lead.
+- Nama anak dan asal sekolah/daerah dikumpulkan hanya untuk menindaklanjuti pendaftaran program serta ditampilkan kepada admin berotorisasi.
+- Pengajuan form lead bukan bukti pendaftaran yang telah dikonfirmasi; jumlah peserta terkonfirmasi dikelola terpisah pada Program.
 - Identitas pengiriman harus unik untuk mencegah penyimpanan ganda.
 - Seluruh validasi dan pemeriksaan otorisasi harus dilakukan di sisi server.
 
@@ -151,6 +155,7 @@ Modul LED mencakup:
 | `AC-LED-009` | Honeypot dan rate limit diterapkan tanpa mewajibkan CAPTCHA.                                                               |
 | `AC-LED-010` | Kotak persetujuan tidak tercentang secara bawaan.                                                                          |
 | `AC-LED-011` | Unit pengelola ditentukan sistem berdasarkan program atau produk yang dipilih.                                             |
+| `AC-LED-012` | Form meminta nama anak dan asal sekolah/daerah serta pernyataan persetujuan orang tua/wali; nilai tersebut tersimpan bersama lead dan tampil di pengelolaan lead admin. |
 
 ### Pengelolaan lead
 
@@ -163,6 +168,7 @@ Modul LED mencakup:
 | `AC-LDA-005` | Admin dapat menghapus lead secara permanen untuk memenuhi permintaan penghapusan data.                         |
 | `AC-LDA-006` | Lead yang berumur lebih dari 12 bulan dapat dihapus melalui prosedur retensi.                                  |
 | `AC-LDA-007` | Data lead tidak dapat dilihat oleh pengunjung publik atau pihak yang tidak memiliki otorisasi admin.           |
+| `AC-LDA-008` | Admin berotorisasi dapat melihat nama anak dan asal sekolah/daerah pada lead program; endpoint publik tidak mengembalikan kedua nilai tersebut. |
 
 ## Batas modul
 

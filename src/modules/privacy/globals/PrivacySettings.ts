@@ -18,7 +18,7 @@ export const PrivacySettings: GlobalConfig = {
       type: "textarea",
       label: "Isi Kebijakan Privasi",
       admin: {
-        description: "Isi kebijakan yang telah disetujui pemilik YAKBA.",
+        description: "Jelaskan data orang tua/wali dan anak yang dikumpulkan, termasuk nama anak dan asal sekolah/daerah, tujuan penggunaan, masa retensi, dan cara meminta penghapusan.",
       },
     },
     {

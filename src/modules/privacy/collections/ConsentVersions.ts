@@ -40,6 +40,9 @@ export const ConsentVersions: CollectionConfig = {
       type: "textarea",
       required: true,
       label: "Teks Persetujuan",
+      admin: {
+        description: "Untuk form pendaftaran program, jelaskan pengumpulan nama anak dan asal sekolah/daerah, tujuannya, masa retensi, serta persetujuan orang tua/wali. Buat versi baru bila isi atau cakupannya berubah.",
+      },
     },
     {
       name: "status",

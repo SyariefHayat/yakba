@@ -2,6 +2,7 @@ import { getPayload } from "payload";
 import { leadInputSchema, normalizeIndonesianPhone } from "@/modules/lead/application/leadInput";
 import { createLead } from "@/modules/lead/application/submitLead";
 import { getPublicProgramBySlug } from "@/modules/program/queries/getPublicPrograms";
+import { getPublicProductBySlug } from "@/modules/category/queries/getPublicProducts";
 import config from "@/payload.config";
 
 function json(body: unknown, status = 200) {
@@ -26,11 +27,16 @@ export async function POST(request: Request) {
     return json({ whatsappUrl: "https://wa.me/" });
   }
 
-  const [program, payload] = await Promise.all([
-    getPublicProgramBySlug(input.targetSlug),
+  const [target, payload] = await Promise.all([
+    input.targetType === "program"
+      ? getPublicProgramBySlug(input.targetSlug)
+      : getPublicProductBySlug(input.targetSlug),
     getPayload({ config }),
   ]);
-  if (!program) return json({ message: "Program tidak tersedia. Muat ulang halaman dan coba lagi." }, 404);
+  if (!target) {
+    return json({ message: "Program atau produk tidak tersedia. Muat ulang halaman dan coba lagi." }, 404);
+  }
+  const managingUnit = "managing_unit" in target ? target.managing_unit : "yakba";
 
   const [consent, settings] = await Promise.all([
     payload.find({
@@ -55,7 +61,7 @@ export async function POST(request: Request) {
 
   const message = template
     .replaceAll("{nama}", input.name)
-    .replaceAll("{target}", program.name);
+    .replaceAll("{target}", target.name);
   const whatsappUrl = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   const sourcePage = input.sourcePage.startsWith("/") && !input.sourcePage.startsWith("//")
     ? input.sourcePage
@@ -65,12 +71,15 @@ export async function POST(request: Request) {
     await createLead({
       clientUUID: input.clientUUID,
       name: input.name,
+      childName: input.childName || null,
+      childOrigin: input.childOrigin || null,
       whatsapp: input.whatsapp ? normalizeIndonesianPhone(input.whatsapp) : null,
       email: input.email || null,
-      targetID: String(program.id),
-      targetName: program.name,
+      targetType: input.targetType,
+      targetID: String(target.id),
+      targetName: target.name,
       sourcePage,
-      managingUnit: program.managing_unit,
+      managingUnit,
       consentVersion: activeConsent.version,
       consentedAt: new Date(),
     });

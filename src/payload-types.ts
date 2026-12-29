@@ -207,6 +207,9 @@ export interface ConsentVersion {
    * Gunakan identitas baru setiap kali isi atau cakupan persetujuan berubah.
    */
   version: string;
+  /**
+   * Untuk form pendaftaran program, jelaskan pengumpulan nama anak dan asal sekolah/daerah, tujuannya, masa retensi, serta persetujuan orang tua/wali. Buat versi baru bila isi atau cakupannya berubah.
+   */
   content: string;
   status: 'draft' | 'active' | 'inactive';
   updatedAt: string;
@@ -291,14 +294,64 @@ export interface Program {
 export interface Product {
   id: number;
   name: string;
+  /**
+   * Dibuat otomatis dari nama jika dikosongkan.
+   */
+  slug: string;
+  product_type: 'physical' | 'digital';
+  /**
+   * Pilih kategori yang ada atau tambahkan kategori baru.
+   */
+  categories?: string[] | null;
+  /**
+   * Ditampilkan pada kartu katalog produk.
+   */
+  summary: string;
+  product_detail: string;
+  /**
+   * Ditampilkan pada halaman detail produk.
+   */
   description?: string | null;
   /**
-   * Masukkan nominal Rupiah, misalnya 216.000. Nilai disimpan sebagai angka penuh.
+   * Masukkan nominal Rupiah, misalnya 35.000. Nilai disimpan sebagai angka penuh.
    */
   price_amount: number;
+  /**
+   * Gambar pertama menjadi gambar utama.
+   */
+  gallery?: (number | Media)[] | null;
+  /**
+   * Pilih satu gambar dari galeri. Jika kosong, gambar pertama dipakai.
+   */
+  thumbnail?: (number | null) | Media;
+  /**
+   * Field kompatibilitas untuk gambar produk yang sudah tersimpan.
+   */
   image?: (number | null) | Media;
+  /**
+   * Diperbarui manual; sistem tidak menghitung transaksi otomatis.
+   */
+  sold_count: number;
+  /**
+   * Wajib untuk produk fisik. Produk digital boleh tanpa batas stok.
+   */
+  stock_available?: number | null;
   sort_order?: number | null;
   status: 'active' | 'inactive';
+  /**
+   * Masukkan ulasan nyata yang diterima melalui WhatsApp. Hanya ulasan aktif tampil publik.
+   */
+  reviews?:
+    | {
+        reviewer_name: string;
+        rating: number;
+        title: string;
+        comment: string;
+        review_date: string;
+        status: 'draft' | 'active' | 'inactive';
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -504,6 +557,8 @@ export interface ProgramsSelect<T extends boolean = true> {
   gallery?: T;
   thumbnail?: T;
   sort_order?: T;
+  capacity_total?: T;
+  enrolled_count?: T;
   status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -514,11 +569,31 @@ export interface ProgramsSelect<T extends boolean = true> {
  */
 export interface ProductsSelect<T extends boolean = true> {
   name?: T;
+  slug?: T;
+  product_type?: T;
+  categories?: T;
+  summary?: T;
+  product_detail?: T;
   description?: T;
   price_amount?: T;
+  gallery?: T;
+  thumbnail?: T;
   image?: T;
+  sold_count?: T;
+  stock_available?: T;
   sort_order?: T;
   status?: T;
+  reviews?:
+    | T
+    | {
+        reviewer_name?: T;
+        rating?: T;
+        title?: T;
+        comment?: T;
+        review_date?: T;
+        status?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -569,7 +644,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface PrivacySetting {
   id: number;
   /**
-   * Isi kebijakan yang telah disetujui pemilik YAKBA.
+   * Jelaskan data orang tua/wali dan anak yang dikumpulkan, termasuk nama anak dan asal sekolah/daerah, tujuan penggunaan, masa retensi, dan cara meminta penghapusan.
    */
   policy_content?: string | null;
   deletion_contact_email?: string | null;

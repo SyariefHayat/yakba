@@ -20,6 +20,8 @@ export const leads = pgTable(
     id: serial("id").primaryKey(),
     clientUUID: uuid("client_uuid").notNull(),
     name: varchar("name", { length: 120 }).notNull(),
+    childName: varchar("child_name", { length: 120 }),
+    childOrigin: varchar("child_origin", { length: 160 }),
     whatsapp: varchar("whatsapp", { length: 20 }),
     email: varchar("email", { length: 254 }),
     targetType: leadTargetType("target_type").notNull(),
