@@ -15,7 +15,6 @@ const QuranProgramSection = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Header animation
       if (headingRef.current) {
         gsap.fromTo(
           headingRef.current,
@@ -34,7 +33,6 @@ const QuranProgramSection = () => {
         );
       }
 
-      // Description animation
       if (descRef.current) {
         gsap.fromTo(
           descRef.current,
@@ -53,7 +51,6 @@ const QuranProgramSection = () => {
         );
       }
 
-      // Cards — each card has its own ScrollTrigger
       const validCards = cardRefs.current.filter(Boolean);
       validCards.forEach((card, i) => {
         if (!card) return;
@@ -80,32 +77,30 @@ const QuranProgramSection = () => {
   }, []);
 
   return (
-    <section className="px-5 sm:px-10 lg:px-16 mt-10 sm:mt-16 overflow-hidden">
-      {/* Header */}
-      <header className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
+    <section className="mt-[clamp(2rem,5vw,4rem)] overflow-hidden px-5 sm:px-10 lg:px-16">
+      <header className="flex flex-col gap-[clamp(1.25rem,3vw,2rem)] lg:flex-row lg:items-start lg:justify-between">
         <h2
           ref={headingRef}
           id="program-heading"
           style={{ opacity: 0 }}
-          className="w-full sm:w-1/2 lg:w-[45%] font-heading font-bold text-3xl sm:text-4xl md:text-5xl leading-tight"
+          className="w-full font-heading text-3xl font-bold leading-tight sm:text-4xl lg:w-[45%] lg:text-5xl"
         >
           Jelajahi Program Seru Quran Fun Academy
         </h2>
         <div
           ref={descRef}
           style={{ opacity: 0 }}
-          className="w-full sm:w-[45%] pt-2"
+          className="w-full pt-2 lg:w-[45%]"
         >
           <p className="text-base sm:text-lg leading-relaxed">
             Dari mengenal huruf hijaiyah hingga memahami kisah Islami, setiap
             kegiatan dirancang untuk menemani perjalanan anak dalam mengenal
-            Al-Qur'an.
+            Al-Qur&apos;an.
           </p>
         </div>
       </header>
 
-      {/* Program Cards */}
-      <ul className="w-full mt-10 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+      <ul className="mt-[clamp(2rem,4vw,3rem)] grid w-full grid-cols-1 gap-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-2 lg:grid-cols-3">
         {QURAN_PROGRAM_ITEMS.map(
           ({ id, title, image, imageAlt, description }, index) => (
             <li

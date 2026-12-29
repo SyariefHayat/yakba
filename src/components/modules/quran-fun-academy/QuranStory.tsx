@@ -122,7 +122,7 @@ const QuranStory = () => {
       aria-labelledby="story-heading"
       className="w-full min-h-screen flex flex-col items-center justify-center gap-10 sm:gap-16 bg-[#FFD502] overflow-hidden relative"
     >
-      <div className="w-[90%] max-w-5xl bg-white p-6 sm:px-10 md:px-20 sm:py-14 md:py-20 rounded-3xl space-y-10 md:space-y-20">
+      <div className="w-[90%] max-w-5xl rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14 space-y-[clamp(2.5rem,5vw,4rem)]">
         <div className="space-y-8 md:space-y-10">
           <article
             ref={articleRef}
@@ -149,13 +149,13 @@ const QuranStory = () => {
               }}
               aria-labelledby={`about-${id}`}
               className={`w-full flex flex-col-reverse gap-8 items-center
-              md:flex-row md:items-center md:justify-between md:gap-10
-              ${isReverse ? "md:flex-row-reverse" : "md:flex-row"}`}
+              lg:flex-row lg:items-center lg:justify-between lg:gap-10
+              ${isReverse ? "lg:flex-row-reverse" : "lg:flex-row"}`}
             >
               <div
                 data-animate="text"
                 style={{ opacity: 0 }}
-                className="w-full md:w-[40%] flex flex-col items-start gap-4"
+                className="w-full lg:w-[40%] flex flex-col items-start gap-4"
               >
                 <h3
                   id={`about-${id}`}
@@ -177,7 +177,7 @@ const QuranStory = () => {
               <figure
                 data-animate="image"
                 style={{ opacity: 0 }}
-                className="w-full md:w-[55%] h-56 sm:h-72 md:h-80 rounded-2xl m-0 shrink-0 overflow-hidden"
+                className="w-full lg:w-[55%] h-56 sm:h-72 md:h-80 rounded-2xl m-0 shrink-0 overflow-hidden"
                 role="img"
                 aria-label={imageAlt}
               >
@@ -192,7 +192,6 @@ const QuranStory = () => {
         )}
       </div>
 
-      {/* CTA + Tree */}
       <div
         ref={ctaRef}
         className="w-full flex justify-center mb-10 sm:mb-16 px-4"
@@ -210,7 +209,7 @@ const QuranStory = () => {
             style={{ opacity: 0 }}
             className="w-[95%] lg:w-[70%] text-base sm:text-xl text-center mx-auto leading-relaxed"
           >
-            Ikuti perjalanan seru belajar Al-Qur'an dan temukan inspirasi
+            Ikuti perjalanan seru belajar Al-Qur&apos;an dan temukan inspirasi
             edukasi Islami untuk si kecil bersama Quran Fun Academy.
           </p>
           <div ref={ctaButtonRef} style={{ opacity: 0 }}>
