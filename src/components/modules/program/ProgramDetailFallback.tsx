@@ -7,16 +7,16 @@ export default function ProgramDetailFallback() {
       aria-label="Memuat detail program"
       className="flex w-full justify-center bg-[#FFD502] px-4 pb-16 sm:pb-24"
     >
-      <div className="w-[90%] max-w-7xl rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
+      <div className="w-[90%] max-w-5xl rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
         <Skeleton className="h-10 w-48 rounded-full sm:h-12 sm:w-56" />
         <Skeleton className="mt-5 h-10 w-3/4 max-w-lg sm:mt-6 sm:h-12" />
 
         <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:mt-10 lg:grid-cols-[1.05fr_1fr] lg:gap-8 xl:gap-10">
           <div>
-            <Skeleton className="aspect-[4/3] w-full rounded-3xl" />
+            <Skeleton className="aspect-4/3 w-full rounded-3xl" />
             <div className="mt-5 grid grid-cols-3 gap-3 sm:mt-7 sm:gap-4">
               {Array.from({ length: 3 }, (_, index) => (
-                <Skeleton key={index} className="aspect-[4/3] rounded-xl" />
+                <Skeleton key={index} className="aspect-4/3 rounded-xl" />
               ))}
             </div>
           </div>
@@ -58,7 +58,10 @@ export default function ProgramDetailFallback() {
               <Skeleton className="mt-3 h-9 w-48" />
               <div className="mt-4 flex gap-1.5">
                 {Array.from({ length: 8 }, (_, index) => (
-                  <Skeleton key={index} className="size-7 rounded-full sm:size-8" />
+                  <Skeleton
+                    key={index}
+                    className="size-7 rounded-full sm:size-8"
+                  />
                 ))}
               </div>
               <Skeleton className="mt-3 h-4 w-40" />
@@ -68,7 +71,10 @@ export default function ProgramDetailFallback() {
               <Skeleton className="h-5 w-56" />
               <div className="mt-4 flex -space-x-2">
                 {Array.from({ length: 5 }, (_, index) => (
-                  <Skeleton key={index} className="size-10 rounded-full border-2 border-white" />
+                  <Skeleton
+                    key={index}
+                    className="size-10 rounded-full border-2 border-white"
+                  />
                 ))}
               </div>
               <Skeleton className="mt-3 h-7 w-48" />
