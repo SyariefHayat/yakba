@@ -93,7 +93,7 @@ const FeatureSection = () => {
 
   return (
     <section className="w-full min-h-screen flex flex-col items-center justify-center gap-10 sm:gap-16 bg-[#FFD502] overflow-hidden relative">
-      <div className="w-[90%] max-w-5xl bg-white p-6 sm:px-10 lg:px-20 sm:py-10 lg:py-20 rounded-3xl space-y-10 lg:space-y-20">
+      <div className="w-[90%] max-w-5xl rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14 space-y-10 lg:space-y-20">
         {FEATURES_ITEMS.map(
           (
             {

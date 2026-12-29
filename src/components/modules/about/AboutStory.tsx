@@ -78,7 +78,7 @@ const AboutStory = () => {
       aria-labelledby="story-heading"
       className="w-full flex items-center justify-center bg-[#FFD502] px-4 pb-16 sm:pb-24 overflow-hidden relative"
     >
-      <div className="w-[90%] max-w-5xl bg-white p-6 sm:px-10 md:px-20 sm:py-14 md:py-20 rounded-3xl space-y-10 md:space-y-20">
+      <div className="w-[90%] max-w-5xl rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14 space-y-10 md:space-y-20">
         <div className="space-y-8 md:space-y-10">
           <figure
             ref={figureRef}
