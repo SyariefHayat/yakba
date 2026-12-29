@@ -1,6 +1,7 @@
 import "../globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Suspense } from "react";
 import Cta from "@/components/layouts/Cta";
 import Footer from "@/components/layouts/Footer";
 import Navbar from "@/components/layouts/Navbar";
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body className="flex min-h-full flex-col font-sans bg-white text-[#121212]">
         <header>
-          <Navbar />
+          <Suspense fallback={null}>
+            <Navbar />
+          </Suspense>
         </header>
         {children}
         <Cta />
