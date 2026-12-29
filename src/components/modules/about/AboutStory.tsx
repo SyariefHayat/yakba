@@ -79,7 +79,6 @@ const AboutStory = () => {
       className="w-full flex items-center justify-center bg-[#FFD502] px-4 pb-16 sm:pb-24 overflow-hidden relative"
     >
       <div className="w-[90%] max-w-5xl bg-white p-6 sm:px-10 md:px-20 sm:py-14 md:py-20 rounded-3xl space-y-10 md:space-y-20">
-        {/* ── Cerita Kami ── */}
         <div className="space-y-8 md:space-y-10">
           <figure
             ref={figureRef}
@@ -117,13 +116,13 @@ const AboutStory = () => {
               }}
               aria-labelledby={`about-${id}`}
               className={`w-full flex flex-col-reverse gap-8 items-center
-              md:flex-row md:items-center md:justify-between md:gap-10
-              ${isReverse ? "md:flex-row-reverse" : "md:flex-row"}`}
+              lg:flex-row lg:items-center lg:justify-between lg:gap-10
+              ${isReverse ? "lg:flex-row-reverse" : "lg:flex-row"}`}
             >
               <div
                 data-animate="text"
                 style={{ opacity: 0 }}
-                className="w-full md:w-[40%] flex flex-col items-start gap-4"
+                className="w-full lg:w-[40%] flex flex-col items-start gap-4"
               >
                 <h3
                   id={`about-${id}`}
@@ -152,7 +151,7 @@ const AboutStory = () => {
               <figure
                 data-animate="image"
                 style={{ opacity: 0 }}
-                className="w-full md:w-[55%] h-56 sm:h-72 md:h-80 rounded-2xl m-0 shrink-0 overflow-hidden"
+                className="w-full lg:w-[55%] h-56 sm:h-72 md:h-80 rounded-2xl m-0 shrink-0 overflow-hidden"
                 role="img"
                 aria-label={imageAlt}
               >
@@ -167,7 +166,6 @@ const AboutStory = () => {
         )}
       </div>
 
-      {/* Trees stay anchored to the yellow section, outside the white card. */}
       <Tree
         side="left"
         size="sm"
