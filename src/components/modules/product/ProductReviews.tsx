@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { Star } from "lucide-react";
 import type { Product } from "@/payload-types";
+import ProductReviewDialog from "@/components/modules/product/ProductReviewDialog";
 
 type ProductReview = NonNullable<Product["reviews"]>[number];
 
@@ -26,12 +26,14 @@ function reviewDate(value: string) {
 
 type ProductReviewsProps = {
   reviews: ProductReview[];
-  reviewHref: string;
+  productName: string;
+  productSlug: string;
 };
 
 export default function ProductReviews({
   reviews,
-  reviewHref,
+  productName,
+  productSlug,
 }: ProductReviewsProps) {
   const total = reviews.length;
   const average = total
@@ -93,15 +95,10 @@ export default function ProductReviews({
               {total} ulasan pelanggan
             </p>
           </div>
-          <Link
-            href={reviewHref || "/product"}
-            target={reviewHref ? "_blank" : undefined}
-            rel={reviewHref ? "noreferrer" : undefined}
-            aria-disabled={!reviewHref}
-            className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#0B5D2E] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#084923] aria-disabled:pointer-events-none aria-disabled:opacity-50 sm:min-h-11 sm:px-6"
-          >
-            Kirim Ulasan
-          </Link>
+          <ProductReviewDialog
+            productName={productName}
+            productSlug={productSlug}
+          />
         </div>
 
         {reviews.length ? (

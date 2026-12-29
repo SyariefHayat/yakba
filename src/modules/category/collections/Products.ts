@@ -160,8 +160,12 @@ export const Products: CollectionConfig = {
       },
     ],
     afterRead: [
-      ({ doc, req }) => {
-        if (req.user || !Array.isArray(doc.reviews)) return doc;
+      ({ context, doc, req }) => {
+        if (
+          req.user ||
+          context.includeUnpublishedReviews === true ||
+          !Array.isArray(doc.reviews)
+        ) return doc;
 
         return {
           ...doc,
@@ -335,7 +339,7 @@ export const Products: CollectionConfig = {
               labels: { singular: "Ulasan", plural: "Ulasan" },
               admin: {
                 initCollapsed: true,
-                description: "Masukkan ulasan nyata yang diterima melalui WhatsApp. Hanya ulasan aktif tampil publik.",
+                description: "Ulasan dari pengunjung masuk sebagai draft/menunggu moderasi. Tinjau isi dan persetujuan publikasi sebelum mengaktifkannya.",
               },
               fields: [
                 {
@@ -362,13 +366,19 @@ export const Products: CollectionConfig = {
                   label: "Tanggal Ulasan",
                 },
                 {
+                  name: "publication_consent",
+                  type: "checkbox",
+                  required: true,
+                  label: "Pengunjung menyetujui nama dan ulasan dipublikasikan",
+                },
+                {
                   name: "status",
                   type: "select",
                   required: true,
                   defaultValue: "draft",
                   label: "Status Ulasan",
                   options: [
-                    { label: "Draft", value: "draft" },
+                    { label: "Menunggu Moderasi", value: "draft" },
                     { label: "Aktif", value: "active" },
                     { label: "Nonaktif", value: "inactive" },
                   ],

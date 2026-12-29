@@ -59,10 +59,6 @@ export default async function ProductDetail({ params }: ProductDetailProps) {
       ? [legacyImage]
       : [];
   const reviews = product.reviews ?? [];
-  const whatsappReviewMessage = `Halo, saya ingin mengirim ulasan untuk produk ${product.name}.`;
-  const reviewHref = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappReviewMessage)}`
-    : "";
 
   return (
     <section className="relative flex w-full justify-center overflow-hidden bg-[#FFD502] px-4 pb-32 sm:pb-40 lg:pb-48">
@@ -149,7 +145,11 @@ export default async function ProductDetail({ params }: ProductDetailProps) {
               </div>
             </section>
 
-            <ProductReviews reviews={reviews} reviewHref={reviewHref} />
+            <ProductReviews
+              reviews={reviews}
+              productName={product.name}
+              productSlug={product.slug}
+            />
           </div>
         </div>
       </div>

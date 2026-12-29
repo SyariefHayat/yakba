@@ -38,7 +38,7 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 | `REQ-F-CAT-006` | Penghapusan permanen Product **HARUS** menghapus Media yang tidak lagi dipakai konten lain dan mempertahankan Media yang masih direferensikan.                    | Wajib     |
 | `REQ-F-CAT-007` | Administrator **HARUS** dapat mengelola jenis fisik/digital, kategori, ringkasan, detail produk, galeri, thumbnail, jumlah terjual, dan stok tersedia.                 | Wajib     |
 | `REQ-F-CAT-008` | Halaman detail produk aktif **HARUS** menampilkan galeri, harga, jumlah terjual, stok tersedia, detail produk, dan deskripsi.                                     | Wajib     |
-| `REQ-F-CAT-009` | Administrator **HARUS** dapat mengelola ulasan produk; halaman detail hanya menampilkan ulasan nyata yang berstatus aktif dan menyediakan tautan kirim ulasan melalui WhatsApp. | Wajib |
+| `REQ-F-CAT-009` | Pengunjung **HARUS** dapat mengirim ulasan melalui dialog pada halaman detail; administrator memoderasi kiriman dan publik hanya melihat ulasan aktif. | Wajib |
 | `REQ-F-CAT-010` | Katalog produk **HARUS** menyediakan tab kategori dan pagination untuk menavigasi produk aktif. | Wajib |
 
 ## Kebutuhan validasi dan integritas
@@ -55,8 +55,9 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 - Jika produk memiliki galeri, thumbnail HARUS dipilih dari salah satu gambar galeri; jika tidak dipilih, gambar pertama menjadi thumbnail.
 - `sold_count` HARUS berupa bilangan bulat tidak negatif dan diperbarui administrator; sistem tidak menghitung penjualan otomatis.
 - `stock_available` HARUS berupa bilangan bulat tidak negatif untuk produk fisik dan boleh kosong untuk produk digital.
-- Ulasan produk HARUS berasal dari data yang dimasukkan administrator; ulasan draft atau nonaktif tidak boleh dikirim ke browser.
+- Ulasan produk yang dikirim pengunjung HARUS disimpan dengan status draft/menunggu moderasi; ulasan draft atau nonaktif tidak boleh dikirim ke browser.
 - Ulasan HARUS memiliki nama tampilan, nilai bintang 1–5, judul, dan komentar.
+- Pengunjung HARUS menyetujui publikasi nama tampilan dan ulasan sebelum mengirimkan ulasan.
 - Sistem TIDAK BOLEH menampilkan ulasan contoh atau rekaan.
 - Produk HARUS memiliki status aktif atau nonaktif.
 - Produk nonaktif tidak boleh ditampilkan pada katalog publik.
@@ -115,7 +116,7 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 | `AC-CAT-006` | Setelah Product dihapus, Media khusus Product terhapus dari koleksi Media; Media yang masih digunakan konten lain tetap tersedia. |
 | `AC-CAT-007` | Administrator dapat mengatur kategori, ringkasan, jenis fisik/digital, detail produk, galeri dan thumbnail, jumlah terjual, serta stok sesuai validasi. |
 | `AC-CAT-008` | Detail produk aktif menampilkan galeri, harga, jumlah terjual, stok tersedia, detail produk, dan deskripsi. |
-| `AC-CAT-009` | Administrator dapat membuat, mengubah, dan mengatur status ulasan; detail publik menampilkan agregat dan daftar ulasan aktif serta tautan WhatsApp untuk mengirim ulasan. |
+| `AC-CAT-009` | Tombol “Kirim Ulasan” membuka dialog; ulasan valid tersimpan dengan status draft/menunggu moderasi, admin dapat mengaktifkannya, dan daftar serta agregat publik hanya memuat ulasan aktif. |
 | `AC-CAT-010` | Katalog `/product` menyediakan tab “Semua” dan kategori yang tersedia, membatasi empat produk per halaman, serta mempertahankan kategori aktif saat berpindah halaman. |
 
 ## Batasan modul

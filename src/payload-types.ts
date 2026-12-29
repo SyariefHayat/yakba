@@ -339,7 +339,7 @@ export interface Product {
   sort_order?: number | null;
   status: 'active' | 'inactive';
   /**
-   * Masukkan ulasan nyata yang diterima melalui WhatsApp. Hanya ulasan aktif tampil publik.
+   * Ulasan dari pengunjung masuk sebagai draft/menunggu moderasi. Tinjau isi dan persetujuan publikasi sebelum mengaktifkannya.
    */
   reviews?:
     | {
@@ -348,6 +348,7 @@ export interface Product {
         title: string;
         comment: string;
         review_date: string;
+        publication_consent: boolean;
         status: 'draft' | 'active' | 'inactive';
         id?: string | null;
       }[]
@@ -591,6 +592,7 @@ export interface ProductsSelect<T extends boolean = true> {
         title?: T;
         comment?: T;
         review_date?: T;
+        publication_consent?: T;
         status?: T;
         id?: T;
       };

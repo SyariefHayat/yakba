@@ -60,7 +60,7 @@ Atribut yang dibutuhkan:
 | `thumbnail`    | Gambar utama yang dipilih dari galeri.         |
 | `sold_count`   | Jumlah unit terjual yang dicatat admin.       |
 | `stock_available` | Jumlah stok tersedia untuk pemesanan.      |
-| `reviews`      | Daftar ulasan nyata yang dikelola admin.     |
+| `reviews`      | Daftar ulasan pengunjung yang dimoderasi admin sebelum tampil publik. |
 | `category`     | Referensi kategori produk, bersifat opsional. |
 | `sort_order`   | Urutan penampilan produk.                     |
 | `status`       | Status aktif atau nonaktif.                   |
@@ -102,10 +102,11 @@ Kategori bersifat opsional pada produk. Produk tetap dapat ditampilkan meskipun 
 - Jika galeri berisi gambar, thumbnail harus salah satu gambar di galeri; gambar pertama dipakai bila thumbnail belum dipilih.
 - `sold_count` diubah administrator setelah penjualan dilakukan di luar sistem; sistem tidak melakukan checkout atau menghitung penjualan otomatis.
 - `stock_available` bernilai bilangan bulat tidak negatif untuk produk fisik dan dapat kosong untuk produk digital.
-- Ulasan produk dikelola administrator bersama Product dan memuat nama tampilan, bintang, judul, komentar, serta status publikasi.
-- Ulasan dengan status draft atau nonaktif hanya boleh dibaca administrator; halaman publik hanya menerima ulasan aktif.
+- Pengunjung mengirim ulasan melalui dialog di halaman detail; sistem menyimpan nama tampilan, bintang, judul, komentar, persetujuan publikasi, tanggal kirim, serta status `draft` yang berarti menunggu moderasi pada Product.
+- Administrator meninjau ulasan berstatus draft/menunggu moderasi dan dapat mengaktifkan atau menonaktifkannya melalui CMS.
+- Ulasan dengan status draft atau inactive hanya boleh dibaca administrator; halaman publik hanya menerima ulasan aktif.
 - Rating rata-rata, total ulasan, dan distribusi bintang dihitung dari ulasan aktif.
-- Tombol kirim ulasan menggunakan nomor WhatsApp yang dikelola SET; CAT tidak menyediakan endpoint kirim ulasan publik.
+- Endpoint ulasan publik memvalidasi seluruh field di server dan hanya mengubah daftar ulasan pada Product aktif; endpoint tidak menerima field produk lain.
 - Produk dapat dihubungkan dengan satu kategori atau tidak memiliki kategori.
 - Produk yang ditampilkan pada katalog publik harus berstatus aktif.
 
@@ -221,7 +222,7 @@ CAT menyediakan sumber data untuk halaman:
 - `/product`: katalog produk dan worksheet Yakba Store.
 - `/product/[slug]`: detail produk aktif.
 
-Halaman katalog menampilkan produk aktif beserta nama, gambar, ringkasan, harga, dan CTA detail. Tab kategori memfilter produk berdasarkan kategori tersimpan, sedangkan tab “Semua” menampilkan seluruh produk aktif. Katalog menampilkan empat produk per halaman dan mempertahankan kategori aktif pada tautan pagination. Halaman detail menampilkan galeri, ringkasan harga dan inventaris, jenis produk, deskripsi, serta ulasan aktif yang disediakan oleh pemilik data ulasan.
+Halaman katalog menampilkan produk aktif beserta nama, gambar, ringkasan, harga, dan CTA detail. Tab kategori memfilter produk berdasarkan kategori tersimpan, sedangkan tab “Semua” menampilkan seluruh produk aktif. Katalog menampilkan empat produk per halaman dan mempertahankan kategori aktif pada tautan pagination. Halaman detail menampilkan galeri, ringkasan harga dan inventaris, jenis produk, deskripsi, serta ulasan aktif. Dialog ulasan menyimpan kiriman dengan status draft dan memberi tahu pengunjung bahwa ulasan menunggu moderasi.
 
 Penyajian kategori, komponen UI, metadata SEO, cache, dan strategi rendering merupakan tanggung jawab lapisan presentasi aplikasi.
 
@@ -232,6 +233,7 @@ Penyajian kategori, komponen UI, metadata SEO, cache, dan strategi rendering mer
 - Penonaktifan produk tidak boleh menghilangkan konteks Lead historis.
 - Perubahan atau penghapusan kategori harus mempertimbangkan produk yang masih menggunakannya.
 - Integrasi penyimpanan gambar harus mengikuti batas kepemilikan Supabase Storage dan Payload.
+- Kebijakan rate limit untuk endpoint ulasan belum ditetapkan; aturan WAF yang ada hanya mencakup endpoint Lead.
 - Strategi revalidasi katalog publik harus ditentukan dalam rancangan teknis implementasi.
 
 ## Di luar cakupan
