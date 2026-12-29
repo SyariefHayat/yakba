@@ -7,15 +7,15 @@ export default function ProductDetailFallback() {
       aria-label="Memuat detail produk"
       className="relative flex w-full justify-center overflow-hidden bg-[#FFD502] px-4 pb-16 sm:pb-24"
     >
-      <div className="w-[90%] max-w-7xl rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
+      <div className="w-[90%] max-w-5xl rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
         <Skeleton className="h-12 w-64 rounded-full" />
         <Skeleton className="mt-6 h-12 w-3/4 max-w-xl" />
         <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.05fr_1fr] xl:gap-10">
           <div>
-            <Skeleton className="aspect-[4/3] w-full rounded-3xl" />
+            <Skeleton className="aspect-4/3 w-full rounded-3xl" />
             <div className="mt-7 grid grid-cols-3 gap-4">
               {Array.from({ length: 3 }, (_, index) => (
-                <Skeleton key={index} className="aspect-[4/3] rounded-xl" />
+                <Skeleton key={index} className="aspect-4/3 rounded-xl" />
               ))}
             </div>
           </div>
@@ -47,7 +47,10 @@ export default function ProductDetailFallback() {
               <Skeleton className="h-px w-full" />
               <Skeleton className="h-6 w-40" />
               {Array.from({ length: 3 }, (_, index) => (
-                <div key={index} className="space-y-2 border-b border-[#E5E5E5] pb-5">
+                <div
+                  key={index}
+                  className="space-y-2 border-b border-[#E5E5E5] pb-5"
+                >
                   <Skeleton className="h-5 w-32" />
                   <Skeleton className="h-5 w-24" />
                   <Skeleton className="h-5 w-full" />
