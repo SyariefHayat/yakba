@@ -5,6 +5,7 @@ import { Tabs, TabsContent } from "@/components/ui/tabs";
 import ProgramPagination from "@/components/modules/program/ProgramPagination";
 import { getPublicPrograms } from "@/modules/program/queries/getPublicPrograms";
 import ProgramCategoryTabs from "@/components/modules/program/ProgramCategoryTabs";
+import Tree from "../elements/Tree";
 
 const UNIT_FILTERS = ["Semua", "Yakba", "Quran Fun Academy"];
 const PAGE_SIZE = 4;
@@ -91,9 +92,9 @@ const ProgramCatalog = async ({ searchParams }: ProgramCatalogProps) => {
   return (
     <section
       aria-label="Daftar program belajar"
-      className="relative flex w-full items-center justify-center overflow-hidden bg-[#FFD502] px-4 pb-16 sm:pb-24"
+      className="relative flex w-full items-center justify-center overflow-hidden bg-[#FFD502] px-4 pb-32 sm:pb-40 lg:pb-48"
     >
-      <div className="w-[90%] max-w-5xl space-y-10 rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 md:space-y-20 lg:px-12 lg:py-14">
+      <div className="z-10 w-[90%] max-w-5xl space-y-10 rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 md:space-y-20 lg:px-12 lg:py-14">
         <Tabs defaultValue={activeFilter} className="w-full">
           <ProgramCategoryTabs filters={filters} />
 
@@ -150,6 +151,16 @@ const ProgramCatalog = async ({ searchParams }: ProgramCatalogProps) => {
           })}
         </Tabs>
       </div>
+      <Tree
+        side="left"
+        size="sm"
+        className="absolute z-20 w-[25vw] left-0 bottom-0 lg:w-[20vw]"
+      />
+      <Tree
+        side="right"
+        size="sm"
+        className="absolute z-20 w-[25vw] right-0 bottom-0 lg:w-[20vw]"
+      />
     </section>
   );
 };
