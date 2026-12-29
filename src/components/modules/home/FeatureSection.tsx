@@ -18,7 +18,6 @@ const FeatureSection = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Animate each feature article
       articleRefs.current.forEach((article, index) => {
         if (!article) return;
 
@@ -34,7 +33,6 @@ const FeatureSection = () => {
           },
         });
 
-        // Text slides from left (or right if reversed)
         if (textEl) {
           tl.fromTo(
             textEl,
@@ -43,7 +41,6 @@ const FeatureSection = () => {
           );
         }
 
-        // Image slides from right (or left if reversed)
         if (imageEl) {
           tl.fromTo(
             imageEl,
@@ -54,7 +51,6 @@ const FeatureSection = () => {
         }
       });
 
-      // CTA section animations
       if (ctaRef.current) {
         const ctaTl = gsap.timeline({
           scrollTrigger: {
@@ -97,7 +93,7 @@ const FeatureSection = () => {
 
   return (
     <section className="w-full min-h-screen flex flex-col items-center justify-center gap-10 sm:gap-16 bg-[#FFD502] overflow-hidden relative">
-      <div className="w-[90%] max-w-5xl bg-white p-6 sm:px-10 md:px-20 sm:py-14 md:py-20 rounded-3xl space-y-10 md:space-y-20">
+      <div className="w-[90%] max-w-5xl bg-white p-6 sm:px-10 lg:px-20 sm:py-10 lg:py-20 rounded-3xl space-y-10 lg:space-y-20">
         {FEATURES_ITEMS.map(
           (
             {
@@ -119,14 +115,13 @@ const FeatureSection = () => {
               }}
               aria-labelledby={`feature-${id}`}
               className={`w-full flex flex-col-reverse gap-8 items-center
-              md:flex-row md:items-center md:justify-between md:gap-10
-              ${isReverse ? "md:flex-row-reverse" : "md:flex-row"}`}
+              lg:flex-row lg:items-center lg:justify-between lg:gap-10
+              ${isReverse ? "lg:flex-row-reverse" : "lg:flex-row"}`}
             >
-              {/* Teks */}
               <div
                 data-animate="text"
                 style={{ opacity: 0 }}
-                className="w-full md:w-[40%] flex flex-col items-start gap-4"
+                className="w-full lg:w-[40%] flex flex-col items-start gap-4"
               >
                 <h3
                   id={`feature-${id}`}
@@ -136,17 +131,16 @@ const FeatureSection = () => {
                 </h3>
                 <p className="sm:text-lg">{description}</p>
                 <Link href={href}>
-                  <span className="inline-flex items-center gap-2 bg-[#1A3F26] text-white px-6 py-2 rounded-full">
+                  <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#1A3F26] px-6 py-2 text-white">
                     {textButton}
                   </span>
                 </Link>
               </div>
 
-              {/* Gambar */}
               <figure
                 data-animate="image"
                 style={{ opacity: 0 }}
-                className="w-full md:w-[55%] h-56 sm:h-72 md:h-80 rounded-2xl m-0 shrink-0 overflow-hidden"
+                className="w-full lg:w-[55%] h-56 sm:h-72 md:h-80 rounded-2xl m-0 shrink-0 overflow-hidden"
                 role="img"
                 aria-label={imageAlt}
               >
@@ -161,17 +155,15 @@ const FeatureSection = () => {
         )}
       </div>
 
-      {/* ── CTA + Tree ── */}
       <div ref={ctaRef} className="w-full flex justify-center mb-15 px-4">
-        {/* Teks CTA */}
         <div className="w-full sm:w-[90%] lg:w-[80%] text-center space-y-6 sm:space-y-7 z-10 hidden lg:block">
           <h2
             ref={ctaHeadingRef}
             style={{ opacity: 0 }}
             id="features-heading"
-            className="font-heading font-bold text-3xl sm:text-5xl lg:text-6xl text-[#1A3F26]"
+            className="font-heading font-bold text-3xl sm:text-5xl lg:text-6xl text-[#1A3F26] uppercase"
           >
-            PROGRAM EDUKASI UNTUK SETIAP TAHAP TUMBUH KEMBANG ANAK
+            Program edukasi untuk setiap tahap tumbuh kembang anak
           </h2>
           <p
             ref={ctaTextRef}
@@ -191,14 +183,12 @@ const FeatureSection = () => {
           </div>
         </div>
 
-        {/* Tree kiri */}
         <Tree
           side="left"
           size="sm"
           className="absolute w-[25vw] lg:w-[20vw] left-0 bottom-0"
         />
 
-        {/* Tree kanan */}
         <Tree
           side="right"
           size="sm"

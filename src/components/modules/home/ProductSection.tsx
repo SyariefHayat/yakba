@@ -15,7 +15,6 @@ const ProductSection = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Header animation
       if (headingRef.current) {
         gsap.fromTo(
           headingRef.current,
@@ -34,7 +33,6 @@ const ProductSection = () => {
         );
       }
 
-      // Description animation
       if (descRef.current) {
         gsap.fromTo(
           descRef.current,
@@ -53,7 +51,6 @@ const ProductSection = () => {
         );
       }
 
-      // Cards — each card has its own ScrollTrigger
       const validCards = cardRefs.current.filter(Boolean);
       validCards.forEach((card, i) => {
         if (!card) return;
@@ -80,9 +77,8 @@ const ProductSection = () => {
   }, []);
 
   return (
-    <section className="px-5 sm:px-10 lg:px-16 overflow-hidden">
-      {/* Header */}
-      <header className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
+    <section className="my-[clamp(2rem,5vw,4rem)] space-y-[clamp(2rem,4vw,3rem)] overflow-hidden px-5 sm:px-10 lg:px-16">
+      <header className="flex flex-col gap-[clamp(1.25rem,3vw,2rem)] sm:flex-row sm:items-start sm:justify-between">
         <h2
           ref={headingRef}
           id="product-heading"
@@ -103,8 +99,7 @@ const ProductSection = () => {
         </div>
       </header>
 
-      {/* Product Cards */}
-      <ul className="w-full mt-10 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+      <ul className="grid w-full grid-cols-1 gap-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-2 lg:grid-cols-3">
         {PRODUCT_ITEMS.map(
           ({ id, title, image, imageAlt, description }, index) => (
             <li

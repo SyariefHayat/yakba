@@ -34,7 +34,6 @@ const ProgramSection = () => {
         );
       }
 
-      // Description animation
       if (descRef.current) {
         gsap.fromTo(
           descRef.current,
@@ -53,7 +52,6 @@ const ProgramSection = () => {
         );
       }
 
-      // Cards — each card has its own ScrollTrigger
       const validCards = cardRefs.current.filter(Boolean);
       validCards.forEach((card, i) => {
         if (!card) return;
@@ -80,9 +78,8 @@ const ProgramSection = () => {
   }, []);
 
   return (
-    <section className="px-5 sm:px-10 lg:px-16 my-10 sm:my-16 overflow-hidden">
-      {/* Header */}
-      <header className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
+    <section className="my-[clamp(2rem,5vw,4rem)] space-y-[clamp(2rem,4vw,3rem)] overflow-hidden px-5 sm:px-10 lg:px-16">
+      <header className="flex flex-col gap-[clamp(1.25rem,3vw,2rem)] sm:flex-row sm:items-start sm:justify-between">
         <h2
           ref={headingRef}
           id="program-heading"
@@ -91,11 +88,7 @@ const ProgramSection = () => {
         >
           Apa yang Anak Pelajari di Yakba ?
         </h2>
-        <div
-          ref={descRef}
-          style={{ opacity: 0 }}
-          className="w-full sm:w-[45%] pt-2"
-        >
+        <div ref={descRef} style={{ opacity: 0 }} className="w-full sm:w-[45%]">
           <p className="text-base sm:text-lg leading-relaxed">
             Kami menghadirkan pengalaman belajar yang membantu anak mengenal
             nilai Islam sejak dini melalui video, aktivitas kreatif, dan
@@ -104,8 +97,7 @@ const ProgramSection = () => {
         </div>
       </header>
 
-      {/* Program Cards */}
-      <ul className="w-full mt-10 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+      <ul className="grid w-full grid-cols-1 gap-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-2 lg:grid-cols-3">
         {PROGRAM_ITEMS.map(
           ({ id, title, image, imageAlt, description }, index) => (
             <li

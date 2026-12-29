@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import HeroSection from "@/components/modules/home/HeroSection";
 import YakbaText from "@/components/modules/home/YakbaText";
+import HeroSection from "@/components/modules/home/HeroSection";
 import FeatureSection from "@/components/modules/home/FeatureSection";
 import ProgramSection from "@/components/modules/home/ProgramSection";
 import ProductSection from "@/components/modules/home/ProductSection";
