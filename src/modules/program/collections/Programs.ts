@@ -80,6 +80,42 @@ export const Programs: CollectionConfig = {
         const hasPriceLabel = Object.prototype.hasOwnProperty.call(data, "price_label");
         const hasGallery = Object.prototype.hasOwnProperty.call(data, "gallery");
         const hasThumbnail = Object.prototype.hasOwnProperty.call(data, "thumbnail");
+        const hasCapacityTotal = Object.prototype.hasOwnProperty.call(data, "capacity_total");
+        const hasEnrolledCount = Object.prototype.hasOwnProperty.call(data, "enrolled_count");
+
+        const capacityTotal = hasCapacityTotal
+          ? data.capacity_total
+          : originalDoc?.capacity_total ?? null;
+        const enrolledCount = hasEnrolledCount
+          ? data.enrolled_count
+          : originalDoc?.enrolled_count ?? 0;
+        const capacityErrors = [];
+
+        if (capacityTotal !== null && capacityTotal !== undefined && (!Number.isInteger(capacityTotal) || capacityTotal < 1)) {
+          capacityErrors.push({
+            path: "capacity_total",
+            label: "Kapasitas Kelas",
+            message: "Kapasitas harus berupa bilangan bulat minimal 1.",
+          });
+        }
+
+        if (!Number.isInteger(enrolledCount) || enrolledCount < 0) {
+          capacityErrors.push({
+            path: "enrolled_count",
+            label: "Peserta Terkonfirmasi",
+            message: "Jumlah peserta terkonfirmasi harus berupa bilangan bulat dan tidak boleh negatif.",
+          });
+        } else if (typeof capacityTotal === "number" && enrolledCount > capacityTotal) {
+          capacityErrors.push({
+            path: "enrolled_count",
+            label: "Peserta Terkonfirmasi",
+            message: "Jumlah peserta terkonfirmasi tidak boleh melebihi kapasitas kelas.",
+          });
+        }
+
+        if (capacityErrors.length > 0) {
+          throw new ValidationError({ errors: capacityErrors, req });
+        }
 
         const priceAmount = hasPriceAmount ? data.price_amount : originalDoc?.price_amount;
         const priceLabel = hasPriceLabel ? data.price_label : originalDoc?.price_label;
@@ -327,6 +363,26 @@ export const Programs: CollectionConfig = {
               type: "number",
               defaultValue: 0,
               label: "Urutan Tampil",
+            },
+            {
+              name: "capacity_total",
+              type: "number",
+              min: 1,
+              label: "Kapasitas Kelas",
+              admin: {
+                description: "Kapasitas maksimal kelas sebagai jumlah kursi. Kosongkan jika belum ditetapkan.",
+              },
+            },
+            {
+              name: "enrolled_count",
+              type: "number",
+              required: true,
+              min: 0,
+              defaultValue: 0,
+              label: "Peserta Terkonfirmasi",
+              admin: {
+                description: "Isi jumlah peserta yang sudah dikonfirmasi. Jumlah Lead tidak dihitung otomatis sebagai peserta.",
+              },
             },
             {
               name: "status",

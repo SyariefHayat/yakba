@@ -21,34 +21,57 @@ export default function ProgramDetailFallback() {
             </div>
           </div>
 
-          <div className="rounded-3xl border-2 border-[#E5E5E5] p-6 sm:p-7 lg:p-8">
-            <div className="space-y-5">
-              <div className="space-y-2">
-                <Skeleton className="h-5 w-36" />
-                <Skeleton className="h-5 w-28" />
+          <div className="space-y-7">
+            <div className="rounded-3xl border-2 border-[#E5E5E5] p-6 sm:p-7 lg:p-8">
+              <div className="space-y-5">
+                <div className="space-y-2">
+                  <Skeleton className="h-5 w-36" />
+                  <Skeleton className="h-5 w-28" />
+                </div>
+                <div className="space-y-2">
+                  <Skeleton className="h-5 w-24" />
+                  <Skeleton className="h-5 w-48" />
+                </div>
+                <div className="space-y-2">
+                  <Skeleton className="h-5 w-28" />
+                  <Skeleton className="h-5 w-full" />
+                  <Skeleton className="h-5 w-11/12" />
+                </div>
+                <div className="space-y-2">
+                  <Skeleton className="h-5 w-40" />
+                  <Skeleton className="h-5 w-full" />
+                  <Skeleton className="h-5 w-4/5" />
+                </div>
+                <div className="space-y-2">
+                  <Skeleton className="h-5 w-32" />
+                  <Skeleton className="h-5 w-3/4" />
+                </div>
               </div>
-              <div className="space-y-2">
-                <Skeleton className="h-5 w-24" />
-                <Skeleton className="h-5 w-48" />
-              </div>
-              <div className="space-y-2">
-                <Skeleton className="h-5 w-28" />
-                <Skeleton className="h-5 w-full" />
-                <Skeleton className="h-5 w-11/12" />
-              </div>
-              <div className="space-y-2">
-                <Skeleton className="h-5 w-40" />
-                <Skeleton className="h-5 w-full" />
-                <Skeleton className="h-5 w-4/5" />
-              </div>
-              <div className="space-y-2">
-                <Skeleton className="h-5 w-32" />
-                <Skeleton className="h-5 w-3/4" />
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Skeleton className="h-11 w-40 rounded-full" />
+                <Skeleton className="h-11 w-36 rounded-full" />
               </div>
             </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Skeleton className="h-11 w-40 rounded-full" />
-              <Skeleton className="h-11 w-36 rounded-full" />
+
+            <div className="rounded-3xl border-2 border-[#E5E5E5] p-6 sm:p-7 lg:p-8">
+              <Skeleton className="h-5 w-36" />
+              <Skeleton className="mt-3 h-9 w-48" />
+              <div className="mt-4 flex gap-1.5">
+                {Array.from({ length: 8 }, (_, index) => (
+                  <Skeleton key={index} className="size-7 rounded-full sm:size-8" />
+                ))}
+              </div>
+              <Skeleton className="mt-3 h-4 w-40" />
+            </div>
+
+            <div className="rounded-3xl border-2 border-[#E5E5E5] p-6 sm:p-7 lg:p-8">
+              <Skeleton className="h-5 w-56" />
+              <div className="mt-4 flex -space-x-2">
+                {Array.from({ length: 5 }, (_, index) => (
+                  <Skeleton key={index} className="size-10 rounded-full border-2 border-white" />
+                ))}
+              </div>
+              <Skeleton className="mt-3 h-7 w-48" />
             </div>
           </div>
         </div>

@@ -272,6 +272,14 @@ export interface Program {
    */
   thumbnail?: (number | null) | Media;
   sort_order?: number | null;
+  /**
+   * Kapasitas maksimal kelas sebagai jumlah kursi. Kosongkan jika belum ditetapkan.
+   */
+  capacity_total?: number | null;
+  /**
+   * Isi jumlah peserta yang sudah dikonfirmasi. Jumlah Lead tidak dihitung otomatis sebagai peserta.
+   */
+  enrolled_count: number;
   status: 'active' | 'inactive';
   updatedAt: string;
   createdAt: string;

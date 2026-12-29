@@ -63,6 +63,8 @@ Atribut yang dibutuhkan:
 | `sort_order`    | Urutan penampilan Program.                                             |
 | `status`        | Status aktif atau nonaktif.                                            |
 | `managing_unit` | Unit pengelola, yaitu `yakba` atau `qfa`.                              |
+| `capacity_total` | Kapasitas kursi yang ditetapkan administrator.                         |
+| `enrolled_count` | Jumlah peserta yang telah dikonfirmasi administrator.                  |
 
 Atribut teknis seperti timestamp dan metadata mengikuti konfigurasi koleksi Payload.
 
@@ -126,6 +128,14 @@ Atribut teknis seperti timestamp dan metadata mengikuti konfigurasi koleksi Payl
 - Program dapat diberi satu atau beberapa kategori, baik kategori yang sudah dipakai maupun kategori baru yang dibuat administrator.
 - Nilai kategori disimpan pada koleksi Program Payload, bukan disimpulkan dari teks nama atau ringkasan.
 - Katalog menggunakan nilai kategori tersimpan untuk filter dan badge Program.
+
+### Kapasitas dan peserta terkonfirmasi
+
+- `capacity_total` diisi administrator sebagai kapasitas maksimal kelas dan boleh kosong jika kapasitas belum ditetapkan.
+- `enrolled_count` adalah jumlah peserta yang sudah dikonfirmasi administrator, bukan jumlah Lead.
+- Nilai awal `enrolled_count` adalah 0 dan nilainya tidak boleh negatif atau melebihi `capacity_total` jika kapasitas diisi.
+- Halaman publik hanya menampilkan jumlah agregat peserta terkonfirmasi, kapasitas, dan sisa kursi; halaman publik tidak menerima atau menampilkan nama maupun asal anak.
+- Admin mengubah `enrolled_count` setelah konfirmasi pendaftaran dilakukan di luar sistem. Alur Lead/WhatsApp tidak otomatis mengonfirmasi pendaftaran.
 
 ## Integrasi dengan modul lain
 

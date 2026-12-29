@@ -69,6 +69,14 @@ export default async function ProgramDetail({ params }: ProgramDetailProps) {
   const galleryImages = featuredImage
     ? images.filter((image) => image.id !== featuredImage.id)
     : images;
+  const capacityTotal = program.capacity_total ?? null;
+  const enrolledCount = program.enrolled_count ?? 0;
+  const remainingSeats =
+    capacityTotal === null ? null : Math.max(0, capacityTotal - enrolledCount);
+  const capacityDotCount = capacityTotal === null ? 0 : Math.min(capacityTotal, 12);
+  const filledDotCount = capacityTotal
+    ? Math.round((enrolledCount / capacityTotal) * capacityDotCount)
+    : 0;
   const whatsappMessage = `Halo, saya ingin bertanya tentang program ${program.name}.`;
 
   return (
@@ -97,7 +105,8 @@ export default async function ProgramDetail({ params }: ProgramDetailProps) {
             programName={program.name}
           />
 
-          <article className="rounded-3xl border-2 border-[#E5E5E5] p-6 sm:p-7 lg:p-8">
+          <div className="space-y-7">
+            <article className="rounded-3xl border-2 border-[#E5E5E5] p-6 sm:p-7 lg:p-8">
               <dl className="space-y-5 text-sm leading-relaxed sm:text-base">
                 <div>
                   <dt className="font-bold text-[#171717]">Detail Program</dt>
@@ -217,7 +226,76 @@ export default async function ProgramDetail({ params }: ProgramDetailProps) {
                   Tanya Kelas
                 </Link>
               </div>
-          </article>
+            </article>
+
+            <div className="space-y-7">
+                <section
+                  aria-label="Kapasitas kelas"
+                  className="rounded-3xl border-2 border-[#E5E5E5] p-6 sm:p-7 lg:p-8"
+                >
+                  <p className="text-base font-semibold text-[#1A3F26]">
+                    Kapasitas Kelas
+                  </p>
+                  <p className="mt-3 font-heading text-3xl font-bold text-[#FF6900] sm:text-4xl">
+                    {capacityTotal === null
+                      ? "Kapasitas belum ditetapkan"
+                      : remainingSeats === 0
+                        ? "Kelas Penuh"
+                        : `Sisa ${remainingSeats} Kursi`}
+                  </p>
+                  {capacityTotal !== null && (
+                    <div
+                      aria-label={`${enrolledCount} dari ${capacityTotal} kursi terisi`}
+                      aria-valuemax={capacityTotal}
+                      aria-valuemin={0}
+                      aria-valuenow={Math.min(enrolledCount, capacityTotal)}
+                      className="mt-4 flex flex-wrap gap-1.5"
+                      role="progressbar"
+                    >
+                      {Array.from({ length: capacityDotCount }, (_, index) => (
+                        <span
+                          aria-hidden="true"
+                          className={`size-7 rounded-full sm:size-8 ${index < filledDotCount ? "bg-[#0B5D2E]" : "bg-[#E6F4D4]"}`}
+                          key={index}
+                        />
+                      ))}
+                    </div>
+                  )}
+                  <p className="mt-3 text-sm text-[#526358]">
+                    {capacityTotal === null
+                      ? "Informasi jumlah kursi akan ditampilkan setelah kapasitas diatur."
+                      : `${enrolledCount} dari ${capacityTotal} kursi sudah terisi`}
+                  </p>
+                </section>
+
+              <section
+                aria-label="Peserta yang sudah dikonfirmasi"
+                className="rounded-3xl border-2 border-[#E5E5E5] p-6 sm:p-7 lg:p-8"
+              >
+                <p className="text-base font-semibold text-[#526358]">
+                  Teman yang sudah mendaftar
+                </p>
+                {enrolledCount > 0 && (
+                  <div aria-hidden="true" className="mt-4 flex -space-x-2">
+                    {Array.from({ length: Math.min(enrolledCount, 5) }, (_, index) => (
+                      <span
+                        className={`size-12 rounded-full border-2 border-white ${index % 2 === 0 ? "bg-[#FFD502]" : "bg-[#0B5D2E]"}`}
+                        key={index}
+                      />
+                    ))}
+                  </div>
+                )}
+                <p className="mt-3 font-heading text-xl font-bold text-[#171717] sm:text-2xl">
+                  {enrolledCount} anak sudah bergabung
+                </p>
+                {enrolledCount > 0 && (
+                  <p className="mt-2 text-base font-semibold leading-relaxed text-[#526358]">
+                    Belajar bersama di kelas yang sama. Ayo ajak temanmu!
+                  </p>
+                )}
+              </section>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -45,7 +45,10 @@ const ProgramCatalog = async ({ searchParams }: ProgramCatalogProps) => {
     typeof params.filter === "string" ? params.filter : undefined;
   const requestedPage =
     typeof params.page === "string" ? Number(params.page) : 1;
-  const payloadPrograms = await getPublicPrograms().catch(() => []);
+  const payloadPrograms = await getPublicPrograms().catch((error: unknown) => {
+    console.error("Failed to load public programs", error);
+    return [];
+  });
 
   const programs: ProgramCatalogItem[] = payloadPrograms.map((program) => {
     const thumbnail =

@@ -45,6 +45,7 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 | `REQ-F-PRG-012` | Administrator **HARUS** dapat mengelola deskripsi Program yang terstruktur, meliputi materi, metode pembelajaran, jadwal kelas, biaya, dan catatan biaya.                   | Wajib     |
 | `REQ-F-PRG-013` | Penghapusan permanen Program **HARUS** menghapus Media yang tidak lagi dipakai konten lain dan mempertahankan Media yang masih direferensikan.                            | Wajib     |
 | `REQ-F-PRG-014` | Administrator **HARUS** dapat memilih kategori Program yang ada atau menambahkan kategori baru, dan katalog publik **HARUS** menggunakan kategori tersimpan untuk badge serta filter. | Wajib     |
+| `REQ-F-PRG-015` | Administrator **HARUS** dapat mengatur kapasitas dan jumlah peserta yang telah dikonfirmasi; halaman detail publik hanya menampilkan jumlah agregat dan sisa kursi, tanpa identitas peserta. | Wajib |
 
 ## Kebutuhan validasi dan integritas
 
@@ -112,6 +113,7 @@ Pengelolaan administratif dilakukan melalui CMS berbasis Payload. CMS bertindak 
 | `AC-PRG-012` | Administrator dapat mengisi dan mengurutkan materi, metode pembelajaran, jadwal kelas, biaya beserta periode, dan catatan biaya; halaman detail menampilkan bagian yang terisi. |
 | `AC-PRG-013` | Setelah Program dihapus, Media khusus Program terhapus dari koleksi Media; Media yang masih digunakan Product atau Program lain tetap tersedia. |
 | `AC-PRG-014` | Administrator dapat memilih kategori Program yang ada atau mengetik kategori baru di Payload; badge dan filter katalog menampilkan kategori tersimpan. |
+| `AC-PRG-015` | Administrator dapat mengatur kapasitas dan jumlah peserta terkonfirmasi; halaman detail menampilkan jumlah agregat serta sisa kursi, tidak menampilkan nama atau asal anak. |
 
 ## Batasan modul
 

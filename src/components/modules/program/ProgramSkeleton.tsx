@@ -5,47 +5,50 @@ const ProgramSkeleton = () => {
     <section
       aria-busy="true"
       aria-label="Memuat daftar program"
-      className="flex w-full justify-center bg-[#FFD502] px-4 pb-16 sm:pb-24"
+      className="relative flex w-full items-center justify-center overflow-hidden bg-[#FFD502] px-4 pb-16 sm:pb-24"
     >
-      <div className="w-[90%] max-w-5xl space-y-10 rounded-3xl bg-white p-6 sm:px-10 sm:py-14 md:space-y-20 md:px-20 md:py-20">
-        <div className="flex gap-2 overflow-hidden py-1 sm:justify-center sm:gap-3">
-          {["w-20", "w-24", "w-36", "w-28", "w-32"].map((width, index) => (
-            <Skeleton
-              key={index}
-              className={`h-10 shrink-0 rounded-full ${width}`}
-            />
-          ))}
-        </div>
+      <div className="w-[90%] max-w-5xl rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
+        <div className="flex w-full flex-col gap-2">
+          <div className="mx-auto flex w-full flex-nowrap justify-start gap-2 overflow-x-hidden overflow-y-hidden rounded-none bg-transparent py-2 sm:gap-2.5 md:flex-wrap md:justify-center md:overflow-visible">
+            {["w-20", "w-24", "w-36", "w-28", "w-32"].map((width, index) => (
+              <Skeleton
+                key={index}
+                className={`h-8 min-h-8 shrink-0 rounded-full sm:h-9 sm:min-h-9 ${width}`}
+              />
+            ))}
+          </div>
 
-        <div className="grid grid-cols-1 gap-x-10 gap-y-14 lg:grid-cols-2 lg:gap-y-16">
-          {Array.from({ length: 4 }, (_, index) => (
-            <article key={index} className="min-w-0">
-              <Skeleton className="aspect-4/3 w-full rounded-xl" />
+          <div className="mt-0 w-full flex-none">
+            <div className="mt-6 grid grid-cols-1 gap-x-10 gap-y-14 sm:mt-8 lg:mt-12 lg:grid-cols-2 lg:gap-y-16">
+              {Array.from({ length: 4 }, (_, index) => (
+                <article key={index} className="min-w-0">
+                  <Skeleton className="aspect-4/3 w-full rounded-xl" />
 
-              <div className="mt-5 flex gap-2">
-                <Skeleton className="h-7 w-20 rounded-full" />
-                <Skeleton className="h-7 w-24 rounded-full" />
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    <Skeleton className="h-5 w-28 rounded-full" />
+                    <Skeleton className="h-5 w-24 rounded-full" />
+                  </div>
+
+                  <Skeleton className="mt-4 h-8 w-3/4" />
+                  <Skeleton className="mt-3 h-6 w-full" />
+                  <Skeleton className="mt-2 h-6 w-4/5" />
+
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                    <Skeleton className="h-8 w-32" />
+                    <Skeleton className="h-10 w-32 rounded-full sm:h-11" />
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-12 flex flex-col-reverse gap-4 border-t border-[#1A3F26]/10 pt-6 text-sm sm:mt-16 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:text-base">
+              <Skeleton className="h-5 w-48 self-center sm:self-auto" />
+              <div className="flex w-full flex-wrap items-center justify-center gap-1.5 sm:w-auto sm:justify-end sm:gap-2">
+                <Skeleton className="min-h-8 w-24 shrink-0 rounded-full sm:min-h-9 sm:w-28" />
+                <Skeleton className="h-8 min-w-8 shrink-0 rounded-full sm:h-9 sm:min-w-9" />
+                <Skeleton className="min-h-8 w-24 shrink-0 rounded-full sm:min-h-9 sm:w-28" />
               </div>
-
-              <Skeleton className="mt-4 h-9 w-3/4" />
-              <Skeleton className="mt-3 h-5 w-full" />
-              <Skeleton className="mt-2 h-5 w-4/5" />
-
-              <div className="mt-5 flex items-center justify-between gap-4">
-                <Skeleton className="h-9 w-32" />
-                <Skeleton className="h-10 w-32 rounded-full" />
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="flex flex-col gap-4 border-t border-[#1A3F26]/10 pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
-          <Skeleton className="h-5 w-48" />
-          <div className="flex flex-wrap gap-2">
-            <Skeleton className="h-9 w-28 rounded-full" />
-            <Skeleton className="h-9 w-9 rounded-full" />
-            <Skeleton className="h-9 w-9 rounded-full" />
-            <Skeleton className="h-9 w-28 rounded-full" />
+            </div>
           </div>
         </div>
       </div>

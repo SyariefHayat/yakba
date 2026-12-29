@@ -8,6 +8,7 @@ import * as migration_20261223_020317_program_structured_details from './2026122
 import * as migration_20261228_104141 from './20261228_104141';
 import * as migration_20261228_121141 from './20261228_121141';
 import * as migration_20261228_124046 from './20261228_124046';
+import * as migration_20261229_121326_add_program_capacity_and_enrollment from './20261229_121326_add_program_capacity_and_enrollment';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261228_124046.up,
     down: migration_20261228_124046.down,
-    name: '20261228_124046'
+    name: '20261228_124046',
+  },
+  {
+    up: migration_20261229_121326_add_program_capacity_and_enrollment.up,
+    down: migration_20261229_121326_add_program_capacity_and_enrollment.down,
+    name: '20261229_121326_add_program_capacity_and_enrollment'
   },
 ];
