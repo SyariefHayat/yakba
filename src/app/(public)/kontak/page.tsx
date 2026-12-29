@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/modules/home/PlaceholderPage";
+import { PlaceholderPage } from "@/components/PlaceholderPage";
 
 export const metadata: Metadata = { title: "Kontak | YAKBA Learning Center" };
 

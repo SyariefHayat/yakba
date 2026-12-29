@@ -1,10 +1,10 @@
-import { Tabs, TabsContent } from "@/components/ui/tabs";
 import ProgramCatalogCard, {
   type ProgramCatalogItem,
 } from "@/components/modules/program/ProgramCatalogCard";
-import ProgramCategoryTabs from "@/components/modules/program/ProgramCategoryTabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import ProgramPagination from "@/components/modules/program/ProgramPagination";
 import { getPublicPrograms } from "@/modules/program/queries/getPublicPrograms";
+import ProgramCategoryTabs from "@/components/modules/program/ProgramCategoryTabs";
 
 const UNIT_FILTERS = ["Semua", "Yakba", "Quran Fun Academy"];
 const PAGE_SIZE = 4;
@@ -90,7 +90,7 @@ const ProgramCatalog = async ({ searchParams }: ProgramCatalogProps) => {
       aria-label="Daftar program belajar"
       className="relative flex w-full items-center justify-center overflow-hidden bg-[#FFD502] px-4 pb-16 sm:pb-24"
     >
-      <div className="w-[90%] max-w-5xl space-y-10 rounded-3xl bg-white p-6 sm:px-10 sm:py-14 md:space-y-20 md:px-20 md:py-20">
+      <div className="w-[90%] max-w-5xl space-y-10 rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 md:space-y-20 lg:px-12 lg:py-14">
         <Tabs defaultValue={activeFilter} className="w-full">
           <ProgramCategoryTabs filters={filters} />
 
@@ -123,16 +123,13 @@ const ProgramCatalog = async ({ searchParams }: ProgramCatalogProps) => {
                 className="mt-0 w-full flex-none"
               >
                 {pagePrograms.length > 0 ? (
-                  <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-14 sm:mt-16 lg:grid-cols-2 lg:gap-y-16">
+                  <div className="mt-6 grid grid-cols-1 gap-x-10 gap-y-14 sm:mt-8 lg:mt-12 lg:grid-cols-2 lg:gap-y-16">
                     {pagePrograms.map((program) => (
-                      <ProgramCatalogCard
-                        key={program.id}
-                        program={program}
-                      />
+                      <ProgramCatalogCard key={program.id} program={program} />
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-12 rounded-2xl bg-[#F7F7F7] px-6 py-12 text-center text-[#4A5568] sm:mt-16">
+                  <p className="mt-6 rounded-2xl bg-[#F7F7F7] px-6 py-12 text-center text-[#4A5568] sm:mt-8 lg:mt-12">
                     Belum ada program untuk kategori ini.
                   </p>
                 )}

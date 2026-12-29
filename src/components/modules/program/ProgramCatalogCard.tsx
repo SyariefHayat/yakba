@@ -3,18 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 
 const BADGE_COLORS = [
-  "bg-[#E5F3D4] text-[#0B5D2E]",
-  "bg-[#FFE5D6] text-[#A94312]",
-  "bg-[#E9E0FF] text-[#6035A0]",
-  "bg-[#DCEEFF] text-[#14558C]",
-  "bg-[#FFE0EC] text-[#A52D5A]",
-  "bg-[#FFF1BD] text-[#806000]",
-  "bg-[#D9F2EF] text-[#12645D]",
-  "bg-[#FCE2D8] text-[#984331]",
-  "bg-[#E2E8FB] text-[#384F96]",
-  "bg-[#E4F0DC] text-[#476B2E]",
-  "bg-[#F5DFF4] text-[#863D7B]",
-  "bg-[#DDECF0] text-[#35616C]",
+  "bg-[#0B5D2E] text-white",
+  "bg-[#9A3412] text-white",
+  "bg-[#6B21A8] text-white",
+  "bg-[#1D4ED8] text-white",
+  "bg-[#9D174D] text-white",
+  "bg-[#854D0E] text-white",
+  "bg-[#0F766E] text-white",
+  "bg-[#B91C1C] text-white",
+  "bg-[#3730A3] text-white",
+  "bg-[#3F6212] text-white",
+  "bg-[#86198F] text-white",
+  "bg-[#334155] text-white",
 ];
 
 export type ProgramCatalogItem = {
@@ -75,7 +75,7 @@ const ProgramCatalogCard = ({ program }: ProgramCatalogCardProps) => {
           <Badge
             key={badge}
             variant="secondary"
-            className={`h-auto rounded-full border-transparent px-4 py-1.5 text-sm font-medium ${getBadgeColor(badge)}`}
+            className={`h-auto rounded-full border-transparent px-3 py-1 text-xs font-semibold leading-none ${getBadgeColor(badge)}`}
           >
             {badge}
           </Badge>
@@ -91,7 +91,7 @@ const ProgramCatalogCard = ({ program }: ProgramCatalogCardProps) => {
         <p className="font-heading text-2xl font-bold">{program.price}</p>
         <Link
           href={`/program/${program.slug}`}
-          className="inline-flex items-center justify-center text-base rounded-full bg-[#0B5D2E] px-6 py-2 font-semibold text-white transition-colors hover:bg-[#084923]"
+          className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#0B5D2E] px-5 py-2 text-sm font-semibold leading-none text-white transition-colors hover:bg-[#084923] sm:min-h-11 sm:px-6 sm:text-base"
         >
           Lihat Detail
         </Link>
