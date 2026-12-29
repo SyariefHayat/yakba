@@ -51,7 +51,7 @@ export default function ProgramDetailGallery({
               type="button"
               onClick={showPrevious}
               aria-label="Lihat gambar sebelumnya"
-              className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#1A1A1A] shadow-sm transition-colors hover:bg-white sm:left-5"
+              className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#1A1A1A] shadow-sm transition-colors hover:bg-white sm:left-5"
             >
               <ArrowLeft aria-hidden="true" className="size-5 shrink-0" strokeWidth={2} />
             </button>
@@ -59,7 +59,7 @@ export default function ProgramDetailGallery({
               type="button"
               onClick={showNext}
               aria-label="Lihat gambar berikutnya"
-              className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#1A1A1A] shadow-sm transition-colors hover:bg-white sm:right-5"
+              className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#1A1A1A] shadow-sm transition-colors hover:bg-white sm:right-5"
             >
               <ArrowRight aria-hidden="true" className="size-5 shrink-0" strokeWidth={2} />
             </button>
@@ -76,7 +76,7 @@ export default function ProgramDetailGallery({
               onClick={() => setActiveIndex(index + 1)}
               aria-label={`Lihat gambar ${index + 2} dari ${galleryImages.length}`}
               aria-pressed={index + 1 === activeIndex}
-              className={`relative aspect-[4/3] overflow-hidden rounded-xl bg-[#F1F1F1] ring-2 ring-offset-2 transition ${index + 1 === activeIndex ? "ring-[#0B5D2E]" : "ring-transparent hover:ring-[#B9C9BE]"}`}
+              className={`relative aspect-[4/3] cursor-pointer overflow-hidden rounded-xl bg-[#F1F1F1] ring-2 ring-offset-2 transition ${index + 1 === activeIndex ? "ring-[#0B5D2E]" : "ring-transparent hover:ring-[#B9C9BE]"}`}
             >
               {image.url && (
                 <Image

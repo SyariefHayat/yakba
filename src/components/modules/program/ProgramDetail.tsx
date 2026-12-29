@@ -2,9 +2,12 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { getPayload } from "payload";
 import type { Media, Program } from "@/payload-types";
 import ProgramDetailGallery from "@/components/modules/program/ProgramDetailGallery";
+import { ProgramRegistrationDialog } from "@/modules/lead/components/ProgramRegistrationDialog";
 import { getPublicProgramBySlug } from "@/modules/program/queries/getPublicPrograms";
+import config from "@/payload.config";
 
 type ProgramDetailProps = {
   params: Promise<{ slug: string }>;
@@ -33,11 +36,28 @@ function formatPrice(program: Program) {
 export default async function ProgramDetail({ params }: ProgramDetailProps) {
   await connection();
   const { slug } = await params;
-  const program = await getPublicProgramBySlug(slug);
+  const [program, payload] = await Promise.all([
+    getPublicProgramBySlug(slug),
+    getPayload({ config }),
+  ]);
 
   if (!program) {
     notFound();
   }
+
+  const [consent, settings] = await Promise.all([
+    payload.find({
+      collection: "consent-versions",
+      depth: 0,
+      limit: 1,
+      overrideAccess: false,
+      where: { status: { equals: "active" } },
+    }),
+    payload.findGlobal({ slug: "site-settings", overrideAccess: false }),
+  ]);
+  const activeConsent = consent.docs[0];
+  const whatsappNumber = settings.whatsapp_number?.replace(/\D/g, "") ?? "";
+  const whatsappTemplate = settings.wa_template_lead?.trim() ?? "";
 
   const images = (program.gallery ?? [])
     .map(asMedia)
@@ -180,12 +200,14 @@ export default async function ProgramDetail({ params }: ProgramDetailProps) {
               </dl>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href={`/daftar?program=${encodeURIComponent(program.slug)}`}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#0B5D2E] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#084923] sm:text-base"
-                >
-                  Daftar Program
-                </Link>
+                <ProgramRegistrationDialog
+                  targetName={program.name}
+                  targetSlug={program.slug}
+                  consentVersion={activeConsent?.version ?? null}
+                  consentContent={activeConsent?.content ?? null}
+                  whatsappNumber={whatsappNumber}
+                  whatsappTemplate={whatsappTemplate}
+                />
                 <Link
                   href={`https://wa.me/6285850811655?text=${encodeURIComponent(whatsappMessage)}`}
                   target="_blank"

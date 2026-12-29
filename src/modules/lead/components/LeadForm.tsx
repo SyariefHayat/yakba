@@ -94,7 +94,7 @@ export function LeadForm({ targetSlug, targetName, consentVersion, consentConten
       </label>
       {fieldErrors.consent && <p className="text-sm text-red-700">{fieldErrors.consent}</p>}
       {error && <p aria-live="polite" className="text-sm text-red-700">{error}</p>}
-      <button className="rounded-lg bg-zinc-950 px-5 py-3 font-semibold text-white disabled:opacity-60" disabled={!clientUUID || busy} type="submit">
+      <button className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-[#0B5D2E] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#084923] disabled:cursor-not-allowed disabled:opacity-60" disabled={!clientUUID || busy} type="submit">
         {busy ? "Memproses…" : "Lanjut ke WhatsApp"}
       </button>
     </form>
