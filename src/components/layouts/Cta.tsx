@@ -4,6 +4,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import LeftLine from "../modules/elements/LeftLine";
 import Tree from "../modules/elements/Tree";
 import YakbaText from "../modules/home/YakbaText";
@@ -11,7 +12,7 @@ import YakbaText from "../modules/home/YakbaText";
 gsap.registerPlugin(ScrollTrigger);
 
 const Cta = () => {
-  const sectionRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
   const buttonRef = useRef<HTMLDivElement>(null);
@@ -32,10 +33,9 @@ const Cta = () => {
       if (headingRef.current) {
         gsap.fromTo(
           headingRef.current,
-          { y: 50, opacity: 0 },
+          { y: 50 },
           {
             y: 0,
-            opacity: 1,
             duration: 0.7,
             ease: "power3.out",
             scrollTrigger: {
@@ -51,10 +51,9 @@ const Cta = () => {
       if (descRef.current) {
         gsap.fromTo(
           descRef.current,
-          { y: 30, opacity: 0 },
+          { y: 30 },
           {
             y: 0,
-            opacity: 1,
             duration: 0.6,
             ease: "power2.out",
             scrollTrigger: {
@@ -70,10 +69,9 @@ const Cta = () => {
       if (buttonRef.current) {
         gsap.fromTo(
           buttonRef.current,
-          { scale: 0.8, opacity: 0 },
+          { scale: 0.8 },
           {
             scale: 1,
-            opacity: 1,
             duration: 0.5,
             ease: "back.out(1.7)",
             scrollTrigger: {
@@ -89,10 +87,9 @@ const Cta = () => {
       if (yakbaTextRef.current) {
         gsap.fromTo(
           yakbaTextRef.current,
-          { scale: 0.5, opacity: 0 },
+          { scale: 0.5 },
           {
             scale: 1,
-            opacity: 1,
             duration: 0.8,
             ease: "elastic.out(1, 0.5)",
             scrollTrigger: {
@@ -108,11 +105,10 @@ const Cta = () => {
       if (starLeftRef.current) {
         gsap.fromTo(
           starLeftRef.current,
-          { scale: 0, rotation: -180, opacity: 0 },
+          { rotation: -180 },
           {
             scale: 1,
             rotation: 0,
-            opacity: 1,
             duration: 0.8,
             ease: "back.out(1.7)",
             scrollTrigger: {
@@ -128,11 +124,10 @@ const Cta = () => {
       if (starRightRef.current) {
         gsap.fromTo(
           starRightRef.current,
-          { scale: 0, rotation: 180, opacity: 0 },
+          { rotation: 180 },
           {
             scale: 1,
             rotation: 0,
-            opacity: 1,
             duration: 0.8,
             delay: 0.15,
             ease: "back.out(1.7)",
@@ -149,10 +144,9 @@ const Cta = () => {
       if (starSmallRef.current) {
         gsap.fromTo(
           starSmallRef.current,
-          { scale: 0, opacity: 0 },
+          { rotation: -20 },
           {
             scale: 1,
-            opacity: 1,
             duration: 0.6,
             delay: 0.3,
             ease: "elastic.out(1, 0.4)",
@@ -169,10 +163,9 @@ const Cta = () => {
       if (capsuleLeftRef.current) {
         gsap.fromTo(
           capsuleLeftRef.current,
-          { x: -40, opacity: 0 },
+          { x: -40 },
           {
             x: 0,
-            opacity: 1,
             duration: 0.6,
             delay: 0.2,
             ease: "power3.out",
@@ -189,10 +182,9 @@ const Cta = () => {
       if (capsuleRightRef.current) {
         gsap.fromTo(
           capsuleRightRef.current,
-          { x: 40, opacity: 0 },
+          { x: 40 },
           {
             x: 0,
-            opacity: 1,
             duration: 0.6,
             delay: 0.2,
             ease: "power3.out",
@@ -209,10 +201,9 @@ const Cta = () => {
       if (capsuleOrangeRef.current) {
         gsap.fromTo(
           capsuleOrangeRef.current,
-          { y: 40, opacity: 0 },
+          { y: 40 },
           {
             y: 0,
-            opacity: 1,
             duration: 0.6,
             delay: 0.35,
             ease: "power3.out",
@@ -226,32 +217,36 @@ const Cta = () => {
       }
     });
 
-    return () => ctx.revert();
-  }, []);
+    const refreshFrame = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
+    return () => {
+      window.cancelAnimationFrame(refreshFrame);
+      ctx.revert();
+    };
+  }, [pathname]);
 
   return (
     <section
-      ref={sectionRef}
       className="relative px-4 sm:px-10 lg:px-16 mt-10 sm:mt-16 overflow-hidden hidden lg:block"
     >
       <header className="w-full sm:w-[90%] lg:w-[80%] mx-auto text-center space-y-5 sm:space-y-6">
         <h2
           ref={headingRef}
           id="cta-section"
-          style={{ opacity: 0 }}
           className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-[#1A3F26]"
         >
           Mulai Perjalanan <br /> Belajar Anak Anda Hari Ini
         </h2>
         <p
           ref={descRef}
-          style={{ opacity: 0 }}
           className="w-[95%] sm:w-[60%] text-base sm:text-lg text-center mx-auto leading-relaxed"
         >
           Temani anak belajar doa, adab, dan nilai Islam dengan cara yang
           menyenangkan melalui video pembelajaran dari Yakba.
         </p>
-        <div ref={buttonRef} style={{ opacity: 0 }}>
+        <div ref={buttonRef}>
           <Link href="/program">
             <span className="inline-flex items-center gap-2 bg-[#1A3F26] text-white px-6 py-2 rounded-full">
               Mulai Sekarang
@@ -273,7 +268,6 @@ const Cta = () => {
 
         <div
           ref={capsuleLeftRef}
-          style={{ opacity: 0 }}
           className="absolute -left-2 sm:-left-8 lg:-left-16 -top-2 sm:-top-3 lg:-top-24 z-30"
         >
           <div className="w-3 h-12 sm:w-4 sm:h-16 md:w-5 md:h-20 lg:w-6 lg:h-25 bg-[#0776B5] rounded-full"></div>
@@ -281,7 +275,6 @@ const Cta = () => {
 
         <div
           ref={starLeftRef}
-          style={{ opacity: 0 }}
           className="hidden md:block absolute md:left-8 md:-top-24 lg:left-20 lg:-top-62 z-30"
         >
           <svg
@@ -299,7 +292,6 @@ const Cta = () => {
 
         <div
           ref={capsuleOrangeRef}
-          style={{ opacity: 0 }}
           className="hidden lg:block absolute left-40 sm:left-55 md:left-70 lg:left-80 bottom-20 rotate-35 z-30"
         >
           <div className="w-3 h-14 sm:w-4 sm:h-18 md:w-5 md:h-24 lg:w-6 lg:h-30 bg-[#E85206] rounded-full"></div>
@@ -307,7 +299,6 @@ const Cta = () => {
 
         <div
           ref={yakbaTextRef}
-          style={{ opacity: 0 }}
           className="flex justify-center items-end mx-auto mb-2 sm:mb-4 md:mb-20 w-45 sm:w-60 md:w-72.5 lg:w-100 [&>div]:w-full [&>div]:left-0 [&>div>svg]:w-full [&>div>svg]:h-auto [&>div>svg]:left-0"
         >
           <YakbaText />
@@ -322,7 +313,6 @@ const Cta = () => {
 
         <div
           ref={capsuleRightRef}
-          style={{ opacity: 0 }}
           className="absolute -right-2 sm:-right-8 lg:-right-16 -top-2 sm:-top-3 lg:-top-24 z-30"
         >
           <div className="w-3 h-12 sm:w-4 sm:h-16 md:w-5 md:h-20 lg:w-6 lg:h-25 bg-[#099027] rounded-full"></div>
@@ -330,7 +320,6 @@ const Cta = () => {
 
         <div
           ref={starRightRef}
-          style={{ opacity: 0 }}
           className="hidden md:block absolute md:right-8 md:-top-24 lg:right-20 lg:-top-68 z-30"
         >
           <svg
@@ -348,7 +337,6 @@ const Cta = () => {
 
         <div
           ref={starSmallRef}
-          style={{ opacity: 0 }}
           className="hidden lg:block absolute right-10 -top-10 sm:right-14 sm:-top-14 md:right-18 md:-top-16 lg:right-18 lg:-top-40 z-30"
         >
           <svg
