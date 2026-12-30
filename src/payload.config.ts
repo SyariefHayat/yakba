@@ -11,6 +11,7 @@ import { PrivacySettings } from "@/modules/privacy/globals/PrivacySettings";
 import { Programs } from "@/modules/program/collections/Programs";
 import { Products } from "@/modules/category/collections/Products";
 import { SiteSettings } from "@/modules/settings/globals/SiteSettings";
+import { TermsSettings } from "@/modules/cms/globals/TermsSettings";
 import { s3Storage } from "@payloadcms/storage-s3";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -83,7 +84,7 @@ export default buildConfig({
   graphQL: {
     disable: true,
   },
-  globals: [PrivacySettings, SiteSettings],
+  globals: [PrivacySettings, SiteSettings, TermsSettings],
   secret: requiredEnvironmentVariable("PAYLOAD_SECRET"),
   plugins: [
     s3Storage({

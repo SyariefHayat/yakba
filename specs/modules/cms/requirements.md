@@ -69,6 +69,7 @@ CMS tidak mengambil alih kepemilikan aturan bisnis modul domain.
 | REQ-F-CMS-011 | Administrator MUST dapat menentukan unit pengelola pada setiap Program, yaitu YAKBA atau QFA.                                                  |
 | REQ-F-CMS-012 | Sistem MUST mengenali file Media identik berdasarkan hash konten dan menolak pembuatan Media duplikat sebelum file diunggah ke object storage.          |
 | REQ-F-CMS-013 | Saat Program atau Product dihapus, sistem MUST menghapus Media yang tidak lagi direferensikan konten lain melalui operasi koleksi Media Payload.        |
+| REQ-F-CMS-014 | Administrator MUST dapat mengubah isi Syarat & Ketentuan melalui Payload dan konten tersimpan MUST ditampilkan pada halaman publik tanpa perubahan kode. |
 
 ## Non-Functional Requirements
 
@@ -112,6 +113,7 @@ CMS tidak mengambil alih kepemilikan aturan bisnis modul domain.
 | AC-CMS-011 | Administrator dapat menentukan unit pengelola YAKBA atau QFA pada Program.                     |
 | AC-CMS-012 | Unggahan dengan konten file yang sudah ada ditolak sebelum membuat object baru di Supabase Storage. |
 | AC-CMS-013 | Penghapusan Program atau Product membersihkan Media yang tidak direferensikan lagi; Media yang masih digunakan konten lain tetap ada. |
+| AC-CMS-014 | Administrator dapat mengubah isi Syarat & Ketentuan pada Payload dan perubahan tampil pada halaman `/terms` setelah disimpan. |
 
 ## Batas tanggung jawab modul
 

@@ -96,10 +96,12 @@ export interface Config {
   globals: {
     'privacy-settings': PrivacySetting;
     'site-settings': SiteSetting;
+    'terms-settings': TermsSetting;
   };
   globalsSelect: {
     'privacy-settings': PrivacySettingsSelect<false> | PrivacySettingsSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'terms-settings': TermsSettingsSelect<false> | TermsSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -672,6 +674,19 @@ export interface SiteSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "terms-settings".
+ */
+export interface TermsSetting {
+  id: number;
+  /**
+   * Gunakan ## di awal baris untuk judul bagian dan - di awal baris untuk item bullet. Baris kosong memisahkan paragraf.
+   */
+  content: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "privacy-settings_select".
  */
 export interface PrivacySettingsSelect<T extends boolean = true> {
@@ -688,6 +703,16 @@ export interface PrivacySettingsSelect<T extends boolean = true> {
 export interface SiteSettingsSelect<T extends boolean = true> {
   whatsapp_number?: T;
   wa_template_lead?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "terms-settings_select".
+ */
+export interface TermsSettingsSelect<T extends boolean = true> {
+  content?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

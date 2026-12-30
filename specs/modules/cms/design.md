@@ -64,6 +64,7 @@ Payload menjadi pengelola skema dan persistensi untuk koleksi konten yang diteta
 - Product Category.
 - Product.
 - Testimonial.
+- Isi Syarat & Ketentuan melalui global `terms-settings`.
 - Akun administrator melalui Auth Collection.
 
 Koleksi tersebut menggunakan PostgreSQL yang dikelola melalui Supabase.
@@ -158,6 +159,14 @@ Operasi langsung terhadap koleksi Payload tidak boleh melewati validasi dan atur
 2. CMS meneruskan operasi kepada modul SET.
 3. SET memvalidasi dan menyimpan perubahan.
 4. Perubahan diterapkan pada bagian website yang menggunakan pengaturan tersebut.
+
+### Pengelolaan Syarat & Ketentuan
+
+- Global Payload `terms-settings` menyimpan satu field teks `content` yang dapat diperbarui administrator terautentikasi.
+- Halaman publik `/terms` mengambil global melalui Payload Local API pada Server Component yang berada di dalam Suspense boundary.
+- Isi dirender sebagai teks biasa dengan spasi dan baris baru dipertahankan; input tidak diperlakukan sebagai HTML.
+- Akses baca global tersedia untuk halaman publik, sedangkan perubahan hanya tersedia bagi administrator yang terautentikasi.
+- Skema global dimigrasikan menggunakan migration tool Payload.
 
 ## Batasan dan risiko
 
