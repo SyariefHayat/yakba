@@ -8,7 +8,6 @@ const ProductSkeleton = () => {
       className="relative flex w-full items-center justify-center overflow-hidden bg-[#FFD502] px-4 pb-16 sm:pb-24"
     >
       <div className="w-[90%] max-w-5xl rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
-        <Skeleton className="h-10 w-64 sm:h-12 sm:w-80" />
         <div className="mt-6 flex w-full flex-col gap-2 sm:mt-8 lg:mt-12">
           <div className="mx-auto flex w-full flex-nowrap justify-start gap-2 overflow-hidden py-2 sm:gap-2.5 md:flex-wrap md:justify-center">
             {["w-20", "w-24", "w-36", "w-28", "w-32"].map((width, index) => (

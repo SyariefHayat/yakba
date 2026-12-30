@@ -49,9 +49,20 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     components: {
-      afterDashboard: ["/src/modules/lead/admin/LeadAdminDashboardCard#LeadAdminDashboardCard"],
-      afterNavLinks: ["/src/modules/lead/admin/LeadAdminNavLink#LeadAdminNavLink"],
+      afterDashboard: [
+        "/src/modules/lead/admin/LeadAdminDashboardCard#LeadAdminDashboardCard",
+        "/src/modules/category/admin/ProductReviewDashboardCard#ProductReviewDashboardCard",
+      ],
+      afterNavLinks: [
+        "/src/modules/lead/admin/LeadAdminNavLink#LeadAdminNavLink",
+        "/src/modules/category/admin/ProductReviewAdminNavLink#ProductReviewAdminNavLink",
+      ],
       views: {
+        productReviews: {
+          Component: "/src/modules/category/admin/ProductReviewAdminView#ProductReviewAdminView",
+          exact: true,
+          path: "/product-reviews",
+        },
         leadManagement: {
           Component: "/src/modules/lead/admin/LeadAdminView#LeadAdminView",
           exact: true,
