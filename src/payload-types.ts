@@ -648,7 +648,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface PrivacySetting {
   id: number;
   /**
-   * Jelaskan data orang tua/wali dan anak yang dikumpulkan, termasuk nama anak dan asal sekolah/daerah, tujuan penggunaan, masa retensi, dan cara meminta penghapusan.
+   * Gunakan ## untuk judul bagian, * item untuk bullet, dan - Title: deskripsi untuk pasangan title-deskripsi. Tautan dapat ditulis [teks](URL).
    */
   policy_content?: string | null;
   deletion_contact_email?: string | null;

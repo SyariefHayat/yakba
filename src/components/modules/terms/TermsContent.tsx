@@ -5,7 +5,8 @@ import { DEFAULT_TERMS_CONTENT } from "@/modules/cms/globals/TermsSettings";
 import Tree from "../elements/Tree";
 
 const renderInlineLinks = (text: string) => {
-  const linkPattern = /\[([^\]]+)\]\(([^)]+)\)|Kebijakan Privasi|halaman Kontak/g;
+  const linkPattern =
+    /\[([^\]]+)\]\(([^)]+)\)|Kebijakan Privasi|halaman Kontak/g;
   const nodes: ReactNode[] = [];
   let lastIndex = 0;
 
@@ -14,8 +15,8 @@ const renderInlineLinks = (text: string) => {
     const index = match.index ?? 0;
     const isPrivacyLink = markdown === "Kebijakan Privasi";
     const label = markdownLabel ?? markdown;
-    const href = markdownHref
-      ?? (isPrivacyLink ? "/kebijakan-privasi" : "/contact");
+    const href =
+      markdownHref ?? (isPrivacyLink ? "/kebijakan-privasi" : "/contact");
     const safeHref = /^(https?:\/\/|mailto:|\/)/i.test(href) ? href : null;
 
     nodes.push(text.slice(lastIndex, index));
@@ -54,10 +55,7 @@ const renderTermsContent = (content: string) => {
   const flushList = () => {
     if (list.length) {
       blocks.push(
-        <ul
-          className="list-disc space-y-2 pl-6"
-          key={`list-${blocks.length}`}
-        >
+        <ul className="list-disc space-y-2 pl-6" key={`list-${blocks.length}`}>
           {list.map((item, index) => (
             <li key={`item-${index}`}>{renderInlineLinks(item)}</li>
           ))}
@@ -75,8 +73,9 @@ const renderTermsContent = (content: string) => {
       continue;
     }
 
-    const heading = line.match(/^#{1,6}\s+(.+)$/)?.[1]
-      ?? (/^[A-Z0-9 &]+$/.test(line) ? line : null);
+    const heading =
+      line.match(/^#{1,6}\s+(.+)$/)?.[1] ??
+      (/^[A-Z0-9 &]+$/.test(line) ? line : null);
     if (heading) {
       flushParagraph();
       flushList();
@@ -131,7 +130,7 @@ const TermsContent = async () => {
           Syarat &amp; Ketentuan
         </h3>
 
-        <div className="mx-auto mt-8 max-w-4xl space-y-3 text-sm leading-7 text-[#333] [&>h2+p]:!mt-1 [&>h2+ul]:!mt-1 sm:mt-10 sm:space-y-4 sm:text-base">
+        <div className="mx-auto mt-8 max-w-4xl space-y-3 text-sm leading-7 text-[#333] [&>h2+p]:mt-1! [&>h2+ul]:mt-1! sm:mt-10 sm:space-y-4 sm:text-base">
           {renderTermsContent(content)}
         </div>
       </div>

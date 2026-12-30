@@ -74,9 +74,9 @@ const ContactForm = ({ whatsappNumber }: ContactFormProps) => {
   return (
     <section className="relative flex w-full items-center justify-center overflow-hidden bg-[#FFD502] px-4 pb-32 sm:pb-40 lg:pb-48">
       <div className="z-10 w-[90%] max-w-5xl rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
-        <h1 className="text-center font-heading text-3xl font-bold leading-tight text-[#171717] sm:text-4xl lg:text-5xl">
+        <h3 className="text-center font-heading text-3xl font-bold leading-tight text-[#121212] sm:text-4xl lg:text-5xl">
           Pilih Topik
-        </h1>
+        </h3>
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:mt-10 lg:grid-cols-[0.72fr_1fr] lg:gap-7">
           <div className="space-y-4">
@@ -127,7 +127,9 @@ const ContactForm = ({ whatsappNumber }: ContactFormProps) => {
               </p>
               <a
                 className="mt-5 inline-flex items-center gap-3 text-sm text-[#171717] hover:text-[#0B5D2E] sm:text-base"
-                href={whatsappNumber ? `https://wa.me/${whatsappNumber}` : undefined}
+                href={
+                  whatsappNumber ? `https://wa.me/${whatsappNumber}` : undefined
+                }
                 rel="noreferrer"
                 target="_blank"
               >
