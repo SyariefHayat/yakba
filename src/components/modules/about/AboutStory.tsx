@@ -228,7 +228,7 @@ const AboutStory = () => {
           </p>
           <div ref={ctaButtonRef} style={{ opacity: 0 }}>
             <Link
-              href="https://www.instagram.com/quranfunacademy/"
+              href="https://www.tiktok.com/@yakbalearningcenter"
               target="_blank"
               rel="noopener noreferrer"
             >

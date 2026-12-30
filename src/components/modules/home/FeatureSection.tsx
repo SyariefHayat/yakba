@@ -1,6 +1,6 @@
 "use client";
 
-import { FEATURES_ITEMS } from "@/lib/constants";
+import { CONSULTATION_MESSAGE, FEATURES_ITEMS } from "@/lib/constants";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -130,7 +130,13 @@ const FeatureSection = () => {
                   {title}
                 </h3>
                 <p className="sm:text-lg">{description}</p>
-                <Link href={href}>
+                <Link
+                  href={href}
+                  rel={
+                    href.startsWith("http") ? "noopener noreferrer" : undefined
+                  }
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                >
                   <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#1A3F26] px-6 py-2 text-white">
                     {textButton}
                   </span>
@@ -175,7 +181,11 @@ const FeatureSection = () => {
             terus bereksplorasi dan mengembangkan kemampuannya.
           </p>
           <div ref={ctaButtonRef} style={{ opacity: 0 }}>
-            <Link href="https://wa.me/6285850811655">
+            <Link
+              href={`https://wa.me/6285850811655?text=${encodeURIComponent(CONSULTATION_MESSAGE)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span className="inline-flex items-center gap-2 bg-[#1A3F26] text-white px-6 py-3 rounded-full">
                 Konsultasi Sekarang
               </span>

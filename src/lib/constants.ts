@@ -39,9 +39,12 @@ export const FEATURES_ITEMS = [
       "Ilustrasi komunitas orang tua dan anak yang tumbuh bersama konten edukasi YAKBA",
     isReverse: false,
     textButton: "Ikuti Perjalanan Kami",
-    href: "/https://www.tiktok.com/@yakbalearningcenter",
+    href: "https://www.tiktok.com/@yakbalearningcenter",
   },
 ];
+
+export const CONSULTATION_MESSAGE =
+  "Halo YAKBA, saya ingin berkonsultasi tentang program edukasi untuk anak. Mohon informasi lebih lanjut.";
 
 export const PROGRAM_ITEMS = [
   {
