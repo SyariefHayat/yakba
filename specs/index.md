@@ -12,7 +12,7 @@ Dokumen ini menavigasikan kebutuhan dan desain per modul YAKBA Learning Center. 
 - [Infrastructure](infrastructure.md) — lingkungan, deployment, backup, dan operasi.
 - [RTM](traceability/rtm.md) — keterlacakan requirement ke acceptance criteria dan desain modul.
 
-ADR terbaru menetapkan honeypot anti-spam ([ADR-0012](adr/0012-honeypot.md)), Vercel untuk pengembangan/pengujian ([ADR-0013](adr/0013-vercel.md)), dan Vercel WAF untuk rate limiting endpoint lead ([ADR-0014](adr/0014-vercel-waf-rate-limitting.md)). Hosting produksi masih perlu dievaluasi.
+ADR terbaru menetapkan honeypot anti-spam ([ADR-0012](adr/0012-honeypot.md)), Vercel untuk pengembangan/pengujian ([ADR-0013](adr/0013-vercel.md)), Vercel WAF untuk rate limiting endpoint lead ([ADR-0014](adr/0014-vercel-waf-rate-limitting.md)), dan Gmail SMTP untuk formulir Kontak ([ADR-0017](adr/0017-gmail-smtp-contact-form.md)). Hosting produksi masih perlu dievaluasi.
 
 ## Modul
 

@@ -32,27 +32,43 @@ const fieldClassName =
 const ContactForm = ({ whatsappNumber }: ContactFormProps) => {
   const [activeTopic, setActiveTopic] = useState(0);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [busy, setBusy] = useState(false);
   const topic = TOPICS[activeTopic];
 
-  function submitContact(event: FormEvent<HTMLFormElement>) {
+  async function submitContact(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setError("");
+    setSuccess("");
+    setBusy(true);
 
-    if (!/^\d{10,15}$/.test(whatsappNumber)) {
-      setError("Nomor WhatsApp belum tersedia. Silakan hubungi kami melalui nomor yang tercantum.");
-      return;
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
+    try {
+      const response = await fetch("/api/v1/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic: topic.title,
+          name: String(form.get("name") ?? ""),
+          email: String(form.get("email") ?? ""),
+          message: String(form.get("message") ?? ""),
+          website: String(form.get("website") ?? ""),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        setError(result.message || "Pesan belum dapat dikirim. Coba lagi.");
+        return;
+      }
+
+      setSuccess("Pesan berhasil dikirim ke email YAKBA.");
+      formElement.reset();
+    } catch {
+      setError("Pesan belum dapat dikirim. Periksa koneksi lalu coba lagi.");
+    } finally {
+      setBusy(false);
     }
-
-    const form = new FormData(event.currentTarget);
-    const message = [
-      `Topik: ${topic.title}`,
-      `Nama: ${String(form.get("name") ?? "").trim()}`,
-      `Email: ${String(form.get("email") ?? "").trim()}`,
-      `Pesan: ${String(form.get("message") ?? "").trim()}`,
-    ].join("\n");
-
-    window.location.assign(
-      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
-    );
   }
 
   return (
@@ -111,11 +127,7 @@ const ContactForm = ({ whatsappNumber }: ContactFormProps) => {
               </p>
               <a
                 className="mt-5 inline-flex items-center gap-3 text-sm text-[#171717] hover:text-[#0B5D2E] sm:text-base"
-                href={
-                  whatsappNumber
-                    ? `https://wa.me/${whatsappNumber}`
-                    : undefined
-                }
+                href={whatsappNumber ? `https://wa.me/${whatsappNumber}` : undefined}
                 rel="noreferrer"
                 target="_blank"
               >
@@ -189,17 +201,34 @@ const ContactForm = ({ whatsappNumber }: ContactFormProps) => {
                 />
               </div>
 
+              <label className="sr-only" htmlFor="contactWebsite">
+                Website
+              </label>
+              <input
+                autoComplete="off"
+                className="hidden"
+                id="contactWebsite"
+                name="website"
+                tabIndex={-1}
+              />
+
               {error && (
                 <p aria-live="polite" className="text-sm text-red-700">
                   {error}
                 </p>
               )}
+              {success && (
+                <p aria-live="polite" className="text-sm text-[#0B5D2E]">
+                  {success}
+                </p>
+              )}
 
               <button
-                className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-[#0B5D2E] px-8 py-3 font-semibold text-white transition-colors hover:bg-[#084923] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D2E] sm:min-h-14 sm:px-9 sm:text-lg"
+                className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-[#0B5D2E] px-8 py-3 font-semibold text-white transition-colors hover:bg-[#084923] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D2E] disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-14 sm:px-9 sm:text-lg"
+                disabled={busy}
                 type="submit"
               >
-                Kirim
+                {busy ? "Mengirim…" : "Kirim"}
               </button>
             </form>
           </section>

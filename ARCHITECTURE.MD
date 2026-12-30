@@ -131,6 +131,7 @@ Next.js Cache/CDN dapat menyajikan program, produk, testimoni, dan konfigurasi p
 | Zod                 | Validasi input                      | Klien untuk pengalaman pengguna; server sebagai kontrol utama |
 | Vercel WAF          | Rate limit endpoint lead            | 10 request/IP/10 menit, fixed window, HTTP 429 (ADR-0014)     |
 | WhatsApp            | Percakapan                          | Tautan pesan terisi; tanpa pengiriman API                     |
+| Gmail SMTP          | Formulir Kontak                     | Pengiriman email dari server dengan Google App Password (ADR-0017) |
 | Google Maps         | Lokasi YAKBA                        | URL sematan yang dimuat secara lazy                           |
 
 API menggunakan namespace `/api/v1`; validasi dan otorisasi dilakukan di server. Lead memakai `client_uuid` unik untuk idempotensi. API contract OpenAPI 3.1 direncanakan tetapi belum tersedia.
@@ -138,6 +139,7 @@ API menggunakan namespace `/api/v1`; validasi dan otorisasi dilakukan di server.
 | Endpoint                               | Modul  | Akses                    | Tujuan                                           |
 | -------------------------------------- | ------ | ------------------------ | ------------------------------------------------ |
 | `POST /api/v1/leads`                   | LED    | Publik, dibatasi WAF     | Simpan lead secara idempoten                     |
+| `POST /api/v1/contact`                 | SET    | Publik                   | Kirim pesan formulir Kontak melalui Gmail SMTP   |
 | `POST /api/v1/events`                  | ANL    | Publik                   | Catat event agregat; rate limit belum diputuskan |
 | `GET /api/v1/admin/leads`              | LED    | Admin                    | Daftar dan filter lead                           |
 | `GET /api/v1/admin/leads/export`       | LED    | Admin                    | Ekspor CSV sesuai filter                         |

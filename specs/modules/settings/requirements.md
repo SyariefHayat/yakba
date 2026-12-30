@@ -62,6 +62,7 @@ Modul SET mencakup:
 | `REQ-F-SET-019` | Sistem HARUS memvalidasi format URL tautan media sosial dan URL sematan Google Maps. | Wajib     |
 | `REQ-F-SET-020` | Pengelolaan konfigurasi HARUS dibatasi untuk administrator yang memiliki hak akses.  | Wajib     |
 | `REQ-F-SET-021` | Sistem HARUS memvalidasi masukan konfigurasi di sisi server sebelum menyimpannya.    | Wajib     |
+| `REQ-F-SET-022` | Formulir Kontak HARUS mengirim topik, nama, alamat email pengunjung, dan pesan ke email kontak resmi YAKBA melalui layanan email sisi server. | Wajib |
 
 ## Kebutuhan non-fungsional
 
@@ -71,6 +72,7 @@ Modul SET mencakup:
 | `REQ-NFR-SET-002` | Perubahan konfigurasi HARUS memicu mekanisme pembaruan cache atau revalidasi halaman publik yang terdampak.      | Wajib     |
 | `REQ-NFR-SET-003` | Kegagalan mengambil konfigurasi HARUS ditangani agar tidak menyebabkan seluruh halaman publik gagal ditampilkan. | Wajib     |
 | `REQ-NFR-SET-004` | Sistem TIDAK BOLEH mengekspos konfigurasi internal yang tidak diperlukan oleh pengunjung.                        | Wajib     |
+| `REQ-NFR-SET-005` | Kredensial pengiriman email HARUS disimpan sebagai secret sisi server dan TIDAK BOLEH dikirim ke browser atau dicatat bersama isi pesan. | Wajib |
 
 ## Kebutuhan integrasi antarmodul
 
@@ -102,6 +104,8 @@ Modul SET mencakup:
 | `AC-SET-014` | Administrator tanpa hak akses yang sesuai tidak dapat mengubah konfigurasi.                                      |
 | `AC-SET-015` | Kegagalan mengambil konfigurasi tidak menyebabkan seluruh halaman publik mengalami error.                        |
 | `AC-SET-016` | Pengunjung dapat menggunakan tombol Tanya tanpa mengisi form lead, dan klik tersebut tidak membuat catatan lead. |
+| `AC-SET-017` | Pengiriman formulir Kontak yang valid mengirim email berisi topik, nama, email pengunjung, dan pesan ke email kontak resmi YAKBA. |
+| `AC-SET-018` | Kredensial SMTP tidak dikirim ke browser; jika pengiriman gagal, formulir menampilkan pesan kegagalan agar pengunjung dapat mencoba lagi. |
 
 ## Batasan modul
 

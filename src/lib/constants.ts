@@ -266,6 +266,8 @@ export const BOTTOM_LINKS = [
   { label: "Kebijakan Privasi", href: "/privacy" },
 ];
 
+export const CONTACT_EMAIL = "yakbainstitut@gmail.com";
+
 export const CONTACT_CHANNELS = [
   {
     icon: "whatsapp",
@@ -282,8 +284,8 @@ export const CONTACT_CHANNELS = [
     title: "Email",
     description:
       "Untuk kerjasama, proposal, atau pertanyaan yang lebih formal.",
-    detail: "yakbainstitut@gmail.com",
-    href: "mailto:yakbainstitut@gmail.com",
+    detail: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
     buttonLabel: "Kirim Email",
     accent: "#0474BE",
   },
@@ -292,7 +294,7 @@ export const CONTACT_CHANNELS = [
     title: "Instagram",
     description:
       "Ikuti kami untuk update kegiatan, tips pendidikan, dan info produk terbaru.",
-    detail: "yakbainstitut@gmail.com",
+    detail: CONTACT_EMAIL,
     href: "https://www.instagram.com/yakbalearningcenter/",
     buttonLabel: "Follow Instagram",
     accent: "#E4405F",

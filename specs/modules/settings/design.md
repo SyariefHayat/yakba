@@ -37,6 +37,7 @@ SET TIDAK bertanggung jawab atas:
 | Payload CMS      | Menyediakan pengelolaan dan penyimpanan konfigurasi melalui CMS.                     |
 | Next.js          | Menggunakan konfigurasi untuk merender halaman publik dan membentuk tautan WhatsApp. |
 | WhatsApp         | Menjadi tujuan tautan percakapan yang dibuka pengunjung.                             |
+| Gmail SMTP       | Mengirim isi formulir Kontak dari sisi server ke alamat email resmi YAKBA.            |
 
 Tombol Tanya/INQ bukan modul domain tersendiri. Komponen tersebut menggunakan konfigurasi SET dan dapat mengirim peristiwa klik kepada ANL.
 
@@ -82,6 +83,14 @@ Informasi awal mengikuti data proyek:
 
 - Alamat: Jl. Raya Karangbinangun KM. 1, Lamongan, Jawa Timur.
 - Email: yakbainstitut@gmail.com.
+
+### Pengiriman pesan formulir Kontak
+
+- Route Handler Next.js memvalidasi topik, nama, email pengunjung, dan pesan.
+- Modul mengirim email teks biasa dari akun Gmail resmi ke alamat email resmi YAKBA melalui SMTP Gmail, mengikuti [ADR-0017](../../adr/0017-gmail-smtp-contact-form.md).
+- Kredensial Google App Password dibaca dari `GMAIL_APP_PASSWORD` di environment server. Nilainya tidak dikirim ke browser atau dicatat bersama isi pesan.
+- Kegagalan SMTP dikembalikan sebagai kesalahan yang dapat ditampilkan formulir agar pengunjung dapat mencoba kembali.
+- Formulir tetap menampilkan WhatsApp sebagai kanal kontak terpisah.
 
 ### Konfigurasi Media Sosial
 
