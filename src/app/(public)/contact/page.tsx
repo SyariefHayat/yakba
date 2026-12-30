@@ -1,10 +1,19 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getPayload } from "payload";
 import ContactForm from "@/components/modules/contact/ContactForm";
 import ContactFormFallback from "@/components/modules/contact/ContactFormFallback";
 import ContactText from "@/components/modules/contact/ContactText";
 import HeroSection from "@/components/modules/home/HeroSection";
+import { buildPageMetadata } from "@/lib/seo";
 import config from "@/payload.config";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Hubungi Kami",
+  description:
+    "Hubungi YAKBA Learning Center untuk informasi program, dukungan & bantuan, atau kritik dan saran melalui formulir kontak maupun WhatsApp.",
+  path: "/contact",
+});
 
 const ContactFormSection = async () => {
   let whatsappNumber = "";

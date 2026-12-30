@@ -6,6 +6,7 @@ import Cta from "@/components/layouts/Cta";
 import Footer from "@/components/layouts/Footer";
 import Navbar from "@/components/layouts/Navbar";
 import { Baloo_2, Nunito } from "next/font/google";
+import { DEFAULT_DESCRIPTION, getSiteUrl, SITE_NAME } from "@/lib/seo";
 
 const nunito = Nunito({
   variable: "--font-nunito",
@@ -20,8 +21,25 @@ const baloo = Baloo_2({
 });
 
 export const metadata: Metadata = {
-  title: "YAKBA Learning Center",
-  description: "Program belajar YAKBA Learning Center dan Qur'an Fun Academy.",
+  metadataBase: getSiteUrl(),
+  title: {
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: DEFAULT_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: DEFAULT_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

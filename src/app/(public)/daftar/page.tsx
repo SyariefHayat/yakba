@@ -1,10 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { getPayload } from "payload";
 import config from "@/payload.config";
+import { buildPageMetadata } from "@/lib/seo";
 import { LeadForm } from "@/modules/lead/components/LeadForm";
 import { getPublicProgramBySlug } from "@/modules/program/queries/getPublicPrograms";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Pendaftaran Program",
+  description: "Formulir pendaftaran program YAKBA Learning Center.",
+  path: "/daftar",
+  noIndex: true,
+});
 
 type PageProps = { searchParams: Promise<{ program?: string }> };
 
