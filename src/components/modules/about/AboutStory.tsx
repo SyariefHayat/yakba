@@ -14,6 +14,10 @@ const AboutStory = () => {
   const figureRef = useRef<HTMLElement>(null);
   const articleRef = useRef<HTMLElement>(null);
   const visionMissionRefs = useRef<(HTMLElement | null)[]>([]);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const ctaHeadingRef = useRef<HTMLHeadingElement>(null);
+  const ctaTextRef = useRef<HTMLParagraphElement>(null);
+  const ctaButtonRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -67,6 +71,42 @@ const AboutStory = () => {
           );
         }
       });
+
+      if (ctaRef.current) {
+        const ctaTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: ctaRef.current,
+            start: "top 80%",
+            toggleActions: "play none none none",
+          },
+        });
+
+        if (ctaHeadingRef.current) {
+          ctaTimeline.fromTo(
+            ctaHeadingRef.current,
+            { y: 50, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
+          );
+        }
+
+        if (ctaTextRef.current) {
+          ctaTimeline.fromTo(
+            ctaTextRef.current,
+            { y: 30, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+            "-=0.3",
+          );
+        }
+
+        if (ctaButtonRef.current) {
+          ctaTimeline.fromTo(
+            ctaButtonRef.current,
+            { scale: 0.8, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" },
+            "-=0.2",
+          );
+        }
+      }
     });
 
     return () => ctx.revert();
@@ -76,9 +116,9 @@ const AboutStory = () => {
     <section
       ref={sectionRef}
       aria-labelledby="story-heading"
-      className="w-full flex items-center justify-center bg-[#FFD502] px-4 pb-16 sm:pb-24 overflow-hidden relative"
+      className="w-full min-h-screen flex flex-col items-center justify-center gap-10 sm:gap-16 bg-[#FFD502] overflow-hidden relative"
     >
-      <div className="w-[90%] max-w-5xl rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14 space-y-10 md:space-y-20">
+      <div className="w-[90%] max-w-5xl rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14 space-y-[clamp(2.5rem,5vw,4rem)]">
         <div className="space-y-8 md:space-y-10">
           <figure
             ref={figureRef}
@@ -166,16 +206,50 @@ const AboutStory = () => {
         )}
       </div>
 
-      <Tree
-        side="left"
-        size="sm"
-        className="absolute w-[25vw] lg:w-[20vw] left-0 bottom-0"
-      />
-      <Tree
-        side="right"
-        size="sm"
-        className="absolute w-[25vw] lg:w-[20vw] right-0 bottom-0"
-      />
+      <div
+        ref={ctaRef}
+        className="w-full flex justify-center mb-10 sm:mb-16 px-4"
+      >
+        <div className="w-full sm:w-[90%] lg:w-[80%] text-center space-y-3 sm:space-y-5 lg:space-y-7 z-10">
+          <h2
+            ref={ctaHeadingRef}
+            style={{ opacity: 0 }}
+            className="font-heading font-bold text-3xl sm:text-5xl lg:text-6xl text-[#1A3F26]"
+          >
+            Yuk, Jadi Bagian dari Perjalanan Kami!
+          </h2>
+          <p
+            ref={ctaTextRef}
+            style={{ opacity: 0 }}
+            className="w-[95%] lg:w-[70%] text-base sm:text-xl text-center mx-auto leading-relaxed"
+          >
+            Terima kasih telah tumbuh bersama YAKBA. Kenali lebih dekat kisah
+            kami dan bergabung dengan 130K+ pengikut lainnya di TikTok.
+          </p>
+          <div ref={ctaButtonRef} style={{ opacity: 0 }}>
+            <Link
+              href="https://www.instagram.com/quranfunacademy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="inline-flex items-center gap-2 bg-[#1A3F26] text-white px-6 py-3 rounded-full">
+                Ikuti TikTok Kami
+              </span>
+            </Link>
+          </div>
+        </div>
+
+        <Tree
+          side="left"
+          size="sm"
+          className="absolute w-[25vw] lg:w-[20vw] left-0 bottom-0"
+        />
+        <Tree
+          side="right"
+          size="sm"
+          className="absolute w-[25vw] lg:w-[20vw] right-0 bottom-0"
+        />
+      </div>
     </section>
   );
 };

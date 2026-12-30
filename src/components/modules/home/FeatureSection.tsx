@@ -156,7 +156,7 @@ const FeatureSection = () => {
       </div>
 
       <div ref={ctaRef} className="w-full flex justify-center mb-15 px-4">
-        <div className="w-full sm:w-[90%] lg:w-[80%] text-center space-y-6 sm:space-y-7 z-10 hidden lg:block">
+        <div className="w-full sm:w-[90%] lg:w-[80%] text-center space-y-6 sm:space-y-7 z-10">
           <h2
             ref={ctaHeadingRef}
             style={{ opacity: 0 }}
