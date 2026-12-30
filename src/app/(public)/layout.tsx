@@ -55,7 +55,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </Suspense>
         </header>
         {children}
-        <Cta />
+        <Suspense fallback={null}>
+          <Cta />
+        </Suspense>
         <Footer />
       </body>
     </html>
