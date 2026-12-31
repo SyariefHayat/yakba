@@ -21,7 +21,8 @@ export function getLeadDatabase() {
       connectionString,
       connectionTimeoutMillis: 5_000,
       idleTimeoutMillis: 10_000,
-      max: 3,
+      max: 2,
+      allowExitOnIdle: true,
     });
   }
 
