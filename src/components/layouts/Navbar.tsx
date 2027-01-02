@@ -14,7 +14,35 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const Navbar = () => {
   const pathname = usePathname();
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    href === "/"
+      ? pathname === "/"
+      : href.startsWith("/#")
+        ? false
+        : pathname.startsWith(href);
+
+  const handleHashLinkClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    closeMenu = false,
+  ) => {
+    if (pathname === "/" && href.startsWith("/#")) {
+      event.preventDefault();
+      const targetId = href.slice(2);
+      const target = document.getElementById(targetId);
+      if (closeMenu) {
+        handleClose();
+      }
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.history.replaceState(null, "", href);
+      }
+      return;
+    }
+
+    if (closeMenu) {
+      handleClose();
+    }
+  };
 
   const [isOpen, setIsOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -140,6 +168,7 @@ const Navbar = () => {
               <li key={item.label}>
                 <Link
                   href={item.href}
+                  onClick={(event) => handleHashLinkClick(event, item.href)}
                   aria-current={active ? "page" : undefined}
                   className={`relative text-base hover:text-[#FF6900] transition-colors ${
                     active ? "text-[#FF6900]" : "text-[#121212]"
@@ -258,7 +287,9 @@ const Navbar = () => {
                   >
                     <Link
                       href={item.href}
-                      onClick={handleClose}
+                      onClick={(event) =>
+                        handleHashLinkClick(event, item.href, true)
+                      }
                       aria-current={active ? "page" : undefined}
                       className={`block py-4 md:py-5 text-2xl md:text-3xl font-heading font-bold hover:text-[#FFD502] transition-colors ${
                         active ? "text-[#FFD502]" : "text-white"

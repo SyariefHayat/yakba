@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import HeroSection from "@/components/modules/home/HeroSection";
 import ProgramCatalog from "@/components/modules/program/ProgramCatalog";
 import ProgramSkeleton from "@/components/modules/program/ProgramSkeleton";
 import ProgramText from "@/components/modules/program/ProgramText";
 import { buildPageMetadata } from "@/lib/seo";
+
+// Set to false to re-enable the standalone /program catalog page.
+const REDIRECT_TO_HOME_SECTION = true;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Program Belajar",
@@ -18,6 +22,10 @@ type PageProps = {
 };
 
 const Page = ({ searchParams }: PageProps) => {
+  if (REDIRECT_TO_HOME_SECTION) {
+    redirect("/#program");
+  }
+
   return (
     <main>
       <HeroSection>

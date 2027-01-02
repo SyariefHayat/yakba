@@ -1,149 +1,36 @@
-"use client";
+import HomeProductBrowser from "@/components/modules/home/HomeProductBrowser";
+import { getProductCategories } from "@/components/modules/product/ProductCatalogCard";
+import { getPublicProducts } from "@/modules/category/queries/getPublicProducts";
 
-import Link from "next/link";
-import { PRODUCT_ITEMS } from "@/lib/constants";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef } from "react";
+export default async function ProductSection() {
+  const products = await getPublicProducts().catch((error: unknown) => {
+    console.error("Failed to load public products", error);
+    return [];
+  });
 
-gsap.registerPlugin(ScrollTrigger);
-
-const ProductSection = () => {
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const descRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<(HTMLLIElement | null)[]>([]);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (headingRef.current) {
-        gsap.fromTo(
-          headingRef.current,
-          { y: 50, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: headingRef.current,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          },
-        );
-      }
-
-      if (descRef.current) {
-        gsap.fromTo(
-          descRef.current,
-          { y: 30, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.6,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: descRef.current,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          },
-        );
-      }
-
-      const validCards = cardRefs.current.filter(Boolean);
-      validCards.forEach((card, i) => {
-        if (!card) return;
-        gsap.fromTo(
-          card,
-          { y: 60, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            delay: i * 0.1,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          },
-        );
-      });
-    });
-
-    return () => ctx.revert();
-  }, []);
+  const filters = [
+    ...new Set([
+      "Semua",
+      ...products.flatMap(getProductCategories).filter(Boolean),
+    ]),
+  ];
 
   return (
-    <section className="my-[clamp(2rem,5vw,4rem)] space-y-[clamp(2rem,4vw,3rem)] overflow-hidden px-5 sm:px-10 lg:px-16">
-      <header className="flex flex-col gap-[clamp(1.25rem,3vw,2rem)] sm:flex-row sm:items-start sm:justify-between">
+    <section
+      id="product"
+      aria-labelledby="product-heading"
+      className="my-[clamp(2.5rem,5vw,4.5rem)] scroll-mt-24 space-y-8 px-5 sm:px-10 lg:px-16"
+    >
+      <header className="text-center">
         <h2
-          ref={headingRef}
           id="product-heading"
-          style={{ opacity: 0 }}
-          className="w-full sm:w-1/2 lg:w-[45%] font-heading font-bold text-3xl sm:text-4xl md:text-5xl leading-tight"
+          className="font-heading text-3xl font-bold leading-tight text-[#121212] sm:text-4xl md:text-5xl"
         >
-          Produk Edukasi Anak dari Yakba
+          Produk Kami
         </h2>
-        <div
-          ref={descRef}
-          style={{ opacity: 0 }}
-          className="w-full sm:w-[45%] pt-2"
-        >
-          <p className="text-base sm:text-lg leading-relaxed">
-            Produk pembelajaran islami yang membantu anak belajar doa, mengenal
-            huruf hijaiyah, dan mengembangkan kreativitas sejak dini.
-          </p>
-        </div>
       </header>
 
-      <ul className="grid w-full grid-cols-1 gap-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-2 lg:grid-cols-3">
-        {PRODUCT_ITEMS.map(
-          ({ id, title, image, imageAlt, description }, index) => (
-            <li
-              key={id}
-              ref={(el) => {
-                cardRefs.current[index] = el;
-              }}
-              style={{ opacity: 0 }}
-            >
-              <article
-                aria-labelledby={`product-${id}`}
-                className="flex flex-col gap-5 h-full"
-              >
-                <figure className="w-full h-60 sm:h-72 rounded-2xl overflow-hidden m-0 flex items-center justify-center">
-                  <img
-                    src={image}
-                    alt={imageAlt}
-                    className="w-full h-full object-cover"
-                  />
-                </figure>
-
-                <div className="flex flex-col gap-3 flex-1">
-                  <h4
-                    id={`product-${id}`}
-                    className="font-heading font-bold text-xl sm:text-2xl leading-tight"
-                  >
-                    {title}
-                  </h4>
-                  <p className="text-sm sm:text-base leading-relaxed flex-1">
-                    {description}
-                  </p>
-                  <Link href="/product">
-                    <span className="inline-flex items-center gap-2 bg-[#1A3F26] text-white px-6 py-2 rounded-full">
-                      Lihat Produk
-                    </span>
-                  </Link>
-                </div>
-              </article>
-            </li>
-          ),
-        )}
-      </ul>
+      <HomeProductBrowser products={products} filters={filters} />
     </section>
   );
-};
-
-export default ProductSection;
+}

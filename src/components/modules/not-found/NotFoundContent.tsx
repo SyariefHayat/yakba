@@ -6,8 +6,8 @@ type NotFoundContentProps = {
 };
 
 const QUICK_LINKS = [
-  { label: "Program", href: "/program" },
-  { label: "Produk", href: "/product" },
+  { label: "Program", href: "/#program" },
+  { label: "Produk", href: "/#product" },
   { label: "Tentang Kami", href: "/about" },
   { label: "Hubungi Kami", href: "/contact" },
 ];
@@ -67,7 +67,7 @@ export default function NotFoundContent({
           </Link>
           <Link
             className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-[#0B5D2E] bg-white px-7 py-3 text-sm font-semibold text-[#0B5D2E] transition-colors hover:bg-[#F7FBF8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D2E] sm:w-auto sm:text-base"
-            href="/program"
+            href="/#program"
           >
             <Search aria-hidden="true" className="size-4 shrink-0" />
             Lihat Program

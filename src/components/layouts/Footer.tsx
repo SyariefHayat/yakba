@@ -1,4 +1,5 @@
 import { BOTTOM_LINKS, FOOTER_ITEMS } from "@/lib/constants";
+import SmoothHashLink from "@/components/modules/elements/SmoothHashLink";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -95,12 +96,12 @@ const FooterColumn = ({
         <ul className="text-sm sm:text-base md:text-lg space-y-1.5 md:space-y-2.5 mt-4">
           {links.map((link, index) => (
             <li key={index}>
-              <Link
+              <SmoothHashLink
                 href={link.href}
                 className="hover:text-[#FF6900] transition-colors cursor-pointer"
               >
                 {link.label}
-              </Link>
+              </SmoothHashLink>
             </li>
           ))}
         </ul>

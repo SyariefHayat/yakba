@@ -84,7 +84,7 @@ export default async function ProgramDetail({ params }: ProgramDetailProps) {
     <section className="relative flex w-full items-center justify-center overflow-hidden bg-[#FFD502] px-4 pb-32 sm:pb-40 lg:pb-48">
       <div className="z-10 w-[90%] max-w-5xl rounded-3xl bg-white px-6 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
         <Link
-          href="/program"
+          href="/#program"
           className="inline-flex min-h-10 items-center gap-3 rounded-full border border-[#A3A3A3] px-4 py-2 text-sm font-semibold transition-colors hover:bg-[#F7F7F7] sm:min-h-12 sm:px-5 sm:text-base"
         >
           <ArrowLeft

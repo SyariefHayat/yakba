@@ -2,8 +2,6 @@ export const MENU_ITEMS = [
   { label: "Beranda", href: "/" },
   { label: "Tentang Kami", href: "/about" },
   { label: "Qur'an Fun Academy", href: "/quran-fun-academy" },
-  { label: "Program", href: "/program" },
-  { label: "Product", href: "/product" },
 ] as const;
 
 export const FEATURES_ITEMS = [
@@ -201,26 +199,26 @@ export const FOOTER_ITEMS = [
     links: [
       { label: "Beranda", href: "/" },
       { label: "Tentang Kami", href: "/about" },
-      { label: "Program", href: "/program" },
+      { label: "Program", href: "/#program" },
       { label: "Hubungi Kami", href: "/contact" },
     ],
   },
   {
     title: "Program",
     links: [
-      { label: "Doa Harian Anak", href: "/program" },
-      { label: "Belajar Mengaji", href: "/program" },
-      { label: "Aktivitas Kreatif", href: "/program" },
-      { label: "Lihat Semua", href: "/program" },
+      { label: "Doa Harian Anak", href: "/#program" },
+      { label: "Belajar Mengaji", href: "/#program" },
+      { label: "Aktivitas Kreatif", href: "/#program" },
+      { label: "Lihat Semua", href: "/#program" },
     ],
   },
   {
     title: "Produk",
     links: [
-      { label: "Video Doa Harian", href: "/product" },
-      { label: "Buku Aktivitas Islami", href: "/product" },
-      { label: "Merchandise Yakba", href: "/product" },
-      { label: "Lihat Semua", href: "/product" },
+      { label: "Video Doa Harian", href: "/#product" },
+      { label: "Buku Aktivitas Islami", href: "/#product" },
+      { label: "Merchandise Yakba", href: "/#product" },
+      { label: "Lihat Semua", href: "/#product" },
     ],
   },
   {

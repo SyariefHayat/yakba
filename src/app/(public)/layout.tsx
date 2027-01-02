@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="id"
-      className={`${nunito.variable} ${baloo.variable} h-full antialiased`}
+      className={`${nunito.variable} ${baloo.variable} h-full scroll-smooth antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans bg-white text-[#121212]">
         <header>
@@ -58,7 +58,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Suspense fallback={null}>
           <Cta />
         </Suspense>
-        <Footer />
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       </body>
     </html>
   );

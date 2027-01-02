@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import SmoothHashLink from "@/components/modules/elements/SmoothHashLink";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
@@ -247,11 +247,11 @@ const Cta = () => {
           menyenangkan melalui video pembelajaran dari Yakba.
         </p>
         <div ref={buttonRef}>
-          <Link href="/program">
+          <SmoothHashLink href="/#program">
             <span className="inline-flex items-center gap-2 bg-[#1A3F26] text-white px-6 py-2 rounded-full">
               Mulai Sekarang
             </span>
-          </Link>
+          </SmoothHashLink>
         </div>
       </header>
 
